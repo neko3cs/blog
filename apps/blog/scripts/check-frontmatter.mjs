@@ -1,6 +1,6 @@
 // content/entry/ の記事の frontmatter と、ファイルの置き場所を確かめる（Issue #20）。
-// 管理画面（Sveltia CMS）で書いた記事は、保存すると main に入り、そのままデプロイされる。
 // 入力の間違いを公開する前に見つけるため、デプロイの前（.github/workflows/deploy.yml）で実行する。
+// PR でも実行されるので、通らない PR はマージしない。
 //
 // 使い方: pnpm check:frontmatter
 
