@@ -1,33 +1,33 @@
 # AGENTS.md
 
-[ねこさんのぶろぐ](https://blog.neko3cs.net) のリポジトリで作業するエージェント向けの決まりです。記事は、エージェントと一緒に Markdown で書き、PR で公開します（管理画面はありません。Issue #36）。
+Rules for agents working in the repository of [ねこさんのぶろぐ](https://blog.neko3cs.net). Posts are written in Markdown together with an agent and published through pull requests. There is no admin UI (removed in Issue #36).
 
-リポジトリの構成、開発とデプロイ、復旧の手順は [README.md](README.md) と [docs/](docs/) にあります。
+The repository layout, development, deployment and recovery procedures are in [README.md](README.md) and [docs/](docs/). Those documents, and the posts themselves, are written in Japanese.
 
-## 公開までの流れ
+## Publishing flow
 
-1. `main` から作業用のブランチを切る。`main` には直接 push できない（ルールセットで、全員 PR 必須）。
-2. 記事を書く（下の決まりに従う）。
-3. コミットする前に、リポジトリのルートで `pnpm check:frontmatter` を実行し、通ることを確かめる。見た目を確かめるときは `pnpm dev`（記事は `http://localhost:5173/entry/<スラッグ>`）。
-4. push して PR を作る。PR でも検査とビルドが走る（`.github/workflows/deploy.yml`）。通らない PR はマージしない。
-5. マージすると、自動でデプロイされ、1〜2分で公開される。マージは、ユーザーが確かめてから行う。
+1. Create a working branch from `main`. You cannot push to `main` directly: a ruleset requires a pull request for everyone.
+2. Write the post, following the rules below.
+3. Before committing, run `pnpm check:frontmatter` at the repository root and make sure it passes. To check how the post looks, run `pnpm dev` and open `http://localhost:5173/entry/<slug>`.
+4. Push and open a pull request. The pull request runs the same checks and the build (`.github/workflows/deploy.yml`). Do not merge a pull request that fails them.
+5. Merging deploys automatically, and the post is live in 1–2 minutes. Merge only after the user has reviewed it.
 
-コミットメッセージは、これまでの形（`feat: …`、`docs: …` のように、種類のあとに日本語）に合わせる。記事は `post: 記事を追加する（<スラッグ>）`、`post: 記事を更新する（<スラッグ>）` とする。
+Commit messages follow the existing style: a type, then a Japanese summary (`feat: …`, `docs: …`). For posts, use `post: 記事を追加する（<slug>）` and `post: 記事を更新する（<slug>）`.
 
-## 記事のファイル
+## Post files
 
-記事は `apps/blog/content/entry/<スラッグ>.md` に置く。ファイルのパスが、そのまま記事の URL のパスになる。
+Put each post at `apps/blog/content/entry/<slug>.md`. The file path becomes the post's URL path.
 
-| 記事の URL | ファイル |
+| Post URL | File |
 | --- | --- |
 | `https://blog.neko3cs.net/entry/how-to-disconnect-sql-server-db-connection` | `apps/blog/content/entry/how-to-disconnect-sql-server-db-connection.md` |
 
-- スラッグは、英小文字・数字・ハイフン（ドットも使える）。記事の内容が分かる短い英語にする。
-- **公開したあとは、スラッグ（ファイル名）を変えない。** URL が変わり、外からのリンクと検索の評価が切れる。
-- `apps/blog/src/content/` には置かない。Analog が Markdown を自動でルートとして登録し、記事ページより優先されてしまう。
-- `apps/blog/public/_redirects` は消さない。はてなブログ時代の日付形式の URL（`/entry/2020/03/30/002449`）を、今の URL へ 301 で転送している。
+- Slugs use lowercase letters, digits and hyphens (dots are allowed too). Use short English that describes the post.
+- **Never change a slug (file name) after the post is published.** The URL would change, breaking external links and search ranking.
+- Do not put posts in `apps/blog/src/content/`. Analog registers Markdown there as routes automatically, and those take precedence over the post pages.
+- Do not delete `apps/blog/public/_redirects`. It 301-redirects the date-style URLs from the Hatena Blog era (`/entry/2020/03/30/002449`) to the current URLs.
 
-## frontmatter
+## Frontmatter
 
 ```yaml
 ---
@@ -36,66 +36,66 @@ Category:
 - 備忘録
 - C#
 Date: 2026-12-18T21:00:00+09:00
-URL: https://blog.neko3cs.net/entry/<スラッグ>
+URL: https://blog.neko3cs.net/entry/<slug>
 Draft: true
 ---
 ```
 
-| キー | 必須 | 内容 |
+| Key | Required | Meaning |
 | --- | --- | --- |
-| `Title` | ○ | 記事のタイトル。ページの `<h1>` になる |
-| `Category` | | カテゴリの配列。`apps/blog/content/categories.yml` にあるものから選ぶ。なければキーごと書かない |
-| `Date` | ○ | 公開日時。`+09:00` を付けた ISO 8601 で書く。一覧とフィードの並び順に使う |
-| `URL` | ○ | `https://blog.neko3cs.net/entry/` にスラッグを足したもの。ファイルの場所と一致させる |
-| `Draft` | | `true` のあいだは公開されない。公開するときは、キーごと消す |
+| `Title` | Yes | The post title. Rendered as the page's `<h1>` |
+| `Category` | | An array of categories, chosen from `apps/blog/content/categories.yml`. Omit the key entirely if there are none |
+| `Date` | Yes | Publication date and time, in ISO 8601 with `+09:00`. Used to order the archive and feeds |
+| `URL` | Yes | `https://blog.neko3cs.net/entry/` followed by the slug. Must match the file's location |
+| `Draft` | | While `true`, the post is not published. To publish, remove the key entirely |
 
-キーは大文字始まりのまま書く（はてなブログの blogsync の形式。`apps/blog/src/app/entry-attributes.ts`）。
+Keep the keys capitalized (the blogsync format from Hatena Blog; see `apps/blog/src/app/entry-attributes.ts`).
 
-### カテゴリ
+### Categories
 
-カテゴリは `apps/blog/content/categories.yml` の一覧から選ぶ（表記の揺れを防ぐため）。記事を探し回らず、このファイルだけを見ればよい。
+Choose categories from the list in `apps/blog/content/categories.yml`, to avoid spelling variations. Read only this file; there is no need to scan the posts.
 
-- 一覧にないカテゴリは、`pnpm check:frontmatter` で止まる。
-- 新しいカテゴリが要るときは、ユーザーに確かめてから、`categories.yml` に足す（記事と同じコミットでよい）。
-- 一覧には、まだどの記事にも使っていないカテゴリがあってもよい。
+- A category missing from the list makes `pnpm check:frontmatter` fail.
+- If a new category is needed, confirm with the user first, then add it to `categories.yml` (in the same commit as the post is fine).
+- The list may contain categories that no post uses yet.
 
-## 本文
+## Body
 
-- 見出しは `##` から始める。`#` は記事タイトルに使われる（`check:frontmatter` が、公開する記事で確かめる）。
-- コードブロックには、言語を付ける（` ```csharp ` など）。Shiki で色が付く。使える言語は `apps/blog/vite.config.ts` の `additionalLangs` に並べたものだけ。ほかの言語を使うときは、そこに足す。
-- 文体は、既存の記事に合わせる。ユーザーの言葉や経験を、勝手に作らない。分からないことは、ユーザーに聞く。
+- Start headings at `##`. `#` is used for the post title (`check:frontmatter` checks this for published posts).
+- Give every code block a language (` ```csharp ` and so on); Shiki highlights it. Only the languages listed in `additionalLangs` in `apps/blog/vite.config.ts` are available. To use another language, add it there.
+- Write in Japanese, matching the style of the existing posts. Never invent the user's words or experiences. When unsure, ask the user.
 
-### 画像
+### Images
 
-`apps/blog/public/images/<日付>/` に置き、本文からは `/images/<日付>/<ファイル名>` で参照する。`<日付>` は `20261218` のような8桁にする。
+Put images in `apps/blog/public/images/<date>/` and reference them from the body as `/images/<date>/<file name>`. `<date>` is eight digits, like `20261218`.
 
 ```markdown
 ![画面の説明](/images/20261218/settings.png)
 ```
 
-### 埋め込み
+### Embeds
 
-YouTube・SlideShare・Speaker Deck は、各サービスの「埋め込む」でコピーした `<iframe>` の HTML を、Markdown にそのまま貼る。スマホでは画面幅に縮み、YouTube は 16:9 の比率を保つ。
+For YouTube, SlideShare and Speaker Deck, paste the `<iframe>` HTML copied from the service's "Embed" option directly into the Markdown. It shrinks to the screen width on phones, and YouTube keeps a 16:9 ratio.
 
-### リンクカード
+### Link cards
 
-段落にリンクを1つだけ置くと、リンク先のタイトル・説明・ドメインを並べたカードで表示される。カードのタイトルには、リンクの文字が使われる。
+A paragraph containing a single link is rendered as a card showing the target's title, description and domain. The card title is the link text.
 
 ```markdown
 [GitHub - neko3cs/PSSQLBulkCopy](https://github.com/neko3cs/PSSQLBulkCopy)
 ```
 
-リンク先の情報は `apps/blog/content/link-cards.json` に保存してあり、ビルドではリンク先にアクセスしない。新しい外部リンクを書いたら、次のコマンドで情報を取得し、更新された `link-cards.json` も一緒にコミットする（hatenablog-parts.com から取る）。
+Link target information is stored in `apps/blog/content/link-cards.json`; the build never accesses the targets. After adding a new external link, fetch its information with the command below (it uses hatenablog-parts.com) and commit the updated `link-cards.json` together with the post.
 
 ```bash
 pnpm --filter blog fetch:link-cards
 ```
 
-取得できなかったリンクは、普通のリンクのまま表示される。このサイトの記事へのリンク（`/entry/…`）は、取得しなくてもカードになる。
+Links whose information could not be fetched are shown as plain links. Links to posts on this site (`/entry/…`) become cards without fetching.
 
-### X の投稿
+### Posts on X
 
-X の投稿の「埋め込む」でコピーした `<blockquote>` を、Markdown の引用にして貼る。最後の段落を「— 名前 (@ID) [日付](投稿のURL)」にすると、カードで表示される。X の JavaScript は読み込まない。
+Paste the `<blockquote>` copied from the post's "Embed" option as a Markdown blockquote. If the last paragraph is "— name (@ID) [date](post URL)", it is rendered as a card. X's JavaScript is not loaded.
 
 ```markdown
 > 投稿の文章
@@ -103,9 +103,9 @@ X の投稿の「埋め込む」でコピーした `<blockquote>` を、Markdown
 > — ねこ (@neko3cs) [2019年4月10日](https://twitter.com/neko3cs/status/1115953437726740481)
 ```
 
-## 下書き
+## Drafts
 
-- 書きかけの記事は `Draft: true` を付けて置く。サイトにも、sitemap にも、フィードにも出ない。`Date` と `URL` は、下書きでも入れる。
-- 下書きの本文・タイトル・URL は、ビルドの出力に含まれない（`apps/blog/src/server/exclude-drafts.ts`）。ただし、**ファイル名（スラッグ）は出力の JavaScript に残る。** 公開前に知られたくない内容は、スラッグに入れない。
-- 公開するときは `Draft: true` を消し、`Date` を公開する日時に直す。
-- 下書きのまま PR をマージしてもよい（公開されない）。
+- Keep unfinished posts with `Draft: true`. They do not appear on the site, in the sitemap or in the feeds. Fill in `Date` and `URL` even for drafts.
+- A draft's body, title and URL are excluded from the build output (`apps/blog/src/server/exclude-drafts.ts`). However, **the file name (slug) remains in the output JavaScript.** Do not put anything in a slug that must stay private before publication.
+- To publish, remove `Draft: true` and set `Date` to the publication date and time.
+- A pull request may be merged while the post is still a draft (it will not be published).
