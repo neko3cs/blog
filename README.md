@@ -19,7 +19,7 @@ pnpm のワークスペース（モノレポ）で、ブログ本体を `apps/` 
 ├── apps/
 │   └── blog/       ブログ本体（src, content, public, scripts, migration, wrangler.jsonc …）
 ├── docs/
-├── AGENTS.md       記事を書くときの決まり（エージェント向け。CLAUDE.md から読み込む）
+├── AGENTS.md       記事を書くときの決まり（エージェント向け）
 └── pnpm-workspace.yaml
 ```
 
