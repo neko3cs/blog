@@ -44,7 +44,7 @@ Draft: true
 | キー | 必須 | 内容 |
 | --- | --- | --- |
 | `Title` | ○ | 記事のタイトル。ページの `<h1>` になる |
-| `Category` | | カテゴリの一覧。空でない文字の配列にする。なければキーごと書かない |
+| `Category` | | カテゴリの配列。`apps/blog/content/categories.yml` にあるものから選ぶ。なければキーごと書かない |
 | `Date` | ○ | 公開日時。`+09:00` を付けた ISO 8601 で書く。一覧とフィードの並び順に使う |
 | `URL` | ○ | `https://blog.neko3cs.net/entry/` にスラッグを足したもの。ファイルの場所と一致させる |
 | `Draft` | | `true` のあいだは公開されない。公開するときは、キーごと消す |
@@ -53,11 +53,11 @@ Draft: true
 
 ### カテゴリ
 
-新しく作らず、できるだけ今あるカテゴリから選ぶ（表記の揺れを防ぐため）。今あるカテゴリは、次で一覧できる。新しいカテゴリが要るときは、ユーザーに確かめる。
+カテゴリは `apps/blog/content/categories.yml` の一覧から選ぶ（表記の揺れを防ぐため）。記事を探し回らず、このファイルだけを見ればよい。
 
-```bash
-pnpm --filter blog exec node -e "const fm=require('front-matter'),fs=require('fs'),c={};for(const f of fs.readdirSync('content/entry'))for(const x of fm(fs.readFileSync('content/entry/'+f,'utf8')).attributes.Category??[])c[x]=(c[x]??0)+1;console.log(Object.entries(c).sort((a,b)=>b[1]-a[1]).map(e=>e[1]+' '+e[0]).join('\\n'))"
-```
+- 一覧にないカテゴリは、`pnpm check:frontmatter` で止まる。
+- 新しいカテゴリが要るときは、ユーザーに確かめてから、`categories.yml` に足す（記事と同じコミットでよい）。
+- 一覧には、まだどの記事にも使っていないカテゴリがあってもよい。
 
 ## 本文
 

@@ -12,10 +12,31 @@ import fm from 'front-matter';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ENTRY_DIR = join(ROOT, 'content/entry');
+const CATEGORIES_FILE = 'content/categories.yml';
 const URL_PREFIX = 'https://blog.neko3cs.net/entry/';
 
 const errors = [];
 const seenUrls = new Map();
+
+// カテゴリの一覧。記事の Category は、ここから選ぶ（表記の揺れを防ぐ。新しいカテゴリは、先にここへ足す）。
+// YAML を読むためだけに依存を増やさないよう、frontmatter として front-matter（js-yaml）に読ませる
+let categories;
+try {
+  categories = fm(`---\n${readFileSync(join(ROOT, CATEGORIES_FILE), 'utf8')}\n---\n`).attributes.items;
+} catch (error) {
+  errors.push(`${CATEGORIES_FILE}: 読めません（${error.message.split('\n')[0]}）`);
+}
+if (categories !== undefined) {
+  if (!Array.isArray(categories) || !categories.every((name) => typeof name === 'string' && name.trim() !== '')) {
+    errors.push(`${CATEGORIES_FILE}: items は、空でない文字の一覧にしてください`);
+    categories = undefined;
+  } else {
+    for (const name of categories.filter((name, index) => categories.indexOf(name) !== index)) {
+      errors.push(`${CATEGORIES_FILE}: カテゴリが重複しています: ${name}`);
+    }
+  }
+}
+const knownCategories = new Set(categories ?? []);
 
 const files = readdirSync(ENTRY_DIR, { recursive: true, encoding: 'utf8' })
   .filter((file) => file.endsWith('.md'))
@@ -48,6 +69,10 @@ for (const file of files) {
       attributes.Category.every((name) => typeof name === 'string' && name.trim() !== '');
     if (!valid) {
       fail('Category（カテゴリ）は、空でない文字の一覧にしてください');
+    } else if (categories !== undefined) {
+      for (const name of attributes.Category.filter((name) => !knownCategories.has(name))) {
+        fail(`Category（カテゴリ）の「${name}」が ${CATEGORIES_FILE} にありません（表記を合わせるか、新しいカテゴリなら一覧に足してください）`);
+      }
     }
   }
 
