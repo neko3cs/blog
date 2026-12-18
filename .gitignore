@@ -167,5 +167,5 @@ vite.config.ts.timestamp-*
 # はてなブログから取得した HTML（apps/blog/scripts/import-hatena.mjs のキャッシュ）
 apps/blog/migration/.cache/
 
-# Cloudflare Workers のローカル実行用の環境変数（apps/cms-auth）
+# Cloudflare Workers のローカル実行用の環境変数
 .dev.vars

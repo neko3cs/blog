@@ -12,16 +12,13 @@ Terraform などの IaC は使っていません。今の規模では、管理�
 | --- | --- | --- |
 | 記事、画像、サイトのコード | Git | `git clone` で戻る |
 | Worker の設定（`apps/*/wrangler.jsonc`）、デプロイの手順（`.github/workflows/deploy.yml`） | Git | 同上 |
-| 管理画面の設定（`apps/blog/public/admin/`） | Git | 同上 |
 | 動いている Worker のバージョン | Cloudflare | バージョン履歴から戻せる（2.2） |
 | DNS のレコード | Cloudflare（書き出しは `docs/recovery/`。**未了**、下記の注意を参照） | 作り直す（3.2） |
 | ゾーンの設定（Always Use HTTPS、ルート・`www` から `portfolio` へのリダイレクトのルール） | Cloudflare（書き出しは `docs/recovery/zone-settings.json`、`docs/recovery/redirect-rules.json`） | API で戻す（3.2.1） |
 | ドメインの登録先（レジストラ）とそのログイン | レジストラ | 作り直せない。ネームサーバーを Cloudflare に向ける操作ができなくなるので、登録先とログインを控えておく（下記） |
 | Cloudflare の API トークン | Cloudflare | 作り直す（3.3） |
 | `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID` | GitHub の Secrets | 値は読み出せない。作り直して登録し直す（3.4） |
-| `GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET` | 受け口 Worker のシークレット | 値は読み出せない。OAuth App から取り直して登録し直す（3.5） |
-| GitHub の OAuth App | GitHub | 作り直す（3.5） |
-| `main` のルールセット | GitHub（書き出しは `docs/recovery/ruleset-main.json`） | 書き出しから作り直す（3.6） |
+| `main` のルールセット | GitHub（書き出しは `docs/recovery/ruleset-main.json`） | 書き出しから作り直す（3.5） |
 
 > **未了（DNS の書き出し）:** DNS のレコードの書き出しは、`blog` の CNAME の片付け（#14）が終わってから置きます。今は `hatenablog.com` を向いた CNAME が残っており、途中の状態を正として残さないためです。置くまでは、3.2 の表を正とします。置いたら、この注意を消してください。
 
@@ -33,36 +30,31 @@ Terraform などの IaC は使っていません。今の規模では、管理�
 - Cloudflare と GitHub のアカウントの、2段階認証のバックアップコード
 - Cloudflare のアカウント ID（秘密ではないが、控えておく）
 - Cloudflare の API トークン（作ったときに1度だけ表示される）
-- GitHub の OAuth App の Client ID と Client secret
 
 ## 2. 戻し方（作り直さずに戻せるもの）
 
-### 2.1 誤った記事の保存を戻す
+### 2.1 誤った記事の公開を戻す
 
-管理画面から保存した記事は、`main` へのコミットです。戻すときは、そのコミットを `git revert` します。`main` は PR 必須ですが、管理者は例外にしてあるので、直接 push できます（3.6）。
+記事は、PR のマージで `main` に入ります。戻すときは、そのマージを `git revert` します。`main` は全員 PR 必須なので、ブランチに push して PR を作ります（3.5）。GitHub の PR の画面の「Revert」ボタンでも、同じ PR を作れます。
 
 ```bash
-git revert <コミットのハッシュ>
-git push origin main
+git switch -c revert-<内容> origin/main
+git revert -m 1 <マージコミットのハッシュ>
+git push -u origin revert-<内容>
 ```
 
-push すると、自動でデプロイされます（1〜2分）。
+PR をマージすると、自動でデプロイされます（1〜2分）。
 
 ### 2.2 デプロイした Worker の動作を戻す
 
 どちらかの方法で、1つ前のバージョンに戻せます。
 
 - **Cloudflare のダッシュボード:** Workers & Pages → 対象の Worker → デプロイメント → 戻したいバージョンの「…」→ ロールバック
-- **wrangler:** `apps/blog` の Worker は `blog`、ログインの受け口は `cms-auth` で実行します。
+- **wrangler:** `apps/blog` で実行します。
 
   ```bash
   pnpm --filter blog exec wrangler deployments list
   pnpm --filter blog exec wrangler rollback
-  ```
-
-  ```bash
-  pnpm --filter cms-auth exec wrangler deployments list
-  pnpm --filter cms-auth exec wrangler rollback
   ```
 
   `wrangler rollback` に、バージョンの ID を渡すと、そのバージョンに戻せます。手元から実行するときは、`wrangler login` か、`CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` の環境変数が必要です。
@@ -165,34 +157,11 @@ gh secret set CLOUDFLARE_API_TOKEN
 gh secret set CLOUDFLARE_ACCOUNT_ID
 ```
 
-### 3.5 GitHub の OAuth App と、Worker のシークレット
+別のアカウントで作り直すときは、デプロイの前に、ダッシュボードの Workers & Pages で `workers.dev` のサブドメインを登録しておきます。`apps/blog/wrangler.jsonc` は `workers_dev: true`（プレビュー用）なので、登録がないと、対話のできない Actions のデプロイは失敗する見込みです（未確認）。
 
-管理画面（`/admin/`）の GitHub ログインに使います。
+### 3.5 `main` のルールセット
 
-1. GitHub の Settings → Developer settings → OAuth Apps → New OAuth App で、次のように入れる。
-   - Application name: 任意（例: `neko3cs blog cms`）
-   - Homepage URL: `https://blog.neko3cs.net`
-   - Authorization callback URL: `https://neko3cs-blog-cms-auth.neko3cs.workers.dev/callback`
-
-   Redirect URI（callback URL）は、受け口の Worker の URL に `/callback` を足したものです。ここが違うと、ログインで `redirect_uri` のエラーになります。
-2. 作ったら、Client ID を控え、「Generate a new client secret」で Client secret を作って控える。パスワードマネージャーに入れる。
-3. **Worker を先にデプロイする。** シークレットは、Worker があるところに登録します。GitHub の Actions → Deploy → Run workflow で、`main` からデプロイする（3.4 までが済んでいること）。別のアカウントで作り直すときは、先にダッシュボードの Workers & Pages で、`workers.dev` のサブドメインを登録しておく。登録がないと、対話のできない Actions のデプロイは、`workers_dev: true` のところで失敗する見込み（未確認）。
-4. 受け口の Worker にシークレットを登録する（コマンドの実行中に、値を入力する）。
-
-   ```bash
-   pnpm --filter cms-auth exec wrangler secret put GITHUB_CLIENT_ID
-   ```
-
-   ```bash
-   pnpm --filter cms-auth exec wrangler secret put GITHUB_CLIENT_SECRET
-   ```
-
-   手元から実行するには、`wrangler login` か、`CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` の環境変数が必要です。
-5. 権限の確認: ログインしたトークンの権限は、コードで `public_repo` に固定しています（`apps/cms-auth/src/index.js`）。OAuth App 側で設定する項目はありません。ログインできるのは `neko3cs` だけで、`apps/cms-auth/wrangler.jsonc` の `ALLOWED_USER` と `ALLOWED_ORIGINS` で決まります。
-
-### 3.6 `main` のルールセット
-
-`main` を「PR 必須・削除と強制 push の禁止」にし、管理者（Repository admin）だけを例外にします。例外がないと、管理画面から直接コミットできません。設定は `docs/recovery/ruleset-main.json` にあります。リポジトリのルートで実行します。
+`main` を「PR 必須・削除と強制 push の禁止」にします。例外（Bypass list）は置かず、管理者も PR を経由します。記事も、ビルドと `check:frontmatter` が通ってからマージするためです。設定は `docs/recovery/ruleset-main.json` にあります。リポジトリのルートで実行します。
 
 ```bash
 gh api repos/neko3cs/blog/rulesets --method POST --input docs/recovery/ruleset-main.json
@@ -201,22 +170,18 @@ gh api repos/neko3cs/blog/rulesets --method POST --input docs/recovery/ruleset-m
 画面で作るときは、GitHub の Settings → Rules → Rulesets → New branch ruleset で、次のようにします。
 
 - Ruleset Name: `Protect main branch`、Enforcement status: Active
-- Bypass list: 「Repository admin」を「Always」で足す
+- Bypass list: 空のまま（誰も足さない）
 - Target branches: Default branch
 - Restrict deletions、Block force pushes、Require a pull request before merging（承認の数は 0。マージの方法は Merge だけ）を有効にする
 
 ## 4. 別のアカウントで作り直すときに書き換える場所
 
-アカウントやリポジトリの名前が変わると、次の場所が合わなくなります。Git に入っているので、書き換えて、PR（か、管理画面を使わない直接 push）で反映します。
+アカウントやリポジトリの名前が変わると、次の場所が合わなくなります。Git に入っているので、書き換えて、PR で反映します。
 
 | 変わるもの | 書き換える場所 |
 | --- | --- |
-| Cloudflare の `workers.dev` のサブドメイン（今は `neko3cs`）。受け口の Worker の URL `https://neko3cs-blog-cms-auth.<サブドメイン>.workers.dev` が変わる | `apps/blog/public/admin/config.yml` の `base_url`、`apps/blog/public/_headers` の `connect-src`（`/admin/*` の CSP）、GitHub の OAuth App の callback URL、`README.md` の callback URL |
-| GitHub のリポジトリ（`neko3cs/blog`） | `apps/blog/public/admin/config.yml` の `repo`、ルールセットのコマンドの `repos/<オーナー>/<リポジトリ>` |
-| GitHub のユーザー名（`neko3cs`） | `apps/cms-auth/wrangler.jsonc` の `ALLOWED_USER` |
-| ブログのドメイン（`blog.neko3cs.net`） | `apps/blog/wrangler.jsonc` の `routes`、`apps/cms-auth/wrangler.jsonc` の `ALLOWED_ORIGINS`、OAuth App の Homepage URL |
-
-`workers.dev` のサブドメインは、Cloudflare のダッシュボード → Workers & Pages に表示されます。アカウントで初めて Worker を作るときに、決めます。
+| GitHub のリポジトリ（`neko3cs/blog`） | ルールセットのコマンドの `repos/<オーナー>/<リポジトリ>` |
+| ブログのドメイン（`blog.neko3cs.net`） | `apps/blog/wrangler.jsonc` の `routes` |
 
 ## 5. 作り直したあとの確認
 
@@ -227,8 +192,7 @@ gh api repos/neko3cs/blog/rulesets --method POST --input docs/recovery/ruleset-m
    pnpm --filter blog check:urls https://blog.neko3cs.net
    ```
 
-3. **管理画面で、ログインと保存ができる。** `https://blog.neko3cs.net/admin/` を開き、GitHub でログインする。下書きの記事を1つ保存して、`main` にコミットされ、デプロイが走ることを確かめる（確かめたら、`git revert` で戻すか、記事を削除する）
-4. **`main` のルールセット。** PR を経由せずに、管理画面からの保存（管理者の直接コミット）が通ること。一方で、`main` の強制 push と削除は、止まること
+3. **`main` のルールセット。** `main` への直接の push（管理者からも）、強制 push、削除が止まること。PR からのマージは通ること
 
 ## 6. 設定の書き出しを更新する
 

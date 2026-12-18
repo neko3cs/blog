@@ -1,3 +1,5 @@
+# カテゴリの一覧。記事の Category は、ここから選ぶ（AGENTS.md の「Categories」）。
+# 新しいカテゴリは、先にここへ足す。一覧にないカテゴリは、pnpm check:frontmatter で止まる。
 items:
   - 備忘録
   - 雑記

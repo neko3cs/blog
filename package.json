@@ -5,7 +5,6 @@
     "dev": "pnpm --filter blog dev",
     "build": "pnpm --filter blog build",
     "preview": "pnpm --filter blog preview",
-    "check:frontmatter": "pnpm --filter blog check:frontmatter",
-    "test:cms-auth": "pnpm --filter cms-auth test"
+    "check:frontmatter": "pnpm --filter blog check:frontmatter"
   }
 }
