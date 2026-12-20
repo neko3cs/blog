@@ -2,11 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "neko3cs-blog",
   "compatibility_date": "2026-11-01",
-  // 本番。DNS の blog の CNAME（→ hatenablog.com）のプロキシをオンにすると、このルートで Worker が受ける。
-  // プロキシをオフに戻せば、はてなブログに戻る（切り替えの手順は docs/migration-plan.md の Phase 4）
-  "routes": [{ "pattern": "blog.neko3cs.net/*", "zone_name": "neko3cs.net" }],
-  // routes を書くと workers.dev が既定で無効になるため、プレビュー用に明示的に有効にする（noindex は public/_headers）
-  "workers_dev": true,
+  // 本番。Worker のカスタムドメインとして受ける（DNS のレコードは Cloudflare が管理する）。
+  // 同じ名前の DNS レコードがあると追加できない（片付けの手順は docs/migration-plan.md の Phase 4）
+  "routes": [{ "pattern": "blog.neko3cs.net", "custom_domain": true }],
+  // プレビュー（*.workers.dev）は、切り替えの検証が済んだので無効にする
+  "workers_dev": false,
   "assets": {
     "directory": "./dist/analog/public",
     // entry/foo.html を /entry/foo で返し、/entry/foo.html と /entry/foo/ は /entry/foo へ寄せる

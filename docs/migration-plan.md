@@ -235,7 +235,7 @@ Analog（Nitro）のプリレンダー設定 `prerender.autoSubfolderIndex: fals
 
 **戻し方**: 問題があれば、`blog` の CNAME のプロキシをオフに戻す。すぐに、はてなからの配信に戻る。
 
-**あとで片付けること**: CNAME の向き先として `hatenablog.com` が残っている（プロキシがオンなので、はてなにはアクセスが届かない）。切り替え後の監視（#17、〜2026-12-21）が終わってから、Worker のカスタムドメインに移すか、向き先をダミーのレコードに替える（#14）。はてなの非公開（#10）とは独立していて、どちらが先でもよい。監視のあいだは、プロキシをオフにすればはてなに戻せる状態を残しておくために、この CNAME を消さない。`www.neko3cs.net` も `CNAME hatenablog.com` のまま使われていなかった。ほかの人がはてなで独自ドメインに設定すると乗っ取られる恐れがあるため、2026-11-23 に削除した。
+**片付け（#14）**: 切り替え後の監視（#17）が終わったあと、`apps/blog/wrangler.jsonc` の `routes` を Worker のカスタムドメイン（`blog.neko3cs.net`）に替え、`hatenablog.com` を向いた `blog` の CNAME を削除した。あわせて、`workers_dev` を `false` にして `*.workers.dev` のプレビューをやめ、`public/_headers` の workers.dev 向けの noindex も消した（監視のあいだは、プロキシをオフにすればはてなに戻せる状態を残すために、この CNAME を消さなかった）。`www.neko3cs.net` も `CNAME hatenablog.com` のまま使われていなかった。ほかの人がはてなで独自ドメインに設定すると乗っ取られる恐れがあるため、2026-11-23 に削除した。
 
 ### Phase 5: はてな側の後処理
 

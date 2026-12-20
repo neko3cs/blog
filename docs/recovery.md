@@ -133,7 +133,7 @@ curl -sS -X PUT "https://api.cloudflare.com/client/v4/zones/<zone_id>/rulesets/p
 
 > `blog` のレコードのプロキシがオフだと、Worker のルートが効きません。作り直したあとは、オレンジの雲（プロキシ オン）になっているかを確かめます。
 
-> はてなブログを非公開にした（#10）あとで作り直すときは、`hatenablog.com` を向いた CNAME を作る意味がありません。乗っ取られる心配の種にもなります（#14）。#14 のあとの構成が決まったら、この行を書き換えます。
+> `blog` は Worker のカスタムドメイン（`apps/blog/wrangler.jsonc` の `routes`）になりました（#14）。`hatenablog.com` を向いた CNAME は作りません（乗っ取られる心配の種になります）。作り直すときは、同じ名前の DNS レコードがない状態で `wrangler deploy` を実行すると、レコードが自動で作られます。
 
 ### 3.3 Cloudflare の API トークン
 
@@ -157,7 +157,7 @@ gh secret set CLOUDFLARE_API_TOKEN
 gh secret set CLOUDFLARE_ACCOUNT_ID
 ```
 
-別のアカウントで作り直すときは、デプロイの前に、ダッシュボードの Workers & Pages で `workers.dev` のサブドメインを登録しておきます。`apps/blog/wrangler.jsonc` は `workers_dev: true`（プレビュー用）なので、登録がないと、対話のできない Actions のデプロイは失敗する見込みです（未確認）。
+別のアカウントで作り直すときは、デプロイの前に、ダッシュボードの Workers & Pages で `workers.dev` のサブドメインを登録しておきます。`apps/blog/wrangler.jsonc` は `workers_dev: false`（プレビューなし）で、ブログのドメインは `routes` のカスタムドメインです。workers.dev のサブドメインの登録が要るかは未確認なので、デプロイが失敗したら登録します。
 
 ### 3.5 `main` のルールセット
 
