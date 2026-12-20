@@ -87,7 +87,7 @@ Cloudflare のダッシュボード → `neko3cs.net` → DNS → Records で、
 
 | 種類 | 名前 | 向き先 | プロキシ | 備考 |
 | --- | --- | --- | --- | --- |
-| CNAME | `blog` | `hatenablog.com` | オン | #14 が終わるまでの状態。プロキシをオンにしたこのレコードに、Worker のルート `blog.neko3cs.net/*` が掛かる |
+| Worker | `blog` | `neko3cs-blog` | オン | Worker のカスタムドメイン（`apps/blog/wrangler.jsonc` の `routes`）。デプロイで Cloudflare が自動で作る（#14）。手で作らない |
 | CNAME | `neko3cs.net`（ルート） | `portfolio-site-4m3.pages.dev` | オン | ルートは CNAME フラットニングで解決される。リダイレクトのルール（3.2.1）が先に掛かって、`portfolio` へ 301 になる |
 | CNAME | `www` | `portfolio-site-4m3.pages.dev` | オン | 同上 |
 
