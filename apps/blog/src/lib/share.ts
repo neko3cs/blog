@@ -1,6 +1,10 @@
+import { SITE_TITLE } from './site';
+
 /** X（旧 Twitter）の投稿画面を開く URL */
 export function xShareUrl(title: string, url: string): string {
-  const params = new URLSearchParams({ text: title, url });
+  const params = new URLSearchParams({
+    text: `${title} #${SITE_TITLE}\n${url}`,
+  });
   return `https://x.com/intent/post?${params.toString()}`;
 }
 
