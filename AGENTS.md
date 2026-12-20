@@ -62,7 +62,7 @@ Choose categories from the list in `apps/blog/content/categories.yml`, to avoid 
 
 - Start headings at `##`. `#` is used for the post title (`check:frontmatter` checks this for published posts).
 - Give every code block a language (` ```csharp ` and so on); Shiki highlights it. Only the languages listed in `additionalLangs` in `apps/blog/vite.config.ts` are available. To use another language, add it there.
-- Write in Japanese, matching the style of the existing posts. Never invent the user's words or experiences. When unsure, ask the user.
+- Write in Japanese, matching the style of the existing posts. Always apply the `neko3cs-tone` skill (even when not explicitly asked) and review the draft to remove AI-sounding prose (overused bold emphasis, formulaic transitions, stiff phrasing). Never invent the user's words or experiences. When unsure, ask the user.
 
 ### Images
 
