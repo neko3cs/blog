@@ -9,12 +9,6 @@ Date: 2021-04-09T08:00:00+09:00
 URL: https://blog.neko3cs.net/entry/cancel-transaction-in-ssms-memo
 ---
 
-この記事は [Zenn](https://zenn.dev/) にも同様の内容で投稿しております。
-
-[本番環境のSSMSでトランザクションキャンセルした際にやらかした話](https://zenn.dev/neko3cs/articles/cancel-transaction-in-ssms-memo)
-
-* * *
-
 先日、本番障害で任意のテーブルをロックしっぱなしにし、さらに業務影響を与えるという二次障害を起こしました。
 
 この記事は将来の自分への記事でもあります。
@@ -94,11 +88,11 @@ rollback transaction
 
 この際にSSMS画面上の`■`マークの「クエリ実行の取り消し」ボタンを押下します。
 
-![](https://storage.googleapis.com/zenn-user-upload/ba6nj492wtyyw57b19xcyen7izkv)
+![](/images/20210409/001.png)
 
 次に`sys.dm_tran_locks`テーブルを確認し、テーブルのロック状況を確認します。
 
-![](https://storage.googleapis.com/zenn-user-upload/s77adkbziv637nil6qj6o61v6ceb)
+![](/images/20210409/002.png)
 
 `[SampleTable]`テーブルがロック状態にありますね。
 

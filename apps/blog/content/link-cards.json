@@ -9,6 +9,11 @@
     "description": "第15章 swap 領域 | ストレージ管理ガイド | Red Hat Enterprise Linux | 7 | Red Hat Documentation",
     "domain": "access.redhat.com"
   },
+  "https://angular.jp/": {
+    "title": "Home • Angular 日本語版",
+    "description": "モダンなアプリを構築するためのウェブ開発フレームワーク",
+    "domain": "angular.jp"
+  },
   "https://archlinux.org/download/": {
     "title": "Arch Linux - Downloads",
     "description": "",
@@ -109,6 +114,21 @@
     "description": "Join the world's most widely adopted, AI-powered developer platform where millions of developers, businesses, and the largest open source community build software that advances humanity.",
     "domain": "github.com"
   },
+  "https://github.com/Azure/data-api-builder": {
+    "title": "GitHub - Azure/data-api-builder: Data API builder provides modern REST, GraphQL endpoints and MCP tools to your Azure Databases and on-prem stores.",
+    "description": "Data API builder provides modern REST, GraphQL endpoints and MCP tools to your Azure Databases and on-prem stores. - Azure/data-api-builder",
+    "domain": "github.com"
+  },
+  "https://github.com/Azure/data-api-builder?tab=readme-ov-file#getting-started": {
+    "title": "GitHub - Azure/data-api-builder: Data API builder provides modern REST, GraphQL endpoints and MCP tools to your Azure Databases and on-prem stores.",
+    "description": "Data API builder provides modern REST, GraphQL endpoints and MCP tools to your Azure Databases and on-prem stores. - Azure/data-api-builder",
+    "domain": "github.com"
+  },
+  "https://github.com/Azure/data-api-builder/tree/main/samples/azure": {
+    "title": "data-api-builder/samples/azure at main · Azure/data-api-builder",
+    "description": "Data API builder provides modern REST, GraphQL endpoints and MCP tools to your Azure Databases and on-prem stores. - Azure/data-api-builder",
+    "domain": "github.com"
+  },
   "https://github.com/dezz/ULE4JIS/blob/master/publish/Ule4Jis.exe": {
     "title": "ULE4JIS/publish/Ule4Jis.exe at master · dezz/ULE4JIS",
     "description": "Contribute to dezz/ULE4JIS development by creating an account on GitHub.",
@@ -134,6 +154,11 @@
     "description": "Sudo for Windows. Contribute to gerardog/gsudo development by creating an account on GitHub.",
     "domain": "github.com"
   },
+  "https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/multiple-users.md": {
+    "title": "git-credential-manager/docs/multiple-users.md at main · git-ecosystem/git-credential-manager",
+    "description": "Secure, cross-platform Git credential storage with authentication to GitHub, Azure Repos, and other popular Git hosting services. - git-ecosystem/git-credential-manager",
+    "domain": "github.com"
+  },
   "https://github.com/neko3cs": {
     "title": "neko3cs - Overview",
     "description": "Web Developer, Software Engineer for Enterprise. neko3cs has 45 repositories available. Follow their code on GitHub.",
@@ -147,6 +172,11 @@
   "https://github.com/neko3cs/cryptstr": {
     "title": "GitHub - neko3cs/cryptstr: (En|De)crypting string tool.",
     "description": "(En|De)crypting string tool. Contribute to neko3cs/cryptstr development by creating an account on GitHub.",
+    "domain": "github.com"
+  },
+  "https://github.com/neko3cs/dev-process-kit": {
+    "title": "GitHub - neko3cs/dev-process-kit: Software development process skills for AI coding agents; like a spec-driven-development.",
+    "description": "Software development process skills for AI coding agents; like a spec-driven-development. - neko3cs/dev-process-kit",
     "domain": "github.com"
   },
   "https://github.com/neko3cs/dn-zip": {
@@ -169,13 +199,38 @@
     "description": "Template of express web api. Contribute to neko3cs/express-web-api-template development by creating an account on GitHub.",
     "domain": "github.com"
   },
+  "https://github.com/neko3cs/FP-Studio": {
+    "title": "GitHub - neko3cs/FP-Studio: The most intuitive way to estimate. Built on IFPUG standards.",
+    "description": "The most intuitive way to estimate. Built on IFPUG standards. - neko3cs/FP-Studio",
+    "domain": "github.com"
+  },
+  "https://github.com/neko3cs/go-ec-sample": {
+    "title": "GitHub - neko3cs/go-ec-sample: Sample code written with Go lang.",
+    "description": "Sample code written with Go lang. Contribute to neko3cs/go-ec-sample development by creating an account on GitHub.",
+    "domain": "github.com"
+  },
   "https://github.com/neko3cs/ManHoursManager": {
     "title": "GitHub - neko3cs/ManHoursManager: React+Tauriで作った工数管理アプリです。",
     "description": "React+Tauriで作った工数管理アプリです。. Contribute to neko3cs/ManHoursManager development by creating an account on GitHub.",
     "domain": "github.com"
   },
+  "https://github.com/neko3cs/neko3cs-lab/tree/main/awscdk-basic-serverless-webapi": {
+    "title": "neko3cs-lab/awscdk-basic-serverless-webapi at main · neko3cs/neko3cs-lab",
+    "description": "技術調査などのソースコードをまとめたリポジトリ. Contribute to neko3cs/neko3cs-lab development by creating an account on GitHub.",
+    "domain": "github.com"
+  },
+  "https://github.com/neko3cs/neko3cs-lab/tree/main/deploy-data-api-builder-to-azure": {
+    "title": "neko3cs-lab/deploy-data-api-builder-to-azure at main · neko3cs/neko3cs-lab",
+    "description": "技術調査などのソースコードをまとめたリポジトリ. Contribute to neko3cs/neko3cs-lab development by creating an account on GitHub.",
+    "domain": "github.com"
+  },
   "https://github.com/neko3cs/neko3cs-lab/tree/main/deploy-virtual-machine-to-azure": {
     "title": "neko3cs-lab/deploy-virtual-machine-to-azure at main · neko3cs/neko3cs-lab",
+    "description": "技術調査などのソースコードをまとめたリポジトリ. Contribute to neko3cs/neko3cs-lab development by creating an account on GitHub.",
+    "domain": "github.com"
+  },
+  "https://github.com/neko3cs/neko3cs-lab/tree/main/dotnet-benchmark-orm": {
+    "title": "neko3cs-lab/dotnet-benchmark-orm at main · neko3cs/neko3cs-lab",
     "description": "技術調査などのソースコードをまとめたリポジトリ. Contribute to neko3cs/neko3cs-lab development by creating an account on GitHub.",
     "domain": "github.com"
   },
@@ -189,9 +244,19 @@
     "description": "技術調査などのソースコードをまとめたリポジトリ. Contribute to neko3cs/neko3cs-lab development by creating an account on GitHub.",
     "domain": "github.com"
   },
+  "https://github.com/neko3cs/neko3cs-lab/tree/main/formal-spec-verify-lang-comparison": {
+    "title": "neko3cs-lab/formal-spec-verify-lang-comparison at main · neko3cs/neko3cs-lab",
+    "description": "技術調査などのソースコードをまとめたリポジトリ. Contribute to neko3cs/neko3cs-lab development by creating an account on GitHub.",
+    "domain": "github.com"
+  },
   "https://github.com/neko3cs/neko3cs-lab/tree/main/mssql-database/adventure-works-lt2022": {
     "title": "neko3cs-lab/mssql-database/adventure-works-lt2022 at main · neko3cs/neko3cs-lab",
     "description": "技術調査などのソースコードをまとめたリポジトリ. Contribute to neko3cs/neko3cs-lab development by creating an account on GitHub.",
+    "domain": "github.com"
+  },
+  "https://github.com/neko3cs/ngx-fluentui-angular": {
+    "title": "GitHub - neko3cs/ngx-fluentui-angular: FluentUI for Angular; Following @fluentui/react-components.",
+    "description": "FluentUI for Angular; Following @fluentui/react-components. - neko3cs/ngx-fluentui-angular",
     "domain": "github.com"
   },
   "https://github.com/neko3cs/PSSQLBulkCopy": {
@@ -202,6 +267,11 @@
   "https://github.com/neko3cs/pwsh-tools/blob/master/Out-TestDataSqlFromExcel.ps1": {
     "title": "pwsh-tools/Out-TestDataSqlFromExcel.ps1 at main · neko3cs/pwsh-tools",
     "description": "tool made by powershell. Contribute to neko3cs/pwsh-tools development by creating an account on GitHub.",
+    "domain": "github.com"
+  },
+  "https://github.com/neko3cs/rcss3d": {
+    "title": "GitHub - neko3cs/rcss3d: Robocup Soccer Simulation 3D Playing.",
+    "description": "Robocup Soccer Simulation 3D Playing. Contribute to neko3cs/rcss3d development by creating an account on GitHub.",
     "domain": "github.com"
   },
   "https://github.com/nuitsjp/Desktop-App-Dev-Storategy-in-.NET-Core-3.0": {
@@ -219,12 +289,27 @@
     "description": "With move from xUnit 2.2.0-beta5-build3474 to 2.2.0-rc1-build3507, .NET 4.5.1 runs no longer discover or execute tests. E.g. create a new xUnit Test Project (.NET Core) in Visual Studio 2017 add th...",
     "domain": "github.com"
   },
+  "https://learn.microsoft.com/ja-jp/dotnet/core/extensions/dependency-injection": {
+    "title": "依存関係の挿入 - .NET",
+    "description": ".NET アプリ内で依存関係の挿入を利用する方法について説明します。 C# でサービスの有効期間を定義し、依存関係を表現する方法について説明します。",
+    "domain": "learn.microsoft.com"
+  },
+  "https://learn.microsoft.com/ja-jp/dotnet/core/rid-catalog": {
+    "title": ".NET Runtime Identifier (RID) カタログ - .NET",
+    "description": "ランタイム識別子 (RID) と .NET での RID の使用方法について学習します。",
+    "domain": "learn.microsoft.com"
+  },
   "https://learn.microsoft.com/ja-jp/dotnet/csharp/language-reference/operators/is": {
     "title": "'is' 演算子 - 式を型または定数パターンと照合します - C# reference",
     "description": "パターンに対して式に一致する C# 'is' 演算子について説明します。 式がパターンと一致すると、'is' 演算子は true を返します。",
     "domain": "learn.microsoft.com"
   },
   "https://learn.microsoft.com/ja-jp/sql/samples/adventureworks-install-configure?view=sql-server-ver16&tabs=ssms": {
+    "title": "AdventureWorks サンプル データベース - SQL Server",
+    "description": "次の手順に従って、AdventureWorks サンプル データベースをダウンロードして SQL Server にインストールします。",
+    "domain": "learn.microsoft.com"
+  },
+  "https://learn.microsoft.com/ja-jp/sql/samples/adventureworks-install-configure?view=sql-server-ver16&tabs=ssms#download-backup-files": {
     "title": "AdventureWorks サンプル データベース - SQL Server",
     "description": "次の手順に従って、AdventureWorks サンプル データベースをダウンロードして SQL Server にインストールします。",
     "domain": "learn.microsoft.com"
@@ -243,6 +328,11 @@
     "title": "merpay Tech Talk ~ 伝わる技術文書の書き方 ~ (2020/12/01 16:30〜)",
     "description": "# 概要 merpay Tech Talk は、毎回各テーマに興味のあるエンジニアたちが集まり、技術的な知見を共有しあうことを目的とした勉強会です。 今回のテーマは 『伝わる技術文書を書く』 についてです。 エンジニアは技術発信や設計書など、文書を書く機会がとても多いですよね。 このコロナ禍で文書を書く力はより一層重…",
     "domain": "mercari.connpass.com"
+  },
+  "https://neko3cs.github.io/ngx-fluentui-angular/": {
+    "title": "ngx-fluentui-angular — Fluent 2 UI Components for Angular",
+    "description": "An unofficial, Angular-native Light DOM component library following Fluent 2 design tokens, with Signal Forms support.",
+    "domain": "neko3cs.github.io"
   },
   "https://qiita.com/mzntaka0/items/f25707e4d837bd081db5": {
     "title": "ubuntu16.04 LTS用のLive USBをmacで作成する - Qiita",
@@ -269,10 +359,20 @@
     "description": "技術書の祭典が2019年04月14日（日）＠池袋サンシャインシティ2F 展示ホールD（文化会館ビル2F）で開催決定！",
     "domain": "techbookfest.org"
   },
+  "https://wails.io/ja/": {
+    "title": "Go でデスクトップアプリを構築 · Wails",
+    "description": "Go と Web 技術を使用したネイティブデスクトップアプリケーション",
+    "domain": "wails.io"
+  },
   "https://www.katacoda.com": {
     "title": "Katacoda - Interactive Learning Platform for Software Engineers",
     "description": "Learn the latest technologies with our hands-on labs",
     "domain": "www.katacoda.com"
+  },
+  "https://www.nikkei.com/article/DGXZQOGN12C460S6A210C2000000/": {
+    "title": "プログラミングが全自動に、マスク氏「2026年末にも」 AIが急速進化 - 日本経済新聞",
+    "description": "【シリコンバレー=山田遼太郎】人工知能（AI）によるプログラミングの自動化が急速に進んでいる。米オープンAIや米アンソロピックの最新AIにソースコードの生成を任せ、トップ技術者でさえ腕前でかなわなくなった。AIの進化で、ソフト開発の作業全体の自動化や、性能がひとりでに高まるAIの自己改良が迫るとの見方が強まっ…",
+    "domain": "www.nikkei.com"
   },
   "https://www.nuget.org/packages/CryptStr/": {
     "title": "CryptStr 2.2.1",
@@ -303,6 +403,16 @@
     "title": "Client Challenge",
     "description": "",
     "domain": "www.slideshare.net"
+  },
+  "https://x.com/neko3cs/status/2131615405227774109": {
+    "title": "X",
+    "description": "",
+    "domain": "x.com"
+  },
+  "https://x.com/rohanpaul_ai/status/2021819875245928660?s=20": {
+    "title": "X",
+    "description": "",
+    "domain": "x.com"
   },
   "https://zenn.dev/neko3cs/articles/cancel-transaction-in-ssms-memo": {
     "title": "本番環境のSSMSでトランザクションキャンセルした際にやらかした話",

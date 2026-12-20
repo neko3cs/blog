@@ -7,12 +7,6 @@ Date: 2021-06-15T19:22:26+09:00
 URL: https://blog.neko3cs.net/entry/emend-git-commit-with-rebase
 ---
 
-この記事は Zenn にも同様の内容で投稿しております。
-
-[git rebaseを使って過去のコミットを修正する](https://zenn.dev/neko3cs/articles/emend-git-commit-with-rebase)
-
-* * *
-
 gitを使って構成管理をしている際に、過去のコミットを直したくなることがあると思います。
 
 私の場合、
@@ -45,7 +39,7 @@ git rebase --interactive HEAD~~
 
 編集方法は `vi` と同じです。 `i` キーを押して編集モードに入ります。
 
-![](https://storage.googleapis.com/zenn-user-upload/18a2642012ecb98bab05844d.png)
+![](/images/20210615/001.png)
 
 変更したら `esc` キーを押した後、 `:wq` で保存します。
 
