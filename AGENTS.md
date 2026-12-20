@@ -37,7 +37,6 @@ Category:
 - C#
 Date: 2026-12-18T21:00:00+09:00
 URL: https://blog.neko3cs.net/entry/<slug>
-Draft: true
 ---
 ```
 
@@ -47,7 +46,7 @@ Draft: true
 | `Category` | | An array of categories, chosen from `apps/blog/content/categories.yml`. Omit the key entirely if there are none |
 | `Date` | Yes | Publication date and time, in ISO 8601 with `+09:00`. Used to order the archive and feeds |
 | `URL` | Yes | `https://blog.neko3cs.net/entry/` followed by the slug. Must match the file's location |
-| `Draft` | | While `true`, the post is not published. To publish, remove the key entirely |
+| `Draft` | | Omit for normal posts. Set to `true` only when a post must stay unpublished (e.g., taking a published post offline) |
 
 Keep the keys capitalized (the blogsync format from Hatena Blog; see `apps/blog/src/app/entry-attributes.ts`).
 
@@ -63,7 +62,7 @@ Choose categories from the list in `apps/blog/content/categories.yml`, to avoid 
 
 - Start headings at `##`. `#` is used for the post title (`check:frontmatter` checks this for published posts).
 - Give every code block a language (` ```csharp ` and so on); Shiki highlights it. Only the languages listed in `additionalLangs` in `apps/blog/vite.config.ts` are available. To use another language, add it there.
-- Write in Japanese, matching the style of the existing posts. Never invent the user's words or experiences. When unsure, ask the user.
+- Write in Japanese, matching the style of the existing posts. Always apply the `neko3cs-tone` skill (even when not explicitly asked) and review the draft to remove AI-sounding prose (overused bold emphasis, formulaic transitions, stiff phrasing). Never invent the user's words or experiences. When unsure, ask the user.
 
 ### Images
 
@@ -105,7 +104,6 @@ Paste the `<blockquote>` copied from the post's "Embed" option as a Markdown blo
 
 ## Drafts
 
-- Keep unfinished posts with `Draft: true`. They do not appear on the site, in the sitemap or in the feeds. Fill in `Date` and `URL` even for drafts.
-- A draft's body, title and URL are excluded from the build output (`apps/blog/src/server/exclude-drafts.ts`). However, **the file name (slug) remains in the output JavaScript.** Do not put anything in a slug that must stay private before publication.
-- To publish, remove `Draft: true` and set `Date` to the publication date and time.
-- A pull request may be merged while the post is still a draft (it will not be published).
+- For new posts, open the PR **without** `Draft` (published state). The `Protect main branch` ruleset prevents accidental publication before merge, and omitting `Draft` avoids merging a post with `Draft: true` left on by mistake.
+- Set `Draft: true` only when you intentionally need a post in `main` to stay unpublished (such as unpublishing an existing post without deleting it). Fill in `Date` and `URL` even when `Draft: true`.
+- A `Draft: true` post does not appear on the site, in the sitemap, or in the feeds, and its body, title, and URL are excluded from the build output (`apps/blog/src/server/exclude-drafts.ts`). However, **the file name (slug) remains in the output JavaScript.** Do not put anything in a slug that must stay private.
