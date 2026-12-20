@@ -28,8 +28,8 @@ export default defineConfig(() => ({
             themes: ['github-light'],
             // 記事のコードブロックで使っている言語（scripts/import-hatena.mjs の LANGUAGES と揃える）
             additionalLangs: [
-              'shellscript', 'csharp', 'cpp', 'java', 'javascript', 'python', 'sql', 'json', 'powershell',
-              'xml', 'cmake', 'qml', 'bicep', 'viml', 'latex', 'html', 'csv', 'yaml',
+              'shellscript', 'csharp', 'cpp', 'java', 'javascript', 'typescript', 'tsx', 'python', 'sql', 'json', 'powershell',
+              'xml', 'cmake', 'qml', 'bicep', 'viml', 'latex', 'html', 'csv', 'yaml', 'markdown', 'gherkin', 'mermaid', 'ini',
             ],
           },
           highlight: { theme: 'github-light' },
