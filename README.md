@@ -65,7 +65,7 @@ gh secret set CLOUDFLARE_ACCOUNT_ID
 
 ## 失ったときの作り直し（復旧）
 
-IaC は使っていません。Cloudflare や GitHub の設定（DNS、API トークン、Secrets、`main` のルールセット）を失ったときの、戻し方と作り直す手順は [docs/recovery.md](docs/recovery.md) にまとめています。Secrets の値は読み出せないので、パスワードマネージャーに入れておきます。
+`main` のルールセットは、Terraform（`terraform/`）で管理しています。Worker とカスタムドメインは Wrangler（`apps/blog/wrangler.jsonc`）の担当で、ゾーン共通の設定は、このリポジトリの対象外です。設定を失ったときの、戻し方と作り直す手順は [docs/recovery.md](docs/recovery.md) にまとめています。Secrets の値は読み出せないので、パスワードマネージャーに入れておきます。
 
 ## 記事を書く
 

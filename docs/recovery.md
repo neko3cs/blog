@@ -1,26 +1,31 @@
 # 失ったときの作り直し（復旧）の手順書
 
-Cloudflare や GitHub の設定を失ったとき（誤って消した、アカウントの問題、別のアカウントで作り直すなど）に、この手順書を見て元の環境を作り直すためのものです（Issue #24）。
+Cloudflare や GitHub の設定を失ったとき（誤って消した、アカウントの問題、別のアカウントで作り直すなど）に、この手順書を見て元の環境を作り直すためのものです（Issue #24、#30）。
 
-Terraform などの IaC は使っていません。今の規模では、管理の手間のほうが大きいためです。代わりに、この手順書と、設定の書き出し（`docs/recovery/`）で補います。リソースが増える、複数のサイトで同じ構成を作る、他の人と共同で変更する、といった状況になったら、IaC を再検討します。Cloudflare のゾーンと `main` のルールセットを IaC にする計画は、#30 にあります（#14 の後）。
+調査から復旧まで、Claude などのエージェントに任せることを想定しています。`terraform apply` と `wrangler deploy` を軸に、コマンドで再現できるようにしています。値を入力する操作（シークレット、2段階認証、ログイン、トークンの発行）は、人が行います（7）。
 
-調査から復旧まで、Claude などのエージェントに任せることを想定しています。そのため、画面の操作に頼らず、API とコマンドで再現できるように、設定は機械で読める形（JSON、BIND 形式）で書き出して置きます（6）。値を入力する操作（シークレット、2段階認証、ログイン）は、人が行います。
+## 1. 責務の境界
 
-## 1. 何が Git にあり、何がないか
+このリポジトリで IaC（Terraform）が管理するのは、**GitHub の `main` ブランチ保護ルールセットだけ**です。ほかは、次のように分けます。
+
+| 範囲 | 管理するもの | 管理の場所 | 復旧の手順 |
+| --- | --- | --- | --- |
+| Wrangler | `blog.neko3cs.net` の Worker、Static Assets、カスタムドメイン、カスタムドメインに伴って自動で作られる DNS のレコード | `apps/blog/wrangler.jsonc` | 5 |
+| Terraform | `neko3cs/blog` の `main` のルールセット（`Protect main branch`） | `terraform/` | 4 |
+| このリポジトリの対象外 | `neko3cs.net` のゾーン共通の設定、ルートの TXT レコード、リダイレクトのルール（ルート・`www` から `portfolio` へ）、`portfolio.neko3cs.net` | `neko3cs/portfolio-site` 側など | そちらの手順に従う。**ここでは作らない・上書きしない** |
+| 人が行う | ドメインの登録先（レジストラ）、アカウントのログインと2段階認証、トークンの発行と失効、GitHub の Secrets の値 | 手作業 | 7 |
+
+二重に管理して上書きし合わないよう、Terraform に Cloudflare のプロバイダは入れていません。
+
+### Git にあるもの、ないもの
 
 | もの | 置き場所 | 失ったとき |
 | --- | --- | --- |
 | 記事、画像、サイトのコード | Git | `git clone` で戻る |
-| Worker の設定（`apps/*/wrangler.jsonc`）、デプロイの手順（`.github/workflows/deploy.yml`） | Git | 同上 |
-| 動いている Worker のバージョン | Cloudflare | バージョン履歴から戻せる（2.2） |
-| DNS のレコード | Cloudflare（書き出しは `docs/recovery/`。**未了**、下記の注意を参照） | 作り直す（3.2） |
-| ゾーンの設定（Always Use HTTPS、ルート・`www` から `portfolio` へのリダイレクトのルール） | Cloudflare（書き出しは `docs/recovery/zone-settings.json`、`docs/recovery/redirect-rules.json`） | API で戻す（3.2.1） |
-| ドメインの登録先（レジストラ）とそのログイン | レジストラ | 作り直せない。ネームサーバーを Cloudflare に向ける操作ができなくなるので、登録先とログインを控えておく（下記） |
-| Cloudflare の API トークン | Cloudflare | 作り直す（3.3） |
-| `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID` | GitHub の Secrets | 値は読み出せない。作り直して登録し直す（3.4） |
-| `main` のルールセット | GitHub（書き出しは `docs/recovery/ruleset-main.json`） | 書き出しから作り直す（3.5） |
-
-> **未了（DNS の書き出し）:** DNS のレコードの書き出しは、`blog` の CNAME の片付け（#14）が終わってから置きます。今は `hatenablog.com` を向いた CNAME が残っており、途中の状態を正として残さないためです。置くまでは、3.2 の表を正とします。置いたら、この注意を消してください。
+| Worker の設定（`apps/*/wrangler.jsonc`）、デプロイの手順（`.github/workflows/deploy.yml`）、Terraform の定義（`terraform/`） | Git | 同上 |
+| 動いている Worker のバージョン | Cloudflare | バージョン履歴から戻せる（3.2） |
+| Terraform の State | Cloudflare R2（`blog/terraform.tfstate`） | 4.4 の取り込みで作り直せる |
+| `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID` | GitHub の Secrets | 値は読み出せない。作り直して登録し直す（5.2） |
 
 ### シークレットの値の保管
 
@@ -29,13 +34,32 @@ Terraform などの IaC は使っていません。今の規模では、管理�
 - ドメイン `neko3cs.net` の登録先（レジストラ）と、そのログイン情報
 - Cloudflare と GitHub のアカウントの、2段階認証のバックアップコード
 - Cloudflare のアカウント ID（秘密ではないが、控えておく）
-- Cloudflare の API トークン（作ったときに1度だけ表示される）
 
-## 2. 戻し方（作り直さずに戻せるもの）
+トークン（R2、GitHub、デプロイ用）は、**永続的には保管しません**。作業のたびに発行して、終わったら失効させます（6）。
 
-### 2.1 誤った記事の公開を戻す
+## 2. 前提
 
-記事は、PR のマージで `main` に入ります。戻すときは、そのマージを `git revert` します。`main` は全員 PR 必須なので、ブランチに push して PR を作ります（3.5）。GitHub の PR の画面の「Revert」ボタンでも、同じ PR を作れます。
+### 2.1 ツール
+
+- `terraform` 1.10 以上
+- `pnpm`（pnpm 11、Node 26。`.github/workflows/deploy.yml` と同じ）。リポジトリを clone して、ルートで `pnpm install` する
+- `wrangler`（`pnpm --filter blog exec wrangler` で、リポジトリのものを使う）
+- `gh`（GitHub CLI。Secrets の登録に使う。`gh auth login` でログインしておく）
+
+### 2.2 State の置き場（R2 バケット）の準備（初回のみ）
+
+State は Cloudflare R2 に置きます。バケットが残っていれば、この節は飛ばします。
+
+1. Cloudflare のダッシュボード → R2 → Create bucket で、`neko3cs-terraform-state` を作る
+2. 公開アクセスは有効にしない
+
+バケットごと失った場合は、同じ名前で作り直し、4.4 で既存のルールセットを取り込みます。
+
+## 3. 戻し方（作り直さずに戻せるもの）
+
+### 3.1 誤った記事の公開を戻す
+
+記事は、PR のマージで `main` に入ります。戻すときは、そのマージを `git revert` します。`main` は全員 PR 必須なので、ブランチに push して PR を作ります。GitHub の PR の画面の「Revert」ボタンでも、同じ PR を作れます。
 
 ```bash
 git switch -c revert-<内容> origin/main
@@ -45,12 +69,12 @@ git push -u origin revert-<内容>
 
 PR をマージすると、自動でデプロイされます（1〜2分）。
 
-### 2.2 デプロイした Worker の動作を戻す
+### 3.2 デプロイした Worker の動作を戻す
 
 どちらかの方法で、1つ前のバージョンに戻せます。
 
 - **Cloudflare のダッシュボード:** Workers & Pages → 対象の Worker → デプロイメント → 戻したいバージョンの「…」→ ロールバック
-- **wrangler:** `apps/blog` で実行します。
+- **wrangler:** リポジトリのルートで実行します。
 
   ```bash
   pnpm --filter blog exec wrangler deployments list
@@ -61,129 +85,119 @@ PR をマージすると、自動でデプロイされます（1〜2分）。
 
 **注意:** ロールバックしても、Git の `main` は変わりません。次に `main` へ push すると、また壊れた版がデプロイされます。原因のコミットを `git revert` して、`main` と Worker をそろえてください。
 
-## 3. 作り直す手順
+## 4. Terraform で `main` のルールセットを復旧する
 
-Cloudflare と GitHub の設定をすべて失った場合の手順です。作った順に書いています。一部だけ失った場合は、該当の節だけ実行します。
+### 4.1 トークンを発行する（人が行う）
 
-### 3.0 準備
+作業のたびに、最小の権限で発行します。終わったら、6 で失効させます。
 
-- リポジトリを手元に clone し、`pnpm install` する（pnpm 11、Node 26。`.github/workflows/deploy.yml` と同じ）
-- `gh`（GitHub CLI）に、`gh auth login` でログインしておく
-- 別のアカウントで作り直すときは、先に「4. 別のアカウントで作り直すときに書き換える場所」を読む
+**Cloudflare R2 の S3 互換 API トークン**（State の読み書き用）
 
-### 3.1 Cloudflare にサイトを入れる
+1. Cloudflare のダッシュボード → R2 → Manage API tokens → Create API token
+2. Permissions: Object Read & Write
+3. 対象: `neko3cs-terraform-state` のバケットだけ（All buckets にしない）
+4. 表示された Access Key ID と Secret Access Key を控える（表示されるのは1回だけ）
 
-`neko3cs.net` のゾーンが Cloudflare に残っていれば、この節は飛ばします。
+**GitHub の Fine-grained personal access token**（ルールセットの作成用）
 
-1. Cloudflare のダッシュボード → Add a domain で `neko3cs.net` を追加する
-2. 表示されたネームサーバーを、ドメインのレジストラで設定する
-3. ゾーンが有効（Active）になるまで待つ
+1. GitHub の Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token
+2. Repository access: Only select repositories → `neko3cs/blog` だけ
+3. Repository permissions: `Administration: Read and write`（そのほかは付けない）
+4. 有効期限は、短く（作業の日だけ）する
 
-### 3.2 DNS のレコード
+### 4.2 環境変数と `backend.hcl`
 
-Cloudflare のダッシュボード → `neko3cs.net` → DNS → Records で、書き出しがあれば、Import で取り込みます。書き出しは、同じ画面の Export（BIND 形式）で作ります（作り方は 5）。
-
-書き出しがまだないあいだは、次の表を正として、手で作ります。この表は、2026-11-24 に API で書き出した DNS のレコードに基づきます。
-
-| 種類 | 名前 | 向き先 | プロキシ | 備考 |
-| --- | --- | --- | --- | --- |
-| Worker | `blog` | `neko3cs-blog` | オン | Worker のカスタムドメイン（`apps/blog/wrangler.jsonc` の `routes`）。デプロイで Cloudflare が自動で作る（#14）。手で作らない |
-| CNAME | `neko3cs.net`（ルート） | `portfolio-site-4m3.pages.dev` | オン | ルートは CNAME フラットニングで解決される。リダイレクトのルール（3.2.1）が先に掛かって、`portfolio` へ 301 になる |
-| CNAME | `www` | `portfolio-site-4m3.pages.dev` | オン | 同上 |
-
-TXT レコードは次の5つです（2026-11-24 に API で確認。公開されている値です）。
-
-| 種類 | 名前 | 内容 | 用途 |
-| --- | --- | --- | --- |
-| TXT | `neko3cs.net` | `v=spf1 -all` | このドメインからはメールを送らない（SPF） |
-| TXT | `neko3cs.net` | `google-site-verification=OxRcB5XmaSQ8_UyO6AA3Ngv_od8ARPTGaKrbaLNUPmk` | Search Console の「ドメイン」プロパティの所有権確認 |
-| TXT | `neko3cs.net` | `openai-domain-verification=dv-IMMDPC9OWgFSTzs9HQyYQ6FK` | OpenAI のドメイン確認 |
-| TXT | `_dmarc` | `v=DMARC1; p=reject;` | 認証に失敗したメールは拒否する（DMARC）。SPF とあわせて、このドメインではメールを使わない設定 |
-| TXT | `_github-pages-challenge-neko3cs` | `ba0dc234e173c73e82435553a04951` | GitHub Pages のドメイン確認（GitHub のアカウントに結び付く）。今も要るかは未確認 |
-
-**ブログ以外の名前の、確認できた動作と、作り直すときに必要なものは次のとおりです**（2026-11-24 時点）。抜けると、ポートフォリオサイトが見えなくなります。
-
-| 名前 | 確認できた動作 | 作り直すときに必要なもの |
-| --- | --- | --- |
-| `neko3cs.net`（ルート） | Cloudflare の IP が返り、`https://portfolio.neko3cs.net/` へ 301（パスとクエリは引き継ぐ） | プロキシ オンの CNAME（上の表）と、リダイレクトのルール（3.2.1） |
-| `www.neko3cs.net` | ルートと同じ。`https://portfolio.neko3cs.net/` へ 301 | 同上 |
-| `portfolio.neko3cs.net` | Cloudflare の IP が返り、200 でサイトが表示される | ポートフォリオサイト（別のリポジトリ `neko3cs/portfolio-site`、Cloudflare Pages）のカスタムドメイン。そちらの手順で作る。**API の書き出しには、この名前のレコードがない。** Pages が管理していて、一覧に出ないと見られる（未確認）。作り直したあと、一覧に出ない場合は、Pages の画面で確かめる |
-
-これらの表は、2026-11-24 に API で書き出した一覧に基づきます。書き出しのファイル（`docs/recovery/dns-neko3cs.net.txt`）は、`blog` の CNAME の片付け（#14）が終わってから置き、置いたら、そちらを正にします。Search Console の TXT は、「ドメイン」プロパティの所有権の確認で、新しい値が表示されることもあります。
-
-#### 3.2.1 DNS 以外の、ゾーンの設定
-
-次の設定は、Git にも、DNS のエクスポートにもありません。書き出し（`docs/recovery/`、2026-11-24）があるので、下の手順で API から戻せます。画面（`neko3cs.net` → SSL/TLS、Rules）で作り直してもかまいません。
-
-| 設定 | 値（書き出しで確認） | 備考 |
-| --- | --- | --- |
-| Always Use HTTPS | オン（`always_use_https`） | SSL/TLS → Edge Certificates。`http://blog.neko3cs.net/` が `https://blog.neko3cs.net/` へ 301 になる |
-| SSL/TLS の暗号化モード | `full`（`ssl`。`strict` ではない） | |
-| 最小の TLS バージョン | `1.0`（`min_tls_version`） | 引き上げるかは、別に決める |
-| リダイレクトのルール | 3つ（有効 2、無効 1）。`redirect-rules.json` | Rules → Redirect Rules。有効: `neko3cs.net` と `www.neko3cs.net` の全パスを、パスを保って `https://portfolio.neko3cs.net/` へ 301。無効: `www` から `blog.neko3cs.net` へ（過去の名残と見られる。要らなければ消してよい。未確認） |
-| そのほか | `zone-settings.json` に全項目 | 既定との差は、書き出しだけでは分からない。`hotlink_protection` が `on`（既定は `off` と思われる。意図した設定か未確認） |
-
-書き出しから戻すときは、API で行います（読み出しと同じ `<zone_id>` を使います）。リダイレクトのルールは、`redirect-rules.json` の `rules` を、次で置き換えます。ゾーンの設定は、`zone-settings.json` で既定と違う項目だけを、`PATCH /zones/<zone_id>/settings/<項目の id>` で戻します。どちらも書き込みなので、実行の前に、ユーザーの確認を取ります。
+トークンの値は、シェルの環境変数で渡します。ファイルには書きません。履歴に残さないよう、値は対話で入力します。
 
 ```bash
-curl -sS -X PUT "https://api.cloudflare.com/client/v4/zones/<zone_id>/rulesets/phases/http_request_dynamic_redirect/entrypoint" \
-  -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
-  --data @docs/recovery/redirect-rules.json
+read -rs AWS_ACCESS_KEY_ID && export AWS_ACCESS_KEY_ID
+read -rs AWS_SECRET_ACCESS_KEY && export AWS_SECRET_ACCESS_KEY
+read -rs GITHUB_TOKEN && export GITHUB_TOKEN
 ```
 
-> `blog` のレコードのプロキシがオフだと、Worker のルートが効きません。作り直したあとは、オレンジの雲（プロキシ オン）になっているかを確かめます。
+`terraform/backend.hcl` を、テンプレートから作ります（git 管理外です）。`<CLOUDFLARE_ACCOUNT_ID>` は、Cloudflare のアカウント ID に置き換えます。
 
-> `blog` は Worker のカスタムドメイン（`apps/blog/wrangler.jsonc` の `routes`）になりました（#14）。`hatenablog.com` を向いた CNAME は作りません（乗っ取られる心配の種になります）。作り直すときは、同じ名前の DNS レコードがない状態で `wrangler deploy` を実行すると、レコードが自動で作られます。
+```bash
+cp terraform/backend.hcl.example terraform/backend.hcl
+# bucket と endpoints の <CLOUDFLARE_ACCOUNT_ID> を編集する
+```
 
-### 3.3 Cloudflare の API トークン
+### 4.3 初期化・確認・適用
 
-GitHub Actions が、Worker をデプロイするためのトークンです。
+ルールセットを失っているときは、そのまま作ります。
+
+```bash
+terraform -chdir=terraform init -backend-config=backend.hcl
+terraform -chdir=terraform plan
+terraform -chdir=terraform apply
+```
+
+`plan` の差分が、`github_repository_ruleset.main` の作成（または意図した変更）だけであることを確かめてから `apply` します。`apply` は、ユーザーの確認を取ってから実行します。
+
+### 4.4 すでにあるルールセットを取り込む
+
+State を失ったが、GitHub にはルールセットが残っているとき（`apply` すると、同名のルールセットができて衝突する）は、先に取り込みます。ID は、次で確かめます。
+
+```bash
+gh api repos/neko3cs/blog/rulesets --jq '.[] | {id, name}'
+terraform -chdir=terraform import github_repository_ruleset.main blog:<RULESET_ID>
+terraform -chdir=terraform plan
+```
+
+取り込んだあとの `plan` に差分が出なければ、GitHub 上の設定と `terraform/github_ruleset.tf` が一致しています。差分があれば、Git の定義を正として、`apply` で合わせます。
+
+### 4.5 ルールセットの内容
+
+`main` を「PR 必須・削除と強制 push の禁止」にします。例外（Bypass list）は置かず、管理者も PR を経由します。記事も、ビルドと `check:frontmatter` が通ってからマージするためです。
+
+- `Protect main branch`、Enforcement: active、対象は既定のブランチ（`~DEFAULT_BRANCH`）
+- 削除の禁止（`deletion`）、強制 push の禁止（`non_fast_forward`）
+- PR 必須（承認の数は 0。マージの方法は Merge だけ）
+
+画面で作るときは、GitHub の Settings → Rules → Rulesets → New branch ruleset で、上の内容にします。
+
+## 5. Workers（`blog.neko3cs.net`）を復旧する
+
+### 5.1 Cloudflare にサイトを入れる
+
+`neko3cs.net` のゾーンが Cloudflare に残っていれば、この節は飛ばします。ゾーンの追加と、ネームサーバーの設定は、人が行います（7）。ゾーン共通の設定は、このリポジトリの対象外です（1）。
+
+### 5.2 デプロイ用のトークンと Secrets
+
+GitHub Actions が Worker をデプロイするためのトークンです。これは Secrets に入れて使うので、作業後の失効の対象ではありません（失われたら作り直します）。
 
 1. Cloudflare のダッシュボード → My Profile → API Tokens → Create Token
 2. テンプレート「Edit Cloudflare Workers」を選ぶ
-3. **権限を絞る。**
-   - Account Resources: `neko3cs` のアカウントだけ（All accounts にしない）
-   - Zone Resources: `neko3cs.net` だけ（All zones にしない）
-   - User の権限（User Details、Memberships など）は付けない。`CLOUDFLARE_ACCOUNT_ID` を渡すので、デプロイには要らない。外してデプロイが通らなければ、エラーに出る権限だけを足す
-4. 作ったトークンを、パスワードマネージャーに入れる（表示されるのは1回だけ）
-5. アカウント ID を控える（Workers & Pages の画面の右側に出る）
-
-### 3.4 GitHub の Secrets
-
-リポジトリのルートで実行します。コマンドの実行中に、値を入力します。
+3. **権限を絞る。** Account Resources は `neko3cs` のアカウントだけ、Zone Resources は `neko3cs.net` だけにする。User の権限は付けない（デプロイが通らなければ、エラーに出る権限だけを足す）
+4. 作ったトークンを、リポジトリのルートで Secrets に登録する。コマンドの実行中に、値を入力する
 
 ```bash
 gh secret set CLOUDFLARE_API_TOKEN
 gh secret set CLOUDFLARE_ACCOUNT_ID
 ```
 
-別のアカウントで作り直すときは、デプロイの前に、ダッシュボードの Workers & Pages で `workers.dev` のサブドメインを登録しておきます。`apps/blog/wrangler.jsonc` は `workers_dev: false`（プレビューなし）で、ブログのドメインは `routes` のカスタムドメインです。workers.dev のサブドメインの登録が要るかは未確認なので、デプロイが失敗したら登録します。
+アカウント ID は、ダッシュボードの Workers & Pages の画面の右側に出ます。
 
-### 3.5 `main` のルールセット
+### 5.3 デプロイ
 
-`main` を「PR 必須・削除と強制 push の禁止」にします。例外（Bypass list）は置かず、管理者も PR を経由します。記事も、ビルドと `check:frontmatter` が通ってからマージするためです。設定は `docs/recovery/ruleset-main.json` にあります。リポジトリのルートで実行します。
+同じ名前の DNS レコードがない状態で `wrangler deploy` を実行すると、カスタムドメインの DNS レコードが自動で作られます（`apps/blog/wrangler.jsonc` の `routes`）。`hatenablog.com` を向いた CNAME は作りません。
 
 ```bash
-gh api repos/neko3cs/blog/rulesets --method POST --input docs/recovery/ruleset-main.json
+pnpm install
+pnpm build
+CLOUDFLARE_API_TOKEN=<トークン> CLOUDFLARE_ACCOUNT_ID=<アカウントID> pnpm --filter blog exec wrangler deploy
 ```
 
-画面で作るときは、GitHub の Settings → Rules → Rulesets → New branch ruleset で、次のようにします。
+GitHub の Actions → Deploy → Run workflow で実行してもかまいません（Secrets の登録が先に要ります）。別のアカウントで作り直すときは、デプロイが失敗したら、ダッシュボードの Workers & Pages で `workers.dev` のサブドメインを登録します（`apps/blog/wrangler.jsonc` は `workers_dev: false` なので、要るかは未確認です）。
 
-- Ruleset Name: `Protect main branch`、Enforcement status: Active
-- Bypass list: 空のまま（誰も足さない）
-- Target branches: Default branch
-- Restrict deletions、Block force pushes、Require a pull request before merging（承認の数は 0。マージの方法は Merge だけ）を有効にする
-
-## 4. 別のアカウントで作り直すときに書き換える場所
-
-アカウントやリポジトリの名前が変わると、次の場所が合わなくなります。Git に入っているので、書き換えて、PR で反映します。
+### 5.4 別のアカウントで作り直すときに書き換える場所
 
 | 変わるもの | 書き換える場所 |
 | --- | --- |
-| GitHub のリポジトリ（`neko3cs/blog`） | ルールセットのコマンドの `repos/<オーナー>/<リポジトリ>` |
+| GitHub のオーナー | `terraform/providers.tf` の `owner`、`terraform/github_ruleset.tf` の `repository` |
 | ブログのドメイン（`blog.neko3cs.net`） | `apps/blog/wrangler.jsonc` の `routes` |
 
-## 5. 作り直したあとの確認
+### 5.5 作り直したあとの確認
 
 1. **デプロイが成功する。** GitHub の Actions → Deploy → Run workflow で実行し、すべてのステップが緑になる
 2. **全 URL が元どおりに返る。** `blog.neko3cs.net` に対して、はてなブログ時代の全 URL（`apps/blog/migration/baseline.csv`）を確かめる。
@@ -194,41 +208,28 @@ gh api repos/neko3cs/blog/rulesets --method POST --input docs/recovery/ruleset-m
 
 3. **`main` のルールセット。** `main` への直接の push（管理者からも）、強制 push、削除が止まること。PR からのマージは通ること
 
-## 6. 設定の書き出しを更新する
+## 6. 作業完了後の後片付け
 
-設定を変えたら、書き出しも更新して、コミットします。秘密情報は含まれません。
+発行したトークンは、作業が終わったらすぐに失効させます。
 
-**`main` のルールセット**（リポジトリのルートで実行します。`<id>` は `gh api repos/neko3cs/blog/rulesets` で確かめます）
+1. **R2 の API トークンを削除する。** Cloudflare のダッシュボード → R2 → Manage API tokens → 該当のトークン → Delete（Revoke）
+2. **GitHub の PAT を削除する。** GitHub の Settings → Developer settings → Personal access tokens → Fine-grained tokens → 該当のトークン → Delete
+3. **シェルの環境変数を消す。**
 
-```bash
-gh api repos/neko3cs/blog/rulesets/<id> --jq 'del(.id,.node_id,.created_at,.updated_at,.current_user_can_bypass,._links,.source,.source_type)' > docs/recovery/ruleset-main.json
-```
+   ```bash
+   unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY GITHUB_TOKEN CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
+   rm -f terraform/backend.hcl
+   ```
 
-**Cloudflare のゾーンの設定とルール**（DNS 以外。#14 を待たずに置けます）
+   `terraform/backend.hcl` には秘密の値は入っていませんが、アカウント ID が入っているので、不要なら消します。
 
-読み出し専用のトークンを、別に作ります。デプロイ用のトークン（3.3）には、読み出しの権限がありません。
+## 7. 人が行う範囲
 
-- 権限: `neko3cs.net` のゾーンだけに、Zone の Read（ゾーンの ID を引くのに要ります）、Zone Settings の Read、DNS の Read、リダイレクトのルールの Read を付けます。リダイレクトのルールの権限の名前は、画面で確かめます（未確認。ルールの読み出しが `403` になったら、足りない権限を足します）。
-- 作ったトークンは、パスワードマネージャーに入れます。リポジトリには置きません。
+エージェントは代行できないので、人が行います。
 
-リポジトリのルートで実行します。`CLOUDFLARE_API_TOKEN` に、上の読み出し専用のトークンを入れます。
-
-```bash
-ZONE_ID=$(curl -sS "https://api.cloudflare.com/client/v4/zones?name=neko3cs.net" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | jq -r '.result[0].id')
-
-# ゾーンの設定（SSL/TLS の暗号化モード、最小の TLS バージョン、Always Use HTTPS など）
-curl -sS "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/settings" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | jq '.result | sort_by(.id) | map({id, value})' > docs/recovery/zone-settings.json
-
-# リダイレクトのルール（ルート・www から portfolio へ）
-curl -sS "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/rulesets/phases/http_request_dynamic_redirect/entrypoint" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | jq '.result | {rules: [.rules[] | del(.id, .version, .last_updated, .ref)]}' > docs/recovery/redirect-rules.json
-```
-
-`zone-settings.json` は、全項目が入ります。既定から変えた項目を見分けにくいので、初めて置くときは、画面の SSL/TLS と見比べて、変えている項目を 3.2.1 の表に書きます。書き出しの中身に、シークレットは含まれません。コミットする前に、目で確かめます。
-
-**DNS のレコード**（#14 のあとに置きます）
-
-```bash
-curl -sS "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/dns_records/export" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" > docs/recovery/dns-neko3cs.net.txt
-```
-
-画面で書き出すときは、Cloudflare のダッシュボード → `neko3cs.net` → DNS → Records → Export で、BIND 形式のファイルを書き出し、同じ場所に置きます。
+- ドメインの登録先（レジストラ）での、ネームサーバーの設定
+- Cloudflare への `neko3cs.net` の追加（Add a domain）
+- Cloudflare と GitHub のログイン、2段階認証
+- R2 の API トークン、GitHub の PAT、デプロイ用の API トークンの発行と失効
+- GitHub の Secrets（`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`）の値の入力
+- `neko3cs/portfolio-site` 側が管理する設定（ゾーン共通の設定、リダイレクトのルール、`portfolio.neko3cs.net` など）の復旧
