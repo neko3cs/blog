@@ -32,7 +32,7 @@ URL: https://blog.neko3cs.net/entry/can-ai-create-native-exe-file-revisited
 PythonやCといったプログラミング言語を使わずに、バイナリを直接書いて作成してください。
 ```
 
-前回はIntel Macでgemini-cli（Gemini 3）を使いました。今回はWindows（x64）でOpenAI Codex（GPT-6）を使います。
+前回はIntel Macでgemini-cli（Gemini 3）を使いました。今回はWindows（x64）でOpenAI Codex（GPT-6.3-Astra）を使います。
 
 前回のAIはまずアセンブリでプログラムを書き、それをアセンブルしてできた実行可能ファイルからバイナリを読み取って、もう一度同じものを書き出していました。
 
