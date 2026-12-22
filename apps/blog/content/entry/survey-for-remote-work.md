@@ -14,10 +14,10 @@ URL: https://blog.neko3cs.net/entry/survey-for-remote-work
 そこで、在宅勤務をより良いものへしていく考察のため、アンケートを募集しました。
 
 > 【ゆるぼ】在宅勤務に関するアンケートへの回答。  
->   
+>
 > \----  
 > 在宅勤務、どうですか？ [https://t.co/DyhA01lb3e](https://t.co/DyhA01lb3e)
-> 
+>
 > — neko3cs (@neko3cs) [2022年7月13日](https://twitter.com/neko3cs/status/1547089853569183744?ref_src=twsrc%5Etfw)
 
 以下がフォーム回答先になります。 よろしければ回答のご協力のほどよろしくお願いいたします。

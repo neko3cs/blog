@@ -9,7 +9,7 @@ Date: 2019-09-10T23:22:15+09:00
 URL: https://blog.neko3cs.net/entry/docker-kubernetes-handson-for-csharp-engineers-report
 ---
 
-『C#エンジニアのための dockerコンテナ・kubernetesハンズオン (再)』に参加しました。
+『C#エンジニアのためのdockerコンテナ・kubernetesハンズオン (再)』に参加しました。
 
 [C#エンジニアのための dockerコンテナ・kubernetesハンズオン (再) (2019/09/10 19:00〜)](https://csharp-tokyo.connpass.com/event/142319/)
 
@@ -40,7 +40,7 @@ URL: https://blog.neko3cs.net/entry/docker-kubernetes-handson-for-csharp-enginee
 
 本セミナー参加の目的はノータッチだったkubernetesの知見を得ることでしたが、どんなものか、どう操作するかの基本は理解出来たと思います。
 
-筆者dockerもまだまだ知見が浅いので、行き着く先はAKSとかでkubernetes扱えるようになるまで、コンテナ技術のスキルが身につけられるように頑張りたいと思います。
+筆者dockerもまだまだ知見が浅いので、行き着く先はAKSとかでkubernetes扱えるようになるまで、コンテナ技術のスキルを身につけられるよう頑張りたいと思います。
 
 ## LTの聴講
 

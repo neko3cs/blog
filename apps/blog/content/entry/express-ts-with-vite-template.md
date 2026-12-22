@@ -16,16 +16,16 @@ URL: https://blog.neko3cs.net/entry/express-ts-with-vite-template
 
 ## 使い方
 
-以下のツールがインストール済みなことが前提条件です。
+以下のツールをインストールしておく必要があります。
 
 - [Node.js](https://nodejs.org/ja/download/)
 - [Yarn](https://yarnpkg.com/getting-started/install)
 
 githubのREADMEにも記載しましたが、リポジトリ右上の「Use this template」からリポジトリを作成して使用します。
 
-リポジトリを作成してクローンしたら、 `yarn install` でパッケージを取得します。
+リポジトリを作成してクローンしたら、 `yarn install`でパッケージを取得します。
 
-パッケージの取得が終わったら `yarn vite dev` などして動作確認してみてください。
+パッケージの取得が終わったら`yarn vite dev`などして動作確認してみてください。
 
 ## 内容について
 
@@ -33,11 +33,11 @@ githubのREADMEにも記載しましたが、リポジトリ右上の「Use this
 
 デフォルトで一応動くアプリが展開される様にしています。
 
-アプリは `http://{host_name}:3000/` で「Hello Express with TypeScript!」というメッセージを取得するAPIを用意しています。
+アプリは`http://{host_name}:3000/`で「Hello Express with TypeScript!」というメッセージを取得するAPIを用意しています。
 
-また、 `http://{host_name}:3000/coffee/all` で JSON 形式でデータを取得するAPIを用意しています。
+また、 `http://{host_name}:3000/coffee/all`でJSON形式のデータを取得するAPIを用意しています。
 
-適宜、 `main.ts` と `routes/coffee.ts` を修正、削除するなりして使ってください。
+適宜、 `main.ts`と`routes/coffee.ts`を修正、削除するなりして使ってください。
 
 ### デフォルトで追加しているパッケージ
 
@@ -53,13 +53,13 @@ githubのREADMEにも記載しましたが、リポジトリ右上の「Use this
 | [vite](https://github.com/vitejs/vite) | ビルドツールとして利用するため |
 | [vite-plugin-node](https://github.com/axe-me/vite-plugin-node) | viteを用いてNode.jsアプリケーションをホストするため |
 
-また、その他型情報（ `@types/*` ）も追加しています。
+また、その他型情報（`@types/*`）も追加しています。
 
 ## 作ってみた感想など
 
 Viteはフロントエンド向けのビルドツールだからかデフォルトではExpressはサポートされていない様です。
 
-なので、今回は [axe-me/vite-plugin-node](https://github.com/axe-me/vite-plugin-node) というライブラリを用いて、Vite で Express アプリをビルド、実行出来るテンプレートを作成してみました。
+なので、今回は[axe-me/vite-plugin-node](https://github.com/axe-me/vite-plugin-node)というライブラリを用いて、ViteでExpressアプリをビルド、実行出来るテンプレートを作成してみました。
 
 よく使う、特殊な構成のアプリケーションはテンプレート化しておくと後で開発効率が上がるので今後も必要に応じてボイラーテンプレートを作ってみようと思います。
 

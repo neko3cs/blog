@@ -12,17 +12,17 @@ URL: https://blog.neko3cs.net/entry/how-to-using-multi-github-account
 
 その対応方法をメモしておきます。
 
-### 手順
+## 手順
 
 SSHキーをアカウント分用意しておきます。
 
-以下のように、 `-f` オプションを指定して実行するとファイル名を分けられます。
+以下のように、 `-f`オプションを指定して実行するとファイル名を分けられます。
 
 ```powershell
 ssh-keygen -t rsa -b 4096 -C "<メールアドレス>" -f ~/.ssh/<ファイル名>
 ```
 
-今回は個人アカウントを `github-personal` 、会社アカウントを `github-company` とします。
+今回は個人アカウントを`github-personal` 、会社アカウントを`github-company`とします。
 
 その後、作成したそれぞれのキーを各アカウントに登録します。
 
@@ -32,7 +32,7 @@ ssh-keygen -t rsa -b 4096 -C "<メールアドレス>" -f ~/.ssh/<ファイル�
 
 最後にSSHの設定ファイルを作成します。
 
-`~/.ssh/config` に以下の内容を記載します。
+`~/.ssh/config`に以下の内容を記載します。
 
 ```text
 Host github.com
@@ -48,9 +48,9 @@ Host github.com
 
 これで設定は終わりました。
 
-### Tips
+## Tips
 
-接続を明確に分けたい場合はSSH設定ファイルの `Host` の項目をホスト名ではなく別名を付けるといいと思います。
+接続を明確に分けたい場合はSSH設定ファイルの`Host`の項目をホスト名ではなく別名を付けるといいと思います。
 
 ```text
 Host github-personal
@@ -64,16 +64,16 @@ Host github-company
     User git
 ```
 
-その場合、 `git clone` する際のURLも変わります。
+その場合、 `git clone`する際のURLも変わります。
 
 ```powershell
 // git@github.com -> git@github-personal
 git clone git@github-personal:neko3cs/HogeHogeRepository.git
 ```
 
-また、それぞれのリポジトリでのアカウントの切り分けは `git config --local` で各々設定を変えるか、次のようなシェル関数をrcファイルに用意して切り替えることになります。
+また、それぞれのリポジトリでのアカウントの切り分けは`git config --local`で各々設定を変えるか、次のようなシェル関数をrcファイルに用意して切り替えることになります。
 
-以下はPowerShellの例で、 $PROFILE に追記しておくとどこからでも呼べるようになります。
+以下はPowerShellの例で、 $PROFILEに追記しておくとどこからでも呼べるようになります。
 
 ```powershell
 function ChangeTo-PersonalGitAccount {
@@ -84,4 +84,4 @@ function ChangeTo-PersonalGitAccount {
 
 ## 2024-3-27 追記
 
-冷静に考えたらHTTPS接続を使った方が楽だということに気づきました。 そもそも、アカウント複数運用する人はHTTPSで接続・認証し、 `git config --local user.(name|email)` でユーザーを個別に設定しておくといいと思います。 この記事はSSH認証を用いたい人向けということで参考にしてください。
+冷静に考えたらHTTPS接続を使った方が楽だということに気づきました。 そもそも、アカウント複数運用する人はHTTPSで接続・認証し、 `git config --local user.(name|email)`でユーザーを個別に設定しておくといいと思います。 この記事はSSH認証を用いたい人向けということで参考にしてください。

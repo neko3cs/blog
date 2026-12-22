@@ -12,7 +12,7 @@ URL: https://blog.neko3cs.net/entry/task-and-async-programming-of-csharp
 
 ## Taskとは
 
-C#のTaskとは**Task**です。 これ自体は非同期処理でもなんでもない、ただの処理の手順書に過ぎません。
+C#のTaskとは**Task**です。 これ自体は非同期処理ではなく、ただの処理の手順書に過ぎません。
 
 ```text
 // 返ってきてるのはHTTP GETするという手順のみ
@@ -88,9 +88,9 @@ private async Task GetMarkdownAsync()
 
 Taskは`await`キーワードを使って待ちましょう。
 
-他にも`Task.Wait()`、`Task.Result`、`Task.GetAwaiter().GetResult()`等の方法でTaskを待つことが出来ますが、 これらはTaskが完了するまで呼び出し元スレッドの処理を停止させます。 <sup id="fnref-9b6165d8"><a href="#fn-9b6165d8">\*2</a></sup>
+他にも`Task.Wait()`、`Task.Result`、`Task.GetAwaiter().GetResult()`等でもTaskを待てます。これらはTaskが完了するまで呼び出し元スレッドの処理を停止させます。 <sup id="fnref-9b6165d8"><a href="#fn-9b6165d8">\*2</a></sup>
 
-コンソールアプリの場合は慣例の`Console.ReadLine()`でアプリが終了しないようにする代わりになるため問題ではありません。 ですが、WinFormsやWPFのようなUIのあるアプリの場合はどうでしょうか？
+コンソールアプリの場合は慣例の`Console.ReadLine()`でアプリが終了しないようにする処理を代替できるため問題ではありません。 ですが、WinFormsやWPFのようなUIのあるアプリの場合はどうでしょうか？
 
 呼び出し元スレッド = UI実行スレッドが停止してアプリが固まります。 だめですね。
 

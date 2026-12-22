@@ -7,7 +7,7 @@ Date: 2019-04-14T01:07:03+09:00
 URL: https://blog.neko3cs.net/entry/select-on-sql-server-on-linux
 ---
 
-今更ですが、DockerでSQL ServerをmacOSやLinuxでも使えるようになりましたので、 起動と設定、それからGUIツールを使ってデータをSELECTするところまでやってみたいと思います。
+今更ですが、DockerでSQL ServerをmacOSやLinuxでも使えるようになりました。今回は起動と設定、それからGUIツールを使ってデータをSELECTするところまでやってみたいと思います。
 
 なお、環境はmacOS Mojaveとし、Dockerが入っていることを前提とします。 また、GUIツールはAzure Data Studioを使用します。
 
@@ -16,7 +16,7 @@ URL: https://blog.neko3cs.net/entry/select-on-sql-server-on-linux
 まずは、SQL ServerのDocker imageを落とします。
 
 ```shellscript
-$ sudo docker pull mcr.microsoft.com/mssql/server:latest
+sudo docker pull mcr.microsoft.com/mssql/server:latest
 ```
 
 そしたら、以下のコマンドでイメージを実行します。
@@ -43,13 +43,13 @@ $ sudo docker run \
 以下のコマンドで実行出来たか確認します。
 
 ```shellscript
-$ sudo docker ps -a
+sudo docker ps -a
 ```
 
 ついでに起動を確認したらコンテナに入ってみましょう。
 
 ```shellscript
-$ sudo docker exec -it sql1 "bash"
+sudo docker exec -it sql1 "bash"
 ```
 
 以下のような結果で起動が確認出来たらおっけーです。
@@ -60,7 +60,7 @@ $ sudo docker exec -it sql1 "bash"
 
 ## SQL Server on Linux Dockerへの接続とSELECT
 
-Azure Data Studioを起動します。 起動したら以下の情報を入力して接続します。 ここでのパスワードはDockerコンテナを実行した際に設定したパスワードになります。
+Azure Data Studioを起動します。 起動したら以下の情報を入力して接続します。 ここでのパスワードはDockerコンテナ実行時に設定したパスワードです。
 
 ![f:id:neko3cs:20190414005354p:plain](/images/20190414/20190414005354.png)
 
@@ -107,4 +107,4 @@ GO
 
 ![f:id:neko3cs:20190414010009p:plain](/images/20190414/20190414010009.png)
 
-これで取り敢えずmacOSでもSQL Serverを使用できる環境が整いました！ ちょっとした開発の確認やテストで使用したい場合などに有効だと思いますのでどんどん活用していきましょう。
+これで取り敢えずmacOSでもSQL Serverを使用できる環境が整いました！　ちょっとした開発の確認やテストで使用したい場合などに有効だと思いますのでどんどん活用していきましょう。

@@ -105,7 +105,7 @@ URL: https://blog.neko3cs.net/entry/ruby-on-rails-study-memo
 - RailsではPOSTされたデータをそのままDBへ格納することは許されていない
   - ForbiddenAttributesError: 検証未チェックエラーの発生
 - `require(:post).permit(:title, :body)`で検証
-  - 「`params`が`:post`というキーを持ち、`params[:post]`は`:title, :body`というキーを持っているハッシュであること」と言う検証をおこなう（この形式のPOST以外はDBへ書き込まない）
+  - `params`に`:post`キーがあり、`params[:post]`は`:title, :body`をキーに持つハッシュかどうかを検証する。それ以外の形式のPOSTはDBへ書き込まない
 
 ## データのバリデーションチェック
 
@@ -141,7 +141,12 @@ URL: https://blog.neko3cs.net/entry/ruby-on-rails-study-memo
 
 ## 削除リクエストの実行
 
-- 例: `<%= link_to '[x]', post_path(post), method: 'delete', data: { confirm: 'Sure?' }, class: 'command' %>`
+- 例
+
+  ```html
+  <%= link_to '[x]', post_path(post), method: 'delete', data: { confirm: 'Sure?' }, class: 'command' %>
+  ```
+
   - ルーティングはpost\_pathだけどGETメソッドと同じなため、明示的に`method: ‘delete'`をつける
   - `data: { confirm: 'Sure?' }`をつけることで削除リクエスト実行前に確認ダイアログを表示できる
 

@@ -13,17 +13,17 @@ URL: https://blog.neko3cs.net/entry/import-excel-to-sql-server-with-powershell
 
 [ImportExcel 7.1.1](https://www.powershellgallery.com/packages/ImportExcel/7.1.1)
 
-Excel を読み取れる PowerShell のコマンドレットです。
+Excelを読み取れるPowerShellのコマンドレットです。
 
-思いつくことは 1 つですね？
+思いつくことは1つですね？
 
-そう、Excel でテストデータを作成し、データベースに `Insert` するスクリプトの作成です。
+そう、Excelでテストデータを作成し、データベースに`Insert`するスクリプトの作成です。
 
 なので、試しに書いてみました。
 
-## `Import-Excel` コマンドレットの使い方
+## `Import-Excel`コマンドレットの使い方
 
-使い方は簡単で、こんな Excel シートに対しては、
+使い方は簡単で、こんなExcelシートに対しては、
 
 ![f:id:neko3cs:20200913230900p:plain](/images/20200913/20200913230900.png)
 
@@ -39,7 +39,7 @@ PS> Import-Excel -Path .\TestData.xlsx -WorksheetName "PriceOfFruits"
 
 ちなみに、シート名を指定せずに実行した場合は1番目のシートが取得対象シートになります。
 
-こんな風にテーブルの開始セルが `A1` から始まっていなくても、
+こんな風にテーブルの開始セルが`A1`から始まっていなくても、
 
 ![f:id:neko3cs:20200913231004p:plain](/images/20200913/20200913231004.png)
 
@@ -59,17 +59,17 @@ PS> Import-Excel -Path .\TestData.xlsx -WorksheetName "AgeOfEmployee" -StartRow 
 
 よく使われそうな数字、文字列、時間、真偽値、あと、バイナリーも一応用意しました。
 
-テストデータとなる Excel は以下の通りです。<sup id="fnref-1d9822cc"><a href="#fn-1d9822cc">\*1</a></sup>
+テストデータとなるExcelは以下の通りです。<sup id="fnref-1d9822cc"><a href="#fn-1d9822cc">\*1</a></sup>
 
 ![f:id:neko3cs:20200913224932p:plain](/images/20200913/20200913224932.png)
 
-データベースのテーブルに合わせて Excel にテーブルを用意します。
+データベースのテーブルに合わせてExcelにテーブルを用意します。
 
-今回は面倒くさいのでバイナリーには `NULL` を入れます。
+今回は面倒くさいのでバイナリーには`NULL`を入れます。
 
 ## スクリプトの実装
 
-Excel からデータを読み取るスクリプトは以下の感じで実装しました。
+Excelからデータを読み取るスクリプトは以下の感じで実装しました。
 
 ```shellscript
 #!pwsh
@@ -92,13 +92,13 @@ foreach ($Record in $SampleTable) {
 
 動作確認程度なので結構雑に書いてます。
 
-重要なのは `'` の有無だと思います。
+重要なのは`'`の有無だと思います。
 
-`NULL` の場合は `'` を外さないとエラーか `nvarchar` とかの場合は文字列として入ってしまうので if 文とかで分岐させる必要がありますね。
+`NULL`の場合は`'`を外さないとエラーか`nvarchar`とかの場合は文字列として入ってしまうのでif文とかで分岐させる必要がありますね。
 
-`varbinary` とかも `OPENROWSET` 関数とかでバイナリー値を読み取って渡したりする必要があると思うので少し工夫が必要です。
+`varbinary`とかも`OPENROWSET`関数とかでバイナリー値を読み取って渡したりする必要があると思うので少し工夫が必要です。
 
-それ以外の型の場合は `'` を付けちゃえばインサート出来そうです。
+それ以外の型の場合は`'`を付けちゃえばインサート出来そうです。
 
 ## 実行結果
 
@@ -112,11 +112,11 @@ foreach ($Record in $SampleTable) {
 
 テーブルにもきちんと値が登録されました。
 
-今回は 1 テーブルしか使いませんでしたが、シート名をテーブル物理名とかにしておけば `foreach` 回して複数テーブルにも対応出来そうですね。
+今回は1テーブルしか使いませんでしたが、シート名をテーブル物理名とかにしておけば`foreach`回して複数テーブルにも対応出来そうですね。
 
-また、`sqlcmd` で SQL を発行するスクリプトを書きましたが、SQL ファイルを出力する PowerShell スクリプトを作ってもいいかもしれません。
+また、`sqlcmd`でSQLを発行するスクリプトを書きましたが、SQLファイルを出力するPowerShellスクリプトを作ってもいいかもしれません。
 
-汎用的なスクリプトが作れたら私の [PowerShell スクリプト保管リポジトリ](https://github.com/neko3cs/pwsh-tools) にでもおいておこうと思います。
+汎用的なスクリプトが作れたら私の[PowerShell スクリプト保管リポジトリ](https://github.com/neko3cs/pwsh-tools)にでもおいておこうと思います。
 
 * * *
 
@@ -124,12 +124,12 @@ foreach ($Record in $SampleTable) {
 
 汎用的なスクリプト一応作ったので貼っておきます。
 
-`varbinary` に対応してないなど、完璧ではないですが、 `identity_insert` に対応させてあったりある程度使えると思います。
+`varbinary`に対応してないなど、完璧ではないですが、 `identity_insert`に対応させてあったりある程度使えると思います。
 
 ご参考までにご活用ください。
 
 [neko3cs/pwsh-tools](https://github.com/neko3cs/pwsh-tools/blob/master/Out-TestDataSqlFromExcel.ps1)
 
----
+* * *
 
-<span id="fn-1d9822cc"></span>[*1](#fnref-1d9822cc): テストデータを Excel で作る場合はセルの型を文字列にしておくことを強く推奨します。時間とかが化けるので...。
+<span id="fn-1d9822cc"></span>[*1](#fnref-1d9822cc): テストデータをExcelで作る場合はセルの型を文字列にしておくことを強く推奨します。時間とかが化けるので...。

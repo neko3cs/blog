@@ -85,7 +85,7 @@ add_compile_options(-Wall -O2)
 コンパイルオプションを設定しています。
 
 - `-std=c++20` : C++20の有効化
-  - `add_comple_options` にも記載できますが、 `CMAKE_CXX_FLAGS` に set で設定することが推奨されているみたいです
+  - `add_comple_options`にも記載できますが、 `CMAKE_CXX_FLAGS`にsetで設定することが推奨されているみたいです
 - `-Wall` : 警告の有効化
 - `-O2` : 最適化度の設定
   - 0\~3がありますが、3は危険で2くらいがちょうどいいみたいです
@@ -112,7 +112,7 @@ macOSに標準でインストールされているOpenGLとGLUTを探してき�
 
 その後ライブラリのインクルードファイルのディレクトリの場所を設定します。
 
-`OPENGL_INCLUDE_DIR` や `GLUT_INCLUDE_DIR` といった変数は `find_package` コマンドで自動定義されます。
+`OPENGL_INCLUDE_DIR`や`GLUT_INCLUDE_DIR`といった変数は`find_package`コマンドで自動定義されます。
 
 ```text
 add_executable(a.out main.cc)
@@ -128,4 +128,4 @@ target_link_libraries(a.out ${OPENGL_LIBRARIES} ${GLUT_LIBRARIES})
 
 ここで探してきたOpenGLのライブラリをリンクします。
 
-`OPENGL_LIBRARIES` や `GLUT_LIBRARIES` といった変数は `find_package` コマンドで自動定義されます。
+`OPENGL_LIBRARIES`や`GLUT_LIBRARIES`といった変数は`find_package`コマンドで自動定義されます。

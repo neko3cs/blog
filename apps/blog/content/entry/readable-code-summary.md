@@ -246,7 +246,7 @@ var findClosestLocation = function(lat, lng, array) {
 ```
 
 - 汎用的なコードはUtilityクラスとして切り出しておく
-  - プロジェクト固有ではない汎用コードはプロジェクトが変わっても再利用できる
+  - 汎用コードはプロジェクトが変わっても再利用できる
 - <strong>*必要に応じてインターフェースを整える*</strong>
   - 以下は関数`url_safe_encript()`によって変数`url`の値が見やすくなっている
 

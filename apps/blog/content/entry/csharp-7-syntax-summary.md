@@ -117,7 +117,7 @@ static void Main(string[] args)
 }
 ```
 
-定義はラムダ式である必要はないようです。
+定義はラムダ式でなくてもよいようです。
 
 ```csharp
 static Task<int> cashe;

@@ -9,7 +9,7 @@ Date: 2024-02-23T18:53:45+09:00
 URL: https://blog.neko3cs.net/entry/converting-datatable-and-ienumerable
 ---
 
-現在、個人的なツール開発にてDataTable型を扱うような処理を作成していたのですが、普段の処理ではDataTable型を直接扱わずに任意のクラスのリスト（IEnumerable\<T>）型で扱いたいです。
+現在、個人的なツール開発にてDataTable型を扱うような処理を作成していました。普段の処理ではDataTable型を直接扱わずに任意のクラスのリスト（IEnumerable\<T>）型で扱いたいです。
 
 そこで、ChatGPTを駆使しながら、IEnumerable\<T>型とDataTable型の相互変換の処理について調べてみました。
 
@@ -17,7 +17,7 @@ URL: https://blog.neko3cs.net/entry/converting-datatable-and-ienumerable
 
 [neko3cs-lab/dotnet-converting-datatable-and-ienumerable at main · neko3cs/neko3cs-lab](https://github.com/neko3cs/neko3cs-lab/tree/main/dotnet-converting-datatable-and-ienumerable)
 
-拡張メソッドとして実装してみたので、fluentに記述出来るようになると思います。
+拡張メソッドとして実装してみたので、fluentな書き方が出来るようになると思います。
 
 ## IEnumerable\<T> → DataTable
 
@@ -85,7 +85,7 @@ public static class DataTableExtensions
 }
 ```
 
-少しだけ禍根があるのが、ジェネリックを用いている都合上、record classなどを使ってデータを扱う場合、以下のようにパブリックパラメーターなしのコンストラクターを用意しないといけないようです。
+少しだけ気になる点があります。ジェネリックを用いている都合上、record classなどを使ってデータを扱う場合、以下のようにパブリックパラメーターなしのコンストラクターを用意しないといけないようです。
 
 どうにかSystem.Reflectionを使って引数を特定して〜ってやろうとしたのですが、CS0310のエラーが消えなかったので諦めました。 <sup id="fnref-a5e20c03"><a href="#fn-a5e20c03">\*1</a></sup>
 
@@ -109,4 +109,4 @@ public record class Person
 
 ---
 
-<span id="fn-a5e20c03"></span>[*1](#fnref-a5e20c03): Activator.CreateInstance(Type type, object\[\] parameters) を用いたのですが、内部処理でパブリックパラメーターなしのコンストラクターを使っているのかもしれません...(未確認)
+<span id="fn-a5e20c03"></span>[*1](#fnref-a5e20c03): Activator.CreateInstance(Type type, object\[\]parameters)を使いました。内部処理でパブリックパラメーターなしのコンストラクターを使っているのかもしれません...(未確認)

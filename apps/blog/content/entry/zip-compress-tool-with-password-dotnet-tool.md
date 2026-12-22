@@ -15,31 +15,31 @@ URL: https://blog.neko3cs.net/entry/zip-compress-tool-with-password-dotnet-tool
 
 一言でいうと、 **npm global tool** です。
 
-Console App で作ったツールを NuGet に公開したりして使えます。
+Console Appで作ったツールをNuGetに公開したりして使えます。
 
 私は以前こんな記事を書きました。
 
 [PowerShell Binary Module を作ってみた - ねこさんのぶろぐ](/entry/powershell-binary-module)
 
-ですが、PowerShell Binary Module は実装がちょっぴり独自的だったり、一々 PowerShell Profile に読み込みを記載したりといろいろ面倒でした。
+ですが、PowerShell Binary Moduleは実装がちょっぴり独自的だったり、一々 PowerShell Profileに読み込みを記載したりといろいろ面倒でした。
 
-なので、 dotnet core tool の方が開発の仕方に馴染みがあって楽だと思いました。
+なので、 dotnet core toolの方が開発の仕方に馴染みがあって楽だと思いました。
 
 なので、ツールを作りました。
 
 ## 作ったもの
 
-作ったものは GitHub に公開してあります。
+作ったものはGitHubに公開してあります。
 
 [GitHub - neko3cs/dnzip: Zip tool made with dotnet.](https://github.com/neko3cs/dn-zip)
 
-Windows では標準で暗号化 ZIP 圧縮する機能がないみたいです。
+Windowsでは標準で暗号化ZIP圧縮する機能がないみたいです。
 
-普通の人は [7zip](https://sevenzip.osdn.jp/) のようなツールを入れると思います。
+普通の人は[7zip](https://sevenzip.osdn.jp/)のようなツールを入れると思います。
 
-私は元々 UNIX で育ったので純粋に `zip` コマンドが欲しくなりました。
+私は元々 UNIXで育ったので純粋に`zip`コマンドが欲しくなりました。
 
-なので、今回は `zip` コマンドを模倣して作りました。
+なので、今回は`zip`コマンドを模倣して作りました。
 
 以下が主要なコードです。
 
@@ -103,7 +103,7 @@ namespace DnZip
 
 特に複雑なことはしていません。
 
-[Cocona.Lite](https://github.com/mayuki/Cocona) で引数・オプションの受け取りを楽にし、[SharpZipLib](https://github.com/icsharpcode/SharpZipLib) で ZIP 圧縮処理をしています。
+[Cocona.Lite](https://github.com/mayuki/Cocona)で引数・オプションの受け取りを楽にし、[SharpZipLib](https://github.com/icsharpcode/SharpZipLib)でZIP圧縮処理をしています。
 
 実は重要なのはこちらです。
 
@@ -126,9 +126,9 @@ namespace DnZip
 </Project>
 ```
 
-dotnet core tool にする方法はとても簡単です。
+dotnet core toolにする方法はとても簡単です。
 
-<strong>プロジェクトファイルの `PropertyGroup` に以下の3行を付け加えるだけです。</strong>
+<strong>プロジェクトファイルの`PropertyGroup`に以下の3行を付け加えるだけです。</strong>
 
 ```xml
     <PackAsTool>true</PackAsTool>
@@ -139,32 +139,32 @@ dotnet core tool にする方法はとても簡単です。
 あとは難しいことを考えず、ただ以下のコマンドを打つだけです。
 
 ```shellscript
-$ dotnet pack;
+dotnet pack;
 ```
 
-これでプロジェクトファイルに指定した `./nupkg` のフォルダに `*.nupkg` というファイルが生成されていると思います。
+これでプロジェクトファイルに指定した`./nupkg`のフォルダに`*.nupkg`というファイルが生成されていると思います。
 
 ## 作ったツールを使ってみる
 
-作ったツールをインストールする方法で一番簡単な方法は、ローカルにある `.nupkg` からインストールだと思います。
+作ったツールをインストールする方法で一番簡単な方法は、ローカルにある`.nupkg`からインストールだと思います。
 
 今回はこの方法でやってみました。
 
 以下のコマンドを実行すると出来ます。
 
 ```shellscript
-$ dotnet tool install {パッケージ名} -g --add-source {.nupkg ファイルの場所}
+dotnet tool install {パッケージ名} -g --add-source {.nupkg ファイルの場所}
 ```
 
 インストールされると緑色の文字で結果を示してくれます。
 
-![](/images/20200329/20200329235945.png)
+![.NETツールのインストール成功メッセージ](/images/20200329/20200329235945.png)
 
-では実際に zip 圧縮してみます。
+では実際にzip圧縮してみます。
 
-![](/images/20200330/20200330000052.png)
+![ツールでZIP圧縮した結果](/images/20200330/20200330000052.png)
 
-UNIX の `zip` コマンドのように、`-er` オプションでパスワード付き、再帰的の設定をし、パスワード入力も文字が表示されていません。
+UNIXの`zip`コマンドのように、`-er`オプションでパスワード付き、再帰的の設定をし、パスワード入力も文字が表示されていません。
 
 やりました💪
 
@@ -175,21 +175,21 @@ UNIX の `zip` コマンドのように、`-er` オプションでパスワー�
 以下のコマンドを実行するだけです。
 
 ```shellscript
-$ dotnet tool uninstall {パッケージ名} -g
+dotnet tool uninstall {パッケージ名} -g
 ```
 
-![](/images/20200330/20200330000400.png)
+![.NETツールをアンインストールした結果](/images/20200330/20200330000400.png)
 
 ## まとめ
 
-.NET Core Console App をグローバルツールにする、 dotnet core tool を試してみました。
+.NET Core Console Appをグローバルツールにする、 dotnet core toolを試してみました。
 
-以前、PowerShell Binary Module を作った際に「何度もよく使うツールの場合はターミナルが開かれていればすぐに使えるので便利」と言いました。
+以前、PowerShell Binary Moduleを作った際に「何度もよく使うツールの場合はターミナルが開かれていればすぐに使えるので便利」と言いました。
 
-ですが、 dotnet core tool を使えば、 Binary Module で実現したいことが実践出来ます。
+ですが、 dotnet core toolを使えば、 Binary Moduleで実現したいことが実践出来ます。
 
-Binary Module ですと `Cmdlet` を継承する都合上、その癖を理解する必要があります。
+Binary Moduleですと`Cmdlet`を継承する都合上、その癖を理解する必要があります。
 
-Console App なら C# を使える人なら初心で誰しも通っている、言わば多くの人が実装できる手法なため、こちらのほうが有用性が高いと感じました。
+Console AppはC#を使える人なら誰しも最初の頃に通る道です。多くの人が実装できるので、こちらのほうが有用性は高いと感じました。
 
-dotnet core tool はどんどん作って、PowerShell Script と組み合わせ、UNIX 思想の考えを Windows でも実践していけたらいいと思いました。
+dotnet core toolはどんどん作って、PowerShell Scriptと組み合わせ、UNIX思想の考えをWindowsでも実践していけたらいいと思いました。

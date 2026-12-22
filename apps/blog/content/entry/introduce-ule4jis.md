@@ -17,7 +17,7 @@ URL: https://blog.neko3cs.net/entry/introduce-ule4jis
 - キーボードは使い慣れた英語配列のHHKBを使いたい
 - 業務では周りに合わせて日本語配列を使いたい
 
-これまで、私は👆の問題を解決するために [かえうち２](https://kaeuchi.jp/kaeuchi2/) というマイコンアダプターを購入して使用していました。
+これまで、私は👆の問題を解決するために[かえうち２](https://kaeuchi.jp/kaeuchi2/)というマイコンアダプターを購入して使用していました。
 
 ですが、ソフトウェア側でこの問題を解決できるツールがありましたのでその紹介になります。
 
@@ -29,17 +29,17 @@ URL: https://blog.neko3cs.net/entry/introduce-ule4jis
 
 [ULE4JIS/publish/Ule4Jis.exe at master · dezz/ULE4JIS · GitHub](https://github.com/dezz/ULE4JIS/blob/master/publish/Ule4Jis.exe)
 
-Releasesとかではなく、普通に `publish` フォルダにexeが配置されています。
+Releasesとかではなく、普通に`publish`フォルダにexeが配置されています。
 
 exeをダブルクリックすると起動します。
 
-![](/images/20240612/20240612152359.png)
+![ULE4JISの起動に使用する実行ファイル](/images/20240612/20240612152359.png)
 
 ## 使い方
 
 起動しておくだけで問題ないです。 タスクエリアに常駐します。
 
-![](/images/20240612/20240612152447.png)
+![タスクトレイに常駐するULE4JIS](/images/20240612/20240612152447.png)
 
 調子が悪いなと思ったら「エミュレーター再起動」ボタンを押します。
 
@@ -53,7 +53,7 @@ ULE4JISはとても便利で機能も単純なので私のニーズにマッチ�
 
 ## かえうち2との比較
 
-それぞれ以下のようなメリット・デメリットがあります。 私は基本はULE4JISを使い、困ったらかえうち2を使おうと思います。
+それぞれ以下のようなメリット・デメリットがあります。 私は基本的にULE4JISを使い、困ったらかえうち2を使おうと思います。
 
 ### かえうち2
 

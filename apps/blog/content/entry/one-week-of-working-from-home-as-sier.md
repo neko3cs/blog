@@ -12,7 +12,7 @@ URL: https://blog.neko3cs.net/entry/one-week-of-working-from-home-as-sier
 
 私自身、在宅勤務と言うものは初めてでした。
 
-そのため、SIer 勤務の私の目線で 1 週間やってみた感想を述べていきたいと思います。
+そのため、SIer勤務の私の目線で1週間やってみた感想を述べていきたいと思います。
 
 これから在宅勤務する人や、既にしている人の参考になればと思います。
 
@@ -25,12 +25,12 @@ URL: https://blog.neko3cs.net/entry/one-week-of-working-from-home-as-sier
 
 ちなみに、在宅勤務に関する私の状況はこんな感じです。
 
-- 都内勤務の SI 系エンジニア
-- 都内 7帖1K 一人暮らし
-- 社会人 4 年目の若手で基本指示を受けて作業する立場
+- 都内勤務のSI系エンジニア
+- 都内7帖1K一人暮らし
+- 社会人4年目の若手で基本指示を受けて作業する立場
 - オンプレの金融系システムを担当し、保守作業のため出勤は不可欠
   - 専用回線でつながった保守ルームにて障害対応等
-- 通常業務では貸与された開発用ノート PC を使用
+- 通常業務では貸与された開発用ノートPCを使用
   - [HP Spectre x360 13](https://jp.ext.hp.com/notebooks/personal/spectre_x360_13_aw0000/)
   - 在宅勤務でもこれを持ち帰り使用
 
@@ -46,7 +46,7 @@ URL: https://blog.neko3cs.net/entry/one-week-of-working-from-home-as-sier
 
 ### チャットによるコミュニケーションコストの低下
 
-弊社では Microsoft Teams が導入されており、オンラインコミュニケーションの場は存在しますが、 やはり、対面でのオフラインコミュニケーションの機会が多くあります。
+弊社ではMicrosoft Teamsが導入されており、オンラインコミュニケーションの場は存在しますが、 やはり、対面でのオフラインコミュニケーションの機会が多くあります。
 
 在宅勤務によりチャットがコミュニケーションのメインの場になったため、以下のメリットを感じました。
 
@@ -79,10 +79,14 @@ URL: https://blog.neko3cs.net/entry/one-week-of-working-from-home-as-sier
 
 参考画像は以下です。
 
+<!-- textlint-disable ja-spacing/ja-space-around-link -->
+
 > こんな感じで在宅してる  
 > キーボードともっとしっかりしたマウスが欲しい [pic.twitter.com/j7rJKMrAIy](https://t.co/j7rJKMrAIy)
-> 
+>
 > — ねこ (@neko3cs) [April 2, 2020](https://twitter.com/neko3cs/status/1245525293768433666?ref_src=twsrc%5Etfw)
+
+<!-- textlint-enable ja-spacing/ja-space-around-link -->
 
 特に以下の物は有効に感じました。
 
@@ -94,7 +98,7 @@ URL: https://blog.neko3cs.net/entry/one-week-of-working-from-home-as-sier
 > - [空気清浄加湿機](https://www.amazon.co.jp/gp/product/B07QHJB372/ref=ppx_yo_dt_b_asin_title_o02_s00?ie=UTF8&psc=1)
 >   - 花粉や埃による喉の痛み対策
 
-上記以外だと、 <strong>EDM やロックのようなハイテンポな曲を聞いてモチベーションを高めた状態で仕事するのはかなり効果がありますね。</strong>
+上記以外だと、 <strong>EDMやロックのようなハイテンポな曲を聞いてモチベーションを高めた状態で仕事するのはかなり効果がありますね。</strong>
 
 その他、会社にあって家にないもので <strong>[しっかりしたキーボード](https://www.amazon.co.jp/dp/B082TQK2SB/ref=cm_sw_r_tw_dp_U_x_bIvIEbK58A6X6)</strong> と <strong>[考えを整理するためのホワイトボード](https://www.amazon.co.jp/gp/product/B00V83MR86/ref=ppx_yo_dt_b_asin_image_o00_s00?ie=UTF8&psc=1)</strong> があれば完璧に感じました。
 
@@ -104,7 +108,7 @@ URL: https://blog.neko3cs.net/entry/one-week-of-working-from-home-as-sier
 
 私もその一人で、初めは仕事が始まったり終わった感覚がなく戸惑っていました。
 
-ですが、私は以下の 2 つの実践で仕事のスイッチを新たに作り出すことが出来ました。
+ですが、私は以下の2つの実践で仕事のスイッチを新たに作り出すことが出来ました。
 
 > - 服を着る
 > - デスクチェアのロッキング機能を直角の位置でロックする
@@ -123,15 +127,15 @@ URL: https://blog.neko3cs.net/entry/one-week-of-working-from-home-as-sier
 
 ## 週一の出勤日がありがたい
 
-在宅勤務をしていますが、1 週間フルで在宅ではありません。
+在宅勤務をしていますが、1週間フルで在宅ではありません。
 
-担当システムの都合上、保守作業のために会社にある保守ルームで作業をしないといけない時もあります。
+担当システムの都合上、保守作業を会社の保守ルームでしないといけない時もあります。
 
 弊社では部員の出勤日を曜日ごとに振り分け、保守作業を未経験者でもわかるレベルまで手順書化しておくことでなんとか在宅勤務出来るようになりました。
 
 ですが、基本引きこもりの私は出社という運動の最後の要がほとんどなくなってしまい、運動不足が加速しました。
 
-さらに、外出回数を控えるため Uber Eats や出前館に頼る生活となり、食生活は乱れました。
+さらに、外出回数を控えるためUber Eatsや出前館に頼る生活となり、食生活は乱れました。
 
 不要不急の外出は控えるとの要請ですが、 <strong>過剰にならず、むしろ軽い運動のためにも買い物くらいはいくべきだと感じました。</strong>
 
@@ -155,14 +159,14 @@ URL: https://blog.neko3cs.net/entry/one-week-of-working-from-home-as-sier
 
 ## まとめ
 
-本記事では SIer 勤務の私が 1 週間在宅勤務を始めて感じたことについて書きました。
+本記事ではSIer勤務の私が1週間在宅勤務を始めて感じたことについて書きました。
 
-SI 系の企業の中ではまだまだ古い考えが残っていたりしてリモートワークが進んでいなかったりするかと思います。
+SI系の企業の中ではまだまだ古い考えが残っていたりしてリモートワークが進んでいなかったりするかと思います。
 
 コミュニケーションの件や保守の件、自宅での仕事に対する感覚など、参考になればと思います。
 
 ---
 
-<span id="fn-aa1659aa"></span>[*1](#fnref-aa1659aa): 2020.04.10 追記: 緊急事態宣言の発令によりフルリモートになってしまいました...。運動しなきゃ...
+<span id="fn-aa1659aa"></span>[*1](#fnref-aa1659aa): 2020.04.10追記: 緊急事態宣言の発令によりフルリモートになってしまいました...。運動しなきゃ...
 
 <span id="fn-5027061a"></span>[*2](#fnref-5027061a): 私の使っている型のデスクはなくなってました

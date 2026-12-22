@@ -8,9 +8,9 @@ Date: 2021-09-10T17:54:54+09:00
 URL: https://blog.neko3cs.net/entry/how-to-get-binary-from-sqlserver-using-pwsh
 ---
 
-今回は PowerShell を使って SQL Server に保存された `varbinary` 型のデータを取得してファイル保存する方法を紹介します。
+今回はPowerShellを使ってSQL Serverに保存された`varbinary`型のデータを取得してファイル保存する方法を紹介します。
 
-私の担当システムでは画像を扱っており、SQL Server のデータベースに `varbinary` 型で保存するようにしてます。
+私の担当システムでは画像を扱っており、SQL Serverのデータベースに`varbinary`型で保存するようにしてます。
 
 これを時々何が入っているのか確認したくなるのですが、一々C#でアプリ作って確認するのは手間ですよね？
 
@@ -32,15 +32,15 @@ Select-Object -ExpandProperty Value |
 Set-Content -Path .\Image.tif -AsByteStream
 ```
 
-`-MaxBinaryLength` の値を調整するのが肝です。
+`-MaxBinaryLength`の値を調整するのが肝です。
 
-サイズは Transact-SQL の `len()` 関数とか使えばわかるのでそれよりちょっと大きい値を指定しておけばいいと思います。
+サイズはTransact-SQLの`len()`関数とか使えばわかるのでそれよりちょっと大きい値を指定しておけばいいと思います。
 
-ちなみに、Windows PowerShellの場合は `-AsByteStream` ではなく `-Encoding Byte` と指定します。
+ちなみに、Windows PowerShellの場合は`-AsByteStream`ではなく`-Encoding Byte`と指定します。
 
 ## Invoke\-Sqlcmd について
 
-上記のコマンドを実行するには [SqlServer Module](https://www.powershellgallery.com/packages/SqlServer) という PowerShell モジュールがインストールされている必要があります。
+上記のコマンドを実行するには[SqlServer Module](https://www.powershellgallery.com/packages/SqlServer)というPowerShellモジュールがインストールされている必要があります。
 
 以下のコマンドでインストールします。
 
@@ -48,7 +48,7 @@ Set-Content -Path .\Image.tif -AsByteStream
 Install-Module -Name SqlServer
 ```
 
-なお、SqlServer Module は SQL Server Management Studio 16.x のバージョンには同梱していますが<sup id="fnref-e339c622"><a href="#fn-e339c622">\*1</a></sup>、それ以外のバージョンの場合は PowerShell Galleryからオンライン、もしくはマニュアルでのインストールが必要になります。
+なお、SqlServer ModuleはSQL Server Management Studio 16.xのバージョンには同梱されています<sup id="fnref-e339c622"><a href="#fn-e339c622">\*1</a></sup>。それ以外のバージョンの場合はPowerShell Galleryからオンライン、もしくはマニュアルでのインストールが必要になります。
 
 ---
 

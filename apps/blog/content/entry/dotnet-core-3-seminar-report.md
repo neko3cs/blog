@@ -16,7 +16,7 @@ URL: https://blog.neko3cs.net/entry/dotnet-core-3-seminar-report
 
 セッション内容は以下な感じです。
 
-- .NET 最新ロードマップと今押さえておきたい技術要素
+- .NET最新ロードマップと今押さえておきたい技術要素
 - .NET Core 3.0時代のデスクトップアプリ開発戦略を考える
 - UIコンポーネントにおける .NET Core 3対応
 - .NET Core 3移行に向けてのテスト自動化戦略
@@ -25,7 +25,7 @@ URL: https://blog.neko3cs.net/entry/dotnet-core-3-seminar-report
 
 ## .NET 最新ロードマップと今押さえておきたい技術要素
 
-井上 章さん([@chack411](https://twitter.com/chack411))の発表。
+井上章さん([@chack411](https://twitter.com/chack411))の発表。
 
 <div class="embed"><iframe src="https://www.slideshare.net/slideshow/embed_code/key/e8saA171GPJiYE" width="427" height="356" style="aspect-ratio: 427 / 356" loading="lazy" allowfullscreen></iframe></div>
 
@@ -60,7 +60,7 @@ URL: https://blog.neko3cs.net/entry/dotnet-core-3-seminar-report
 
 ## .NET Core 3.0時代のデスクトップアプリ開発戦略を考える
 
-中村 充志さん([@nuits\_jp](https://twitter.com/nuits_jp))の発表。
+中村充志さん([@nuits\_jp](https://twitter.com/nuits_jp))の発表。
 
 [nuitsjp/Desktop-App-Dev-Storategy-in-.NET-Core-3.0](https://github.com/nuitsjp/Desktop-App-Dev-Storategy-in-.NET-Core-3.0)
 
@@ -85,7 +85,7 @@ URL: https://blog.neko3cs.net/entry/dotnet-core-3-seminar-report
 
 ## UIコンポーネントにおける .NET Core 3対応
 
-池原 大然さん([@neri78](http://twitter.com/neri78))の発表。
+池原大然さん([@neri78](http://twitter.com/neri78))の発表。
 
 <div class="embed"><iframe src="https://www.slideshare.net/slideshow/embed_code/key/Ka4v06L2zOedsA" width="427" height="356" style="aspect-ratio: 427 / 356" loading="lazy" allowfullscreen></iframe></div>
 
@@ -105,7 +105,7 @@ URL: https://blog.neko3cs.net/entry/dotnet-core-3-seminar-report
 
 ## .NET Core 3移行に向けてのテスト自動化戦略
 
-石川 達也さん([@StoneGuitar777](http://twitter.com/StoneGuitar777))の発表。
+石川達也さん([@StoneGuitar777](http://twitter.com/StoneGuitar777))の発表。
 
 - **仕様化テスト**
   - 前回の出力結果を正として、再テスト時に突き合わせするテスト方法
@@ -114,7 +114,7 @@ URL: https://blog.neko3cs.net/entry/dotnet-core-3-seminar-report
 - システムテストのレベルで自動化するとカバレッジを稼ぎやすい
 - どれくらい作ればいいの？
   - カバレッジで判断（システムテストでは難しいかも？）
-  - UIのレイアウト崩れは1回は目で確認 -> 以後は仕様化テスト
+  - UIのレイアウト崩れは一度目で確認 -> 以後は仕様化テスト
   - 仕様にプライオリティを付けてテストの粒度をコントロールする
 - Friendly！
   - .net coreに対応したテストライブラリ
@@ -137,6 +137,6 @@ URL: https://blog.neko3cs.net/entry/dotnet-core-3-seminar-report
 
 ## 所感
 
-.net core 3.0の登場によりc#でのアプリケーション開発の幅がとても広がったように感じました。 .net core 3.0による新しいビルド設定は地味ではありますが、とても嬉しい機能ですね。 特にblazorの正式リリースにより、フロントエンドからバックエンドまでフルスタックにc#での開発が可能になった点はとても興味深いです。 また、Friendlyによるwpfのテスト自動化はテストで可能な限り楽をしたい私にとってはとてもおいしい情報でした。
+.net core 3.0の登場によりc#でのアプリケーション開発の幅がとても広がったように感じました。 .net core 3.0による新しいビルド設定は地味ですが、とても嬉しい機能ですね。 特にblazorの正式リリースにより、フロントエンドからバックエンドまでフルスタックにc#での開発が可能になった点はとても興味深いです。 また、Friendlyによるwpfのテスト自動化はテストで可能な限り楽をしたい私にとってはとてもおいしい情報でした。
 
 来年には.net 5がリリースされます。.netの進化に置いて行かれないように頑張りたいと思いました。

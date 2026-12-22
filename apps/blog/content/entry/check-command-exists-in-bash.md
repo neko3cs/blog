@@ -11,16 +11,16 @@ URL: https://blog.neko3cs.net/entry/check-command-exists-in-bash
 
 Linux等のUNIX OSではほとんどが標準でパッケージマネージャが存在し、 アプリケーションの管理はパッケージマネージャで行われることが多いです。
 
-macOSの場合、[Homebrew](https://brew.sh/index_ja)を使うことによって アプリケーションのパッケージ管理の幅がグッと広がります。
+macOSの場合、[Homebrew](https://brew.sh/index_ja)を使うことによってアプリケーションのパッケージ管理の幅がグッと広がります。
 
-brewで管理しているアプリを初期インストール時だけでなく、 brewが入っていない状態や追加でアプリをインストールしたい時など、 そもそもそのコマンドが生きているのかを確認したい場合があったので今回はその方法を紹介します。
+brewで管理しているアプリの初期インストール時や、あとからアプリを追加するときに、コマンドが使えるか確認したいことがありました。今回はコマンドが使えるか確認する方法を紹介します。
 
 ## 結論
 
 以下のコマンドでコマンドの生死がわかります。
 
 ```shellscript
-$ type {command} >/dev/null 2>&1 && echo "{command} exists."
+type {command} >/dev/null 2>&1 && echo "{command} exists."
 ```
 
 ## `>/dev/null 2>&1`とは？？？

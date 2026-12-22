@@ -9,7 +9,7 @@ Date: 2024-07-04T17:31:19+09:00
 URL: https://blog.neko3cs.net/entry/join-report-of-codeer-lowcode-blazor
 ---
 
-久しぶりにオフラインのセミナーに参加しました。 Microsoftへ訪問するのは [2019 年のイベント](/entry/dotnet-core-3-seminar-report) 以来ですね。
+久しぶりにオフラインのセミナーに参加しました。 Microsoftへ訪問するのは[2019 年のイベント](/entry/dotnet-core-3-seminar-report)以来ですね。
 
 [https://codeer.connpass.com/event/319762/](https://codeer.connpass.com/event/319762/)
 
@@ -19,7 +19,7 @@ URL: https://blog.neko3cs.net/entry/join-report-of-codeer-lowcode-blazor
 
 ### Keynote
 
-- .NET 開発者はWebフロント苦手説
+- .NET開発者はWebフロント苦手説
   - WebFormの存在など
 - Blazorはいいぞ
 - OSSも充実してきている
@@ -43,54 +43,54 @@ URL: https://blog.neko3cs.net/entry/join-report-of-codeer-lowcode-blazor
 <div class="embed"><iframe src="https://speakerdeck.com/player/65a4342cb7244496839dbe69c5d1db28" width="710" height="399" style="aspect-ratio: 710 / 399" loading="lazy" allowfullscreen></iframe></div>
 
 - `TimeProvider.System`
-  - `DateTime.Now` とかの依存をうまく駆逐してくれる（便利）
+  - `DateTime.Now`とかの依存をうまく駆逐してくれる（便利）
 - 1つのアプリでWeb APIとBlazorを共存出来る
   - URLのパターンで分けられる
 - Blazorのコードに色がついてくれなかったら開き直すと色が付く
-- `onclick` イベントは `@using Microsoft.AspNetCore.Components.Web` が必要
+- `onclick`イベントは`@using Microsoft.AspNetCore.Components.Web`が必要
 - Blazorは認証認可やCookieの設定など個別にASP.NET機能の実装を覚える必要がない
   - 他のASP.NET Coreと同じ仕組みに乗っているため
 
 ### Ignite UI で実現する Blazor アプリ時短開発
 
-- `HttpClientFactory` -> `HCF` でインテリセンスが効く
+- `HttpClientFactory` -> `HCF`でインテリセンスが効く
 - Visual Studioのスニペット便利
-- .NET 8 Auto Render 対応！
-- .NET Maui Blazor 対応！
-- App Builder の Design to Code tool
-  - 簡単に IgniteUI のアプリが作れる
+- .NET 8 Auto Render対応！
+- .NET Maui Blazor対応！
+- App BuilderのDesign to Code tool
+  - 簡単にIgniteUIのアプリが作れる
   - Blazor, React, Angular, WebComponentどれにでもExportできる
   - Exportする前のものをプロトタイプとして共有することも出来る（Adobe XDっぽい）
   - 結構綺麗なコードが生成できる
   - Figmaとかからインポートして編集も出来る
 
-### Codeer.LowCode.Blazor & CData ADO .NET Provider でDynamics 365やSAP、Salesforceなど各種SaaS とアプリを連携してみよう！
+### Codeer.LowCode.Blazor & CData ADO .NET Provider でDynamics 365やSAP、Salesforceなど各種SaaS とアプリを連携してみよう
 
 - 杉本さんAPI中毒
   - TeslaがAPI公開している！
 - ノーコード/ローコードに重要なもの = メタデータ
-- CData ADO .NET Provider / CData Driver
+- CData ADO .NET Provider/CData Driver
   - SaaSへ接続できるコネクタライブラリ
   - サーバーエクスプローラーからデータ接続できる
-- Dynamic 365 のデータもT-SQLでアクセスが可能！
-- Codeer.LowCode.Blazor でもコネクタを使用可能
+- Dynamic 365のデータもT-SQLでアクセスが可能！
+- Codeer.LowCode.Blazorでもコネクタを使用可能
   - Data Sourceで指定出来る
 
 ### パネルディスカッション
 
-- .NET 9 では Blazorに関するアップデートが多い
-  - Blazor は Microsoft も力を入れている
+- .NET 9ではBlazorに関するアップデートが多い
+  - BlazorはMicrosoftも力を入れている
 - Blazor Wasmのネックポイント
   - wasmはブラウザ内インタプリタ
   - ファイルもでかい
   - 如何にチューニングして早くするかは課題
-    - 初期ロードは遅いが技術として使い物にならないわけではない
+    - 初期ロードは遅いが実用には耐える
   - Auto-Renderモードにより高速化
     - ただし、若干複雑度は上がる
 
 ## 所感など
 
-今日のセミナーではBlazorに関するノーコード/ローコードツールとしてCodeer.LowCode.BlazorとInfragisticsのAppBuilderDesign to Codeが紹介されました。 どちらも Blazor 実装にできるツールですが、前者はプロコードもサポートしている、後者はIgniteUIに特化していて、デザインの共有機能もあると特徴の違いを感じました。 個人的な感想ですが、後者は上流工程で、前者は下流工程で活躍しそうだなと思いました。 この辺りうまくAppBuilderで作ったプロジェクトをCodeer.LowCode.Blazorで編集できたりすると面白いなと思ったのでもう少し深掘りしてみたいです。 プロコードを書くプログラマーも楽したい時は楽したいのでこういうツールには今後も着目していきたいです。
+今日のセミナーではBlazorのノーコード/ローコードツールが2つ紹介されました。Codeer.LowCode.BlazorとInfragisticsのAppBuilderDesign to Codeです。 どちらもBlazor実装にできるツールですが、前者はプロコードもサポートしている、後者はIgniteUIに特化していて、デザインの共有機能もあると特徴の違いを感じました。 個人的な感想ですが、後者は上流工程で、前者は下流工程で活躍しそうだなと思いました。 この辺りうまくAppBuilderで作ったプロジェクトをCodeer.LowCode.Blazorで編集できたりすると面白いなと思ったのでもう少し深掘りしてみたいです。 プロコードを書くプログラマーも楽したい時は楽したいのでこういうツールには今後も着目していきたいです。
 
 ---
 

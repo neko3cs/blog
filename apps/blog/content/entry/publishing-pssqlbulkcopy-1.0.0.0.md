@@ -10,7 +10,7 @@ Date: 2024-02-26T18:29:11+09:00
 URL: https://blog.neko3cs.net/entry/publishing-pssqlbulkcopy-1.0.0.0
 ---
 
-高速にテーブルへのデータ登録をおこなうことが出来る [SqlBulkCopy](https://learn.microsoft.com/ja-jp/dotnet/api/system.data.sqlclient.sqlbulkcopy?view=dotnet-plat-ext-8.0&viewFallbackFrom=net-8.0) をラップしたコマンドレットを自作して公開しました。
+高速にテーブルへのデータ登録をおこなうことが出来る[SqlBulkCopy](https://learn.microsoft.com/ja-jp/dotnet/api/system.data.sqlclient.sqlbulkcopy?view=dotnet-plat-ext-8.0&viewFallbackFrom=net-8.0)をラップしたコマンドレットを自作して公開しました。
 
 [GitHub - neko3cs/PSSQLBulkCopy: This is a SQLBulkCopy Wrapper for using PowerShell.](https://github.com/neko3cs/PSSQLBulkCopy)
 

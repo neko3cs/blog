@@ -31,7 +31,7 @@ $ResourceGroup = $Environ.RESOURCE_GROUP
 $Location = $Environ.LOCATION
 ```
 
-設定ファイルは `.env` としました。 PowerShellには `ConvertFrom-StringData` というコマンドがあり、これで `.env` もPowerShellオブジェクトに変換できます。
+設定ファイルは`.env`としました。 PowerShellには`ConvertFrom-StringData`というコマンドがあり、これで`.env`もPowerShellオブジェクトに変換できます。
 
 ```powershell
 $VirtualMachineParameters = @{
@@ -48,13 +48,13 @@ ConvertTo-Json -Compress |
 ForEach-Object { $_ -replace '"', '\"' }
 ```
 
-後に実行する `az deployment group create` コマンドに引き渡す引数をJSON形式の文字列に変換しています。 直接引数を渡す方法もあるようですが、私の環境ではうまく動作せず、この方法が一番安定して動作しました。
+あとで実行する`az deployment group create`コマンドに引き渡す引数をJSON形式の文字列に変換しています。 直接引数を渡す方法もあるようですが、私の環境ではうまく動作せず、この方法が一番安定して動作しました。
 
 ### CreateWindowsServerVirtualMachine.bicep
 
 デプロイ内容が記載されたBicepコードです。
 
-ベースのコードは [Microsoft公式のQuick Start](https://learn.microsoft.com/ja-jp/azure/virtual-machines/windows/quick-create-bicep?tabs=CLI) のページにあったものになります。
+ベースのコードは[Microsoft公式のQuick Start](https://learn.microsoft.com/ja-jp/azure/virtual-machines/windows/quick-create-bicep?tabs=CLI)のページを参考にしました。
 
 ```bicep
 param adminUsername string
@@ -174,7 +174,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2022-03-01' = {
 }
 ```
 
-テストサーバーとして利用する場合は不要かと考え、 `dataDisks` の項目は削除しました。 また、 `osDisks` は引数から受け取った値で任意のサイズに変更できるようにしています。
+テストサーバーとして利用する場合は不要かと考え、 `dataDisks`の項目は削除しました。 また、 `osDisks`は引数から受け取った値で任意のサイズへ変更できるようにしています。
 
 ```bicep
 resource sshVmExtension 'Microsoft.Compute/virtualMachines/extensions@2022-03-01' = {
@@ -226,7 +226,7 @@ Restart-Computer
 
 ### Set-JapaneseLanguageCulture.ps1
 
-日本語環境に変更するスクリプトです。 ロケールやタイムゾーンなどを日本環境に変更します。 `Install-JapaneseLanguagePack.ps1` と合わせてこの2つを実行することでUIが日本語になり、日本語入力が可能になります。
+日本語環境に変更するスクリプトです。 ロケールやタイムゾーンなどを日本環境に変更します。 `Install-JapaneseLanguagePack.ps1`と合わせてこの2つを実行することでUIが日本語になり、日本語入力が可能になります。
 
 ```powershell
 $GeoId = 122 # JAPAN
@@ -247,7 +247,7 @@ Restart-Computer
 
 ### Enable-PingFirewallRule.ps1
 
-`ping` コマンドが通るようにするためのスクリプトです。 このスクリプトは任意です。まあ、設定しておくとサーバーが接続出来なくなった時に疎通確認などが出来ると思います。
+`ping`コマンドが通るようにするためのスクリプトです。 このスクリプトは任意です。まあ、設定しておくとサーバーが接続出来なくなった時に疎通確認などが出来ると思います。
 
 ```powershell
 Get-NetFirewallRule `

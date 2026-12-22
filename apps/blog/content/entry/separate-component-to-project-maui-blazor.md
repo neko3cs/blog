@@ -53,7 +53,7 @@ dotnet new razorclasslib -o MauiBlazorApp.RCL
 @using MauiBlazorApp.RCL  // 追加
 ```
 
-次にMauiBlazorAppプロジェクトのルーターがMauiBlazorApp.RCLのコンポーネントへルーティング出来るようにします。Main.razorにアセンブリを管理する配列のフィールドを定義してRouterコンポーネントに `AdditionalAssemblies` 属性を追加する。
+次にMauiBlazorAppプロジェクトのルーターがMauiBlazorApp.RCLのコンポーネントへルーティング出来るようにします。Main.razorにアセンブリを管理する配列のフィールドを定義してRouterコンポーネントに`AdditionalAssemblies`属性を追加する。
 
 ```csharp
 <Router AppAssembly="@typeof(Main).Assembly" AdditionalAssemblies="@LazyLoadAssemblies">
@@ -68,7 +68,7 @@ dotnet new razorclasslib -o MauiBlazorApp.RCL
 
 MauiBlazorApp.RCLの方でコンポーネントを定義してあげます。
 
-この時、 `@page` ディレクティブを使ってルーティングURLを設定します。
+この時、 `@page`ディレクティブを使ってルーティングURLを設定します。
 
 ```csharp
 @page "/helloworld"

@@ -10,13 +10,13 @@ URL: https://blog.neko3cs.net/entry/fix-color-of-vim-on-windows-terminal
 
 まず初めに症状を説明します。
 
-以下は WSL2 Ubuntuのvimを起動した場合です。
+以下はWSL2 Ubuntuのvimを起動した場合です。
 
-![](/images/20240806/20240806155326.png)
+![WSL2のUbuntuで起動したVimの配色](/images/20240806/20240806155326.png)
 
 次がWindowsでvim.exeを起動した場合です。
 
-![](/images/20240806/20240806154805.png)
+![Windowsで起動したvim.exeの配色](/images/20240806/20240806154805.png)
 
 色がおかしいですね。
 
@@ -28,9 +28,9 @@ if has("win32") || has("win64")
 endif
 ```
 
-一枚目と区別つかないですが、バージョンが色がおかしいものと同じなので直ったことが確認出来ます。
+一枚目と区別つかないですが、色がおかしいときと同じバージョンなので直ったことが確認出来ます。
 
-![](/images/20240806/20240806160854.png)
+![設定変更後のWindows版Vimの配色](/images/20240806/20240806160854.png)
 
 おそらく、まず私の使用しているカラースキームでは256色対応されていないと表示が正しくなくなるんだと思います。 そして、Windows Terminalとしては256色対応しているのに、Windows Vimでは256色使うようになっていない。 なので、256色使うように指定したら直ったということかなと思います。
 
@@ -42,6 +42,6 @@ endif
 
 NeoVimに移行しました。それに伴って設定方法も変更しています。
 
-詳細は init.lua をご確認ください。
+詳細はinit.luaをご確認ください。
 
 [.dotfiles/init.lua at main · neko3cs/.dotfiles](https://github.com/neko3cs/.dotfiles/blob/main/init.lua)
