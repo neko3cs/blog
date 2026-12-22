@@ -7,7 +7,7 @@ Date: 2019-04-11T00:51:50+09:00
 URL: https://blog.neko3cs.net/entry/visual-studio-2019-launch-party-report
 ---
 
-「【Launch 記念】Visual Studio 2019 を試してみる会」に参加しました。
+「【Launch記念】Visual Studio 2019を試してみる会」に参加しました。
 
 [【Launch 記念】Visual Studio 2019 を試してみる会 (2019/04/10 19:00〜)](https://csugjp.connpass.com/event/122874/)
 
@@ -18,7 +18,7 @@ URL: https://blog.neko3cs.net/entry/visual-studio-2019-launch-party-report
 
 ## LTの聴講
 
-### たなか([@tanaka\_733](https://mobile.twitter.com/tanaka_733)) さんのVS 2019でGit操作が便利になったって話。
+### たなか([@tanaka\_733](https://mobile.twitter.com/tanaka_733)) さんのVS 2019でGit操作が便利になったって話
 
 <div class="embed"><iframe src="https://www.slideshare.net/slideshow/embed_code/key/1vLpvlxlyRd94k" width="427" height="356" style="aspect-ratio: 427 / 356" loading="lazy" allowfullscreen></iframe></div>
 
@@ -53,7 +53,7 @@ Visual StudioでGitを覚えた私からするとVSでGitがより使いやす�
 たくさんの確認は出来ませんでしたが、私はエディタが一新されて絵文字が使えるようになったという点に着目して、 JSからコールする『『『寿司を取得するAPI』』』を作成しました。
 
 > 寿司を取得するAPI作りました！ [pic.twitter.com/ntwl8mtH0C](https://t.co/ntwl8mtH0C)
-> 
+>
 > — ねこ (@neko3cs) [2019年4月10日](https://twitter.com/neko3cs/status/1115953437726740481?ref_src=twsrc%5Etfw)
 
 今回の実習でAngularに慣れすぎて生JSやjQueryを忘れてしまっていることに気づいたので、 おいおい学び直しておきたいと思います...。（生JSはバイナリというにはまだ早い？）

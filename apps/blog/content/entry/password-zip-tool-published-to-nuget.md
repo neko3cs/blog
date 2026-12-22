@@ -12,11 +12,11 @@ URL: https://blog.neko3cs.net/entry/password-zip-tool-published-to-nuget
 
 [dotnet core tool でパスワード付き ZIP 圧縮ツール作ってみた - ねこさんのぶろぐ](/entry/zip-compress-tool-with-password-dotnet-tool)
 
-このツール、理想としていた `zip` コマンドと少しインターフェースが違いました。
+このツール、理想としていた`zip`コマンドと少しインターフェースが違いました。
 
 また、上記記事執筆時は画像の通り動いていたのですが、不具合が発生し動かなくなってしまいました。
 
-このため、改修をおこない、ついでにすぐインストール出来るよう nuget.org に公開しました。
+このため、改修をおこない、ついでにすぐインストール出来るようnuget.orgに公開しました。
 
 [DnZip 3.0.0](https://www.nuget.org/packages/DnZip)
 
@@ -24,13 +24,13 @@ URL: https://blog.neko3cs.net/entry/password-zip-tool-published-to-nuget
 
 圧縮しても解凍出来ないファイルが出来上がるようになってしまいました。
 
-記事執筆時では [SharpZipLib](https://github.com/icsharpcode/SharpZipLib) という zip ライブラリを用いていました。
+記事執筆時では[SharpZipLib](https://github.com/icsharpcode/SharpZipLib)というzipライブラリを用いていました。
 
-ですが調べた結果、SharpZipLib では macOS 上で上手く動かないので [DotNetZip](https://github.com/haf/DotNetZip.Semverd) というライブラリを使うと良いことが以下記事から分かりました。
+ですが調べた結果、SharpZipLibではmacOS上で上手く動かないので[DotNetZip](https://github.com/haf/DotNetZip.Semverd)というライブラリを使うと良いことが以下記事から分かりました。
 
 [ZIP file created with SharpZipLib cannot be opened on Mac OS X](https://stackoverflow.com/questions/1679986/zip-file-created-with-sharpziplib-cannot-be-opened-on-mac-os-x)
 
-なので、zip 圧縮処理を DotNetZip へ移行しました。
+なので、zip圧縮処理をDotNetZipへ移行しました。
 
 詳細なコードは以下にありますのでご興味ある方はご覧ください。
 
@@ -41,10 +41,10 @@ URL: https://blog.neko3cs.net/entry/password-zip-tool-published-to-nuget
 シンタックスは以下の通りです。
 
 ```text
-$ dnzip [options] <archiveFilePath> <sourceDirectoryPath>
+dnzip [options] <archiveFilePath> <sourceDirectoryPath>
 ```
 
-現状、複数ファイル指定が出来ず、`<sourceDirectoryPath>` で指定したディレクトリ内のファイルを zip 圧縮するものとなっております。
+現状、複数ファイル指定が出来ず、`<sourceDirectoryPath>`で指定したディレクトリ内のファイルをzip圧縮するものとなっております。
 
 オプションは以下の通りです。
 
@@ -58,6 +58,6 @@ $ dnzip [options] <archiveFilePath> <sourceDirectoryPath>
 今のところ以下機能の追加を予定してます。
 
 - 複数のファイル、ディレクトリを指定出来る
-- 本家 `zip` コマンドの `--no-dir-entries` の機能
+- 本家`zip`コマンドの`--no-dir-entries`の機能
 
 余裕が出来たら実装していきたいと思います。

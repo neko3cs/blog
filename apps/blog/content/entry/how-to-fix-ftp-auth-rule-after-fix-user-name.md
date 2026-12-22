@@ -10,7 +10,7 @@ URL: https://blog.neko3cs.net/entry/how-to-fix-ftp-auth-rule-after-fix-user-name
 
 業務上、FTPユーザーの名前を統一する必要があり、IISマネージャー上に立っているFTPサーバーのユーザー名を変更するといったことをしてしまいました。
 
-これによって 530 エラーでログイン出来なくなってしまいました。
+これによって530エラーでログイン出来なくなってしまいました。
 
 <figure><img src="/images/20210904/20210904195126.png" alt="f:id:neko3cs:20210904195126p:plain" loading="lazy"><figcaption>ログイン出来なくなった ftp_user くん</figcaption></figure>
 
@@ -20,13 +20,13 @@ IISの仕様を理解していなかったので原因解明に少し時間が�
 
 ## 原因
 
-IIS には **FTPの承認規則** というものがあります。
+IISには **FTPの承認規則** というものがあります。
 
-FTP 接続する際のルール設定はここで行うようです。
+FTP接続する際のルール設定はここで行うようです。
 
 <figure><img src="/images/20210904/20210904195632.png" alt="f:id:neko3cs:20210904195632p:plain" loading="lazy"><figcaption>FTPの承認規則</figcaption></figure>
 
-Windows の「コンピューターの管理」からユーザー名を変更してしまうとここで設定されているルールとの整合性が取れなくなり、アクセス出来なくなるようです。
+Windowsの「コンピューターの管理」からユーザー名を変更してしまうとここで設定されているルールとの整合性が取れなくなり、アクセス出来なくなるようです。
 
 ## 解消方法
 

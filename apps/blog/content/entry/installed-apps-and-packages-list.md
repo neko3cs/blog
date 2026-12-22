@@ -139,4 +139,4 @@ OSはいつ何時死ぬかわかりません。
 
 [neko3cs/dotfiles](https://github.com/neko3cs/dotfiles)
 
-Infrastructure as Code 最高！
+Infrastructure as Code最高！

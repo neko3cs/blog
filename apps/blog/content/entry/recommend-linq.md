@@ -75,7 +75,7 @@ LINQでよく使う基本機能として以下の5つの機能があります。
 | 並び替え | `orderby` | `ORDER BY` |
 | グループ化 | `group by into` | `GROUP BY` |
 
-『そうです。LINQはSQLです。』 この認識で**LINQ初級レベルの使用**には概ね支障はないと私は思います。 私自身、他の言語には見ないLINQ独特な記法はSQLを意識しているものだと思っています。 故にSQLを書ける人は概ねSQLの構文からLINQの機能も推測出来るかと思われます。
+『そうです。LINQはSQLです。』この認識で**LINQ初級レベルの使用**には概ね支障はないと私は思います。 私自身、他の言語には見ないLINQ独特な記法はSQLを意識しているものだと思っています。 故にSQLを書ける人は概ねSQLの構文からLINQの機能も推測出来るかと思われます。
 
 SQLの様な宣言により処理を行うプログラミングスタイルのことを**宣言型プログラミング**と呼びます。 LINQは手続き型言語であるC#<sup id="fnref-8dd1227e"><a href="#fn-8dd1227e">\*1</a></sup>の中に宣言型プログラミングの記法を混ぜ込むシンタックスシュガーだと私は考えています。
 
@@ -170,7 +170,7 @@ var query = from file in Directory.EnumerateFiles("/logs/")
             };
 ```
 
-[匿名型](https://docs.microsoft.com/ja-jp/dotnet/csharp/programming-guide/classes-and-structs/anonymous-types)は 読み取り専用なプロパティを持つクラスをその場で即席するイメージです。
+[匿名型](https://docs.microsoft.com/ja-jp/dotnet/csharp/programming-guide/classes-and-structs/anonymous-types)は読み取り専用なプロパティを持つクラスをその場で即席するイメージです。
 
 `select new { }`で複数の値を取る記述を以下のように頭の中で変換してください。
 
@@ -269,11 +269,11 @@ var query = Enumerable.Range(1, 100)
                       .Select(num => num);
 ```
 
-メソッド構文では**ラムダ式**という`num => num % 2 == 0`の部分のような構文を使用します。 [ラムダ式](https://docs.microsoft.com/ja-jp/dotnet/csharp/programming-guide/statements-expressions-operators/lambda-expressions)は 正式には`(値) => {式}`の形式で記述し、デリゲートや式ツリーを作成するための匿名関数になります。
+メソッド構文では**ラムダ式**という`num => num % 2 == 0`の部分のような構文を使用します。 [ラムダ式](https://docs.microsoft.com/ja-jp/dotnet/csharp/programming-guide/statements-expressions-operators/lambda-expressions)は正式には`(値) => {式}`の形式で記述し、デリゲートや式ツリーを作成するための匿名関数になります。
 
 でも、これも難しいことは考えず、初めは`Where()`なら`(値) => {条件式;}`と書く、`Select()`なら`(値) => {値を射影する式;}`と覚えるのが良いと思います。
 
-LINQの機能によってはクエリ式構文で書くことが出来ないものがあります。 例えば、以下のようなものが該当します。
+LINQの機能によってはクエリ式構文で書けないものもあります。 例えば、以下のようなものが該当します。
 
 - `Union()`メソッド
 - `FirstOrDefault()`メソッド

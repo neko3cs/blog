@@ -12,7 +12,10 @@ URL: https://blog.neko3cs.net/entry/architect-and-techlead-is-dead-in-the-ai-era
 私は、アーキテクトやテックリードといった職種は、将来的になくなると考えています。それはなぜか、今後求められる人材はどのようなものか、私なりの考えを整理してみたいと思います。
 
 ## AIの進化は早い
+
+<!-- textlint-disable japanese/sentence-length -->
 米国の実業家であるElon Musk氏は「今年の終わりまでには人はコーディングをしなくなる」と言っています。^[[XユーザーのRohan Paulさん: 「"By the end of this year you don't even bother doing coding - The AI just creates the binary directly" AT xAI's all-hands company update meeting yesterday, Elon Musk discusses the future of software engineering with AI and Grok engineering plan. "And the AI can create a much https://t.co/0uyHNyCrkg」 / X](https://x.com/rohanpaul_ai/status/2021819875245928660?ref_src=twsrc%5Etfw%7Ctwcamp%5Etweetembed%7Ctwterm%5E2021819875245928660%7Ctwgr%5Ed41199360749e3cae13aa8535a0983e4dd9975c3%7Ctwcon%5Es1_&ref_url=https%3A%2F%2Fembed.zenn.studio%2Ftweetzenn-embedded__20ea8efb8912d8)]Anthropic CEOも似たようなことを言っています。^[[Xユーザーのnoguさん: 「Anthropic CEOが衝撃の予測をしている 「ソフトウェアエンジニアリングは12ヶ月以内に自動化される」 AIモデルがソフトウェアエンジニアリングの「大部分、もしかしたらすべて」を6〜12ヶ月以内に自動化し、エンジニアは編集者へシフトと予測している https://t.co/xIzf7LvUVG」 / X](https://x.com/_nogu66/status/2013775753167458796?s=20)]それどころか、すでに業務アプリ開発を一般企業で内製する事例が出ています。^[[Xユーザーのお侍さんさん: 「【悲報】プログラマ、失業 エグい、プログラムを自動で書いてくれるだけじゃなくて、デバッグまでしてくれるのか…。これもうプログラマ完全に失業じゃん…。ググってコピペでイッセンマンだったはずなのに…。 https://t.co/cK67IxqGzW」 / X](https://x.com/ZanEngineer/status/2021232641958142312?s=20)]
+<!-- textlint-enable japanese/sentence-length -->
 可能性はともかく、AIプロバイダーのCEOたちはそこまでAIを進化させるつもりでいるということです。その実例も出ているくらいです。
 
 思い返してみてください。最初にChatGPTがすごいと大きく話題になったのは2023年頃の話です。その前のAIは、一部の技術オタクにしか興味を持たれていませんでした。そこから、たった3年でClaude CodeやCodexといった製品が登場し、コーディング作業を代替したのです。

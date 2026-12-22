@@ -19,4 +19,4 @@ Format-Table -AutoSize -Wrap |
 Out-File -Path $HOME\Desktop\file_list.txt 
 ```
 
-`Format-Table` コマンドの `AutoSize` プロパティを指定することですべての文字列を取得することが出来ます。
+`Format-Table`コマンドの`AutoSize`プロパティを指定することですべての文字列を取得することが出来ます。

@@ -184,7 +184,6 @@ PowerShellで`RemainingCapacity`（mWh）を時系列で記録しました。放
 <details>
 <summary>AIエージェント用プロンプト</summary>
 
-
 ````markdown
 このASUS製Windows 11 PCで、PD 100W（USB-C）給電時はサイレント、純正200W充電器接続時はターボへ自動で切り替わるように設定してください。GPUモードは「最適化」にして、USB-C給電時にdGPUを無効化する設定を使ってください。
 
@@ -262,6 +261,5 @@ NVIDIA GPUが搭載されている場合は、「NVIDIAコントロールパネ�
 ### 7. 切り替えの再確認と完了報告
 もう一度USB-C給電に切り替え、サイレントとGPUの状態を確認してください。バッテリー残量が減る場合は、`powercfg /batteryreport`の「Recent usage」で残量（mWh）の推移を調べ、`Get-PnpDevice -Class Display -PresentOnly`でその時点のGPU一覧を確認してください。RTX 4070が再認識されていたら、G-Helperで「標準」から「最適化」に選び直し、GPU一覧を再確認してください。充放電表示のWはバッテリー側の値として扱ってください。挿し替えと再起動で確認できた結果を給電元ごとに報告し、未確認の条件も記録してください。
 ````
-
 
 </details>

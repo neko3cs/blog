@@ -24,7 +24,7 @@ Microsoft SQL ServerにはAdventure Worksというサンプルのデータベー
 
 [neko3cs-lab/mssql-database/adventure-works-lt2022 at main · neko3cs/neko3cs-lab](https://github.com/neko3cs/neko3cs-lab/tree/main/mssql-database/adventure-works-lt2022)
 
-`setup_database.sh` を実行すればサンプルデータベースでSQL Serverを起動出来るようにしています。
+`setup_database.sh`を実行すればサンプルデータベースでSQL Serverを起動出来るようにしています。
 
 ## 内容解説
 
@@ -64,11 +64,11 @@ fi
 
 バックアップを拾ってきて、docker-composeでSQL Server on Linuxを起動した後、レストア用のSQLスクリプトを実行しています。
 
-`docker-compose up`が少し時間がかかるので、 `sleep 20` で待ってあげています。 `show_spinner` はくるくるを表示しているだけなので説明を省略します。
+`docker-compose up`が少し時間のかかる処理なので、 `sleep 20`で待ってあげています。 `show_spinner`はくるくるを表示しているだけなので説明を省略します。
 
 WSL2を使ってDockerを起動している人はホストのwindowsOSからSSMSでアクセスしたくなると思います。 なので、ご丁寧にWSL2上のIPアドレスを拾って表示するようにしています。
 
-なお、`docker-compose.yaml` でSQL Server on Linuxを起動出来るように設定しています。
+なお、`docker-compose.yaml`でSQL Server on Linuxを起動出来るように設定しています。
 
 ```yaml
 version: '3'
@@ -89,7 +89,7 @@ services:
 
 今回はSQL Server 2022用のバックアップを使うため、2022-latestのタグを指定しています。
 
-最後に`RestoreDatabase.sql` でバックアップからレストアします。
+最後に`RestoreDatabase.sql`でバックアップからレストアします。
 
 ```sql
 DROP DATABASE IF EXISTS [AdventureWorksLT2022];
@@ -108,6 +108,6 @@ GO
 
 基本的にMicrosoft公式にあるSQL文をそのまま流用しています。
 
-カレントディレクトリを `data` ディレクトリとしてバインドしているので、バックアップファイルのパスは上記のようになります。
+カレントディレクトリを`data`ディレクトリとしてバインドしているので、バックアップファイルのパスは上記のようになります。
 
-また、公式では一部間違っていたのですが、 `MOVE 'AdventureWorks2022'` の部分は `MOVE 'AdventureWorks2022_Data'` と論理ファイル名を指定します。
+また、公式では一部間違っていたのですが、 `MOVE 'AdventureWorks2022'`の部分は`MOVE 'AdventureWorks2022_Data'`と論理ファイル名を指定します。

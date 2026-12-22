@@ -35,7 +35,7 @@ namespace MyProject
 }
 ```
 
-プロジェクトファイルを `net6.0` にし、こうしました。
+プロジェクトファイルを`net6.0`にし、こうしました。
 
 ```csharp
 using System;
@@ -53,4 +53,4 @@ Console.WriteLine("Hello World!");  // 例です
 
 最初、何がダメなのか分かりませんでしたが、Top-Level Statementは端的に言うとProgram.csの名前空間、クラス名、Mainメソッドを省略出来る記法なので省略しなければだめですね。
 
-例文でいえば、 `namespace MyProject;` が不要、もしくは最後尾行にこなければなりません。
+例文でいえば、 `namespace MyProject;`が不要、もしくは最後尾行にこなければなりません。

@@ -22,14 +22,14 @@ URL: https://blog.neko3cs.net/entry/visual-studio-2019-launch-event-in-tokyo-rep
 4. C# 8.0 Preview in Visual Studio 2019 (16.0)
    - Iwanaga(@ufcpp)
 
-全部Room C+Dで聞きました。 Room Bで行われていた以下のセッションも興味がありましたが 上記セッションが被っていたためあとでスライドを見て確認します。
+全部Room C+Dで聞きました。 Room Bで行われていた以下のセッションも興味がありましたが上記セッションが被っていたためあとでスライドを見て確認します。
 
-- もうひとつの Vusual Studio --Viusual Studio for Mac について
+- もうひとつのVusual Studio --Viusual Studio for Macについて
   - Tomohiro Suzuki(@hiro128\_777)
-- Visual Studio 2019 の個人的なお勧め機能
+- Visual Studio 2019の個人的なお勧め機能
   - Kazuki Ota(@okazuki)
 
-以下に気になった点をまとめます。
+気になった点を以下にまとめます。
 
 ## Visual Studio 2019 GA ! ～ 最新情報 & これからの開発スタイル
 
@@ -51,7 +51,7 @@ URL: https://blog.neko3cs.net/entry/visual-studio-2019-launch-event-in-tokyo-rep
 
 - `.csproj`を.NET Core用に書き換えてプロジェクト参照とnugetを取り直すだけで移行は可能
 - 以下条件下ではすんなり移行出来ないかも
-  - .NET Coreにて削除 or まだ移行されていないAPIを使用している
+  - .NET Coreにて削除orまだ移行されていないAPIを使用している
   - サードパーティ製ライブラリが.NET Coreに対応していない
 - .NET Coreプロジェクトから.NET Frameworkプロジェクトを参照することは可能だが、危険
   - 徐々に.NET Standardへの移行していく方のが良い

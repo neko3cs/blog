@@ -15,7 +15,7 @@ URL: https://blog.neko3cs.net/entry/archlinux-install-manual
 [公式サイト](https://archlinux.org/)には以下のようにあります。
 
 > シンプルで軽量なディストリビューション
-> 
+>
 > Arch Linuxの Web サイトにアクセスしました。Arch Linuxは、シンプルさを追求した軽量で柔軟な Linux® ディストリビューションです。
 
 Arch Linuxはシンプルさと軽量さが売りになっているようです。 ユーザーはシステムを必要に応じて任意にカスタマイズすることが出来ます。 そのため、Arch Linuxは軽量であり、いわゆる低スペックマシンでも動作することが可能になっています。
@@ -103,7 +103,7 @@ swap領域は以下の参考をサイトに決めるといいと思います。
 lsblk
 ```
 
-いっちゃんでかいディスクが分割対象です。多分 `/dev/sda` とかだと思います。
+いっちゃんでかいディスクが分割対象です。多分`/dev/sda`とかだと思います。
 
 そしたら、以下のコマンドで分割ツールを起動します。
 
@@ -115,7 +115,7 @@ TUIのツールになっているので画面に沿って、上記の表のよ�
 
 分割すると最終的に以下のような状態になりました。
 
-![](/images/20240309/20240309175003.png)
+![パーティション分割後のディスク構成](/images/20240309/20240309175003.png)
 
 ### パーティションのフォーマット
 
@@ -149,7 +149,7 @@ swapon /dev/sda3
 pacstrap /mnt base base-devel linux linux-firmware sudo nano
 ```
 
-ミラーを変更した方がダウンロードが早くなるようですが、今回は気にせずそのまま実行します。
+ミラーを変更するとダウンロードが速くなるようですが、今回は気にせずそのまま実行します。
 
 なお、インストールしたものは以下のとおりです。
 
@@ -186,7 +186,7 @@ arch-chroot /mnt
 ln -sf /usr/share/zoneinfo/Asia/Tokyo /etc/localtime
 ```
 
-その後、以下のコマンドを実行して、 `/etc/adjtime` を生成します。
+その後、以下のコマンドを実行して、 `/etc/adjtime`を生成します。
 
 ```shellscript
 hwclock --systohc
@@ -200,7 +200,7 @@ hwclock --systohc
 sudo locale-gen
 ```
 
-テキストエディタにて管理者権限で `/etc/locale.gen` を開き、以下の項目のコメントアウトを外します。
+テキストエディタにて管理者権限で`/etc/locale.gen`を開き、以下の項目のコメントアウトを外します。
 
 - en\_US.UTF-8
 - ja\_JP.UTF-8
@@ -211,7 +211,7 @@ sudo locale-gen
 sudo locale-gen
 ```
 
-テキストエディタにて管理者権限で `/etc/locale.conf` を開き、以下を追記します。
+テキストエディタにて管理者権限で`/etc/locale.conf`を開き、以下を追記します。
 
 ```text
 LANG=ja_JP.UTF-8
@@ -225,25 +225,25 @@ LANG=ja_JP.UTF-8
 echo neko3cs-archlinux > /etc/hostname
 ```
 
-今回は `neko3cs-archlinux` としています。
+今回は`neko3cs-archlinux`としています。
 
 これがコンピューター名となります。
 
-また、 `/etc/hosts/` を開き、以下を追記します。
+また、 `/etc/hosts/`を開き、以下を追記します。
 
 ```text
 127.0.1.1    neko3cs-archlinux.localdomain    neko3cs-archlinux
 ```
 
-次に以下のコマンドを実行して、 dhcpd をインストールします。
+次に以下のコマンドを実行して、 dhcpdをインストールします。
 
 ```shellscript
 pacman -S dhcpcd
 ```
 
-`ip -l` でネットワークインターフェース名を確認します。
+`ip -l`でネットワークインターフェース名を確認します。
 
-今回は `ens33` だったので以下のコマンドを実行し、dhcpd を有効化します。
+今回は`ens33`だったので以下のコマンドを実行し、dhcpdを有効化します。
 
 ```shellscript
 systemctl enable dhcpd@ens33
@@ -251,7 +251,7 @@ systemctl enable dhcpd@ens33
 
 ### ブートローダーの設定
 
-今回は GRUB を使用します。
+今回はGRUBを使用します。
 
 以下のコマンドを実行して、GRUBをインストールします。
 
@@ -284,7 +284,7 @@ useradd -m -g users -G wheel -s /bin/bash neko3cs
 passwd neko3cs
 ```
 
-その後、 `/etc/sudoers` を開き、以下の部分をアンコメントします。
+その後、 `/etc/sudoers`を開き、以下の部分をアンコメントします。
 
 ```text
 ## uncomment to allow members of group wheel to execute any command
@@ -304,13 +304,13 @@ cd yay
 makepkg -si
 ```
 
-Arch Linuxのデフォルトパッケージマネージャーは pacman ですが、 pacman では不十分な場合 AUR からパッケージを取得します。
+Arch Linuxのデフォルトパッケージマネージャーはpacmanですが、 pacmanでは不十分な場合AURからパッケージを取得します。
 
-yay は AUR のパッケージマネージャーです。
+yayはAURのパッケージマネージャーです。
 
 ### デスクトップ環境のインストール
 
-今回は Xfce と LightDM を使用します。
+今回はXfceとLightDMを使用します。
 
 以下のコマンドを実行して、デスクトップ環境をインストールします。
 
@@ -351,4 +351,4 @@ sudo pacman -S fcitx5-im fcitx5-mozc
 
 ---
 
-<span id="fn-c22c1739"></span>[*1](#fnref-c22c1739): 私は jaist.ac.jp から取得しました
+<span id="fn-c22c1739"></span>[*1](#fnref-c22c1739): 私はjaist.ac.jpから取得しました

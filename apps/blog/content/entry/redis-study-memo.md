@@ -9,7 +9,7 @@ URL: https://blog.neko3cs.net/entry/redis-study-memo
 
 KVS型のインメモリDB、Redisの使い方をさらっと覚えたのでその際の学習メモを載せます。 習得に使ったサイトは[ドットインストール](https://dotinstall.com/lessons/basic_redis)です。
 
-### Redisの特徴
+## Redisの特徴
 
 - インメモリDBである
   - つまり高速
@@ -20,7 +20,7 @@ KVS型のインメモリDB、Redisの使い方をさらっと覚えたのでそ�
 - KVS
   - Key Value Store
 
-### Redisのデータ型
+## Redisのデータ型
 
 - string: 個々のデータを保存
   - グローバルな感じに保存する
@@ -41,7 +41,7 @@ KVS型のインメモリDB、Redisの使い方をさらっと覚えたのでそ�
     - `$ redis-server`
   - 停止
     - (CTRL+C)
-    - データが飛ぶ可能性があるので注意
+    - データが飛ぶかもしれないので注意
 - クライアントの起動と終了
   - 起動
     - `$ redis-cli`

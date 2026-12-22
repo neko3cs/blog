@@ -9,7 +9,7 @@ URL: https://blog.neko3cs.net/entry/save-query-result-as-json-with-vscode-mssql
 
 SQL Server 2017など新しいバージョンのSQL Serverでは取得結果をJsonで保存する機能があります。
 
-このような機能を使用することで`Newtonsoft.Json`の`JsonConvert`クラスにより、 `Repository`クラスの`GetAll`メソッド等でデータを取得するテストの記述が比較が楽になります。
+この機能を使うと、`Newtonsoft.Json`の`JsonConvert`クラスを利用できます。`Repository`クラスの`GetAll`メソッド等でデータを取得するテストを比較的楽に書けます。
 
 ```text
 [

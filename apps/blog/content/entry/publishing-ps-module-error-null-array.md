@@ -8,7 +8,7 @@ Date: 2024-02-26T18:13:17+09:00
 URL: https://blog.neko3cs.net/entry/publishing-ps-module-error-null-array
 ---
 
-PowerShell Galleryへモジュールを公開しようと、 `Publish-Module` した際に以下のようなエラーが出ました。
+PowerShell Galleryへモジュールを公開しようと、 `Publish-Module`した際に以下のようなエラーが出ました。
 
 ```text
 Write-Error: Failed to generate the compressed file for module 'Cannot index into a null array'.

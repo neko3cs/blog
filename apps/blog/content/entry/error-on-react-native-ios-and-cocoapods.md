@@ -54,21 +54,21 @@ info Run CLI with --verbose flag for more details.
 
 ## 原因
 
-CocoaPods のライブラリがちゃんとインストールされていないとこのようなエラーが出るようです。
+CocoaPodsのライブラリがちゃんとインストールされていないとこのようなエラーが出るようです。
 
-React Native iOS の開発には [CocoaPods](https://cocoapods.org/) というツールを使用します。
+React Native iOSの開発には[CocoaPods](https://cocoapods.org/)というツールを使用します。
 
-これは iOS アプリのライブラリ管理をしてくれるツールです。
+これはiOSアプリのライブラリ管理をしてくれるツールです。
 
-この CocoaPods のライブラリをインストール出来てなかったためエラーしていたようです。
+このCocoaPodsのライブラリをインストール出来てなかったためエラーしていたようです。
 
 ## 対処法
 
 ライブラリをダウンロードしてあげましょう。
 
-以下のように `ios` フォルダで `pod install` コマンドを実行します。
+以下のように`ios`フォルダで`pod install`コマンドを実行します。
 
-そうすると必要なライブラリがインストールされて `react-native run-ios` 出来るようになります。
+そうすると必要なライブラリがインストールされて`react-native run-ios`出来るようになります。
 
 ## 参考文献
 

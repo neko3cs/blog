@@ -11,14 +11,14 @@ URL: https://blog.neko3cs.net/entry/skills-and-certifications-by-5th-year
 以前にTwitterであげたものですが、ブログに残した方が5年目の自分が見た時にわかりやすいかなと思いました。
 
 > 取り敢えず5年目までには取得したい資格は以下  
->   
+>
 > ・応用情報技術者  
 > ・システムアーキテクト  
 > ・セキュリティスペシャリスト  
 > ・Oracle Database Silver  
 > ・Oracle Java Blonze  
 > ・Ruby Association Gold
-> 
+>
 > — ねこ (@neko3cs) [October 16, 2018](https://twitter.com/neko3cs/status/1052173737456332800?ref_src=twsrc%5Etfw)
 
 まとめると、.NET Core、Ruby on Rails、フロントエンド、クラウドってところでしょうか。 資格面はIPAと安定のOracle、それからきまぐれのRuby Associationですね。 Rubyは気まぐれなのでそこまで取れたらいいなって感じです。（保険の発言ではない）

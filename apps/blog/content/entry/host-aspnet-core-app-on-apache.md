@@ -21,9 +21,9 @@ Dockerを使用してCentOSのサーバを建てます。 Dockerfile書いてド
 取り敢えず、最新のCentOSイメージを拾って起動し、中に入ります。
 
 ```text
-$ docker pull centos
-$ docker run -p 80:80 -p 443:443 -d --privileged centos:latest /sbin/init
-$ docker exec -it {CentOSのコンテナID} /bin/bash
+docker pull centos
+docker run -p 80:80 -p 443:443 -d --privileged centos:latest /sbin/init
+docker exec -it {CentOSのコンテナID} /bin/bash
 ```
 
 CentOSコンテナの中に入れたら必要なパッケージをインストールします。
@@ -54,7 +54,7 @@ httpdがApache HTTP Serverでfirewalldはただのファイアウォールです
 
 ![f:id:neko3cs:20190817024532p:plain](/images/20190817/20190817024532.png)
 
-最後にファイアウォールに穴を開けてHTTP(S)通信出来るようにしてあげます。
+最後にファイアウォールでHTTP(S)通信を許可します。
 
 ```text
 # firewall-cmd --add-port=80/tcp --permanent
@@ -66,16 +66,16 @@ httpdがApache HTTP Serverでfirewalldはただのファイアウォールです
 
 赤枠のように80番が開通すればオッケーです。
 
-※実はここで`ERROR: Exception DBusException: org.freedesktop.DBus.Error.AccessDenied`というエラーが発生しましたが、firewalldをreinstallしたり、CentOSコンテナを再起動したら直りました。原因はよくわかりません...。
+※実はここで`ERROR: Exception DBusException: org.freedesktop.DBus.Error.AccessDenied`というエラーが出ました。firewalldをreinstallしたり、CentOSコンテナを再起動したら直りました。原因はよくわかりません...。
 
 ## アプリを用意する
 
 デプロイ環境の構築手順の確認が目的なのでデフォルトで生成されるテンプレートをそのままホストします。
 
 ```text
-$ mkdir webapplication1; cd webapplication1
-$ dotnet new sln; dotnet new mvc
-$ dotnet publish -c Release -r linux-x64 -o ~/Desktop/publish
+mkdir webapplication1; cd webapplication1
+dotnet new sln; dotnet new mvc
+dotnet publish -c Release -r linux-x64 -o ~/Desktop/publish
 ```
 
 Linux環境で動かすため、`dotnet publish`する際に、`-r linux-x64`とLinux用にコンパイルされるよう指定してあげましょう。
@@ -84,15 +84,15 @@ Linux環境で動かすため、`dotnet publish`する際に、`-r linux-x64`と
 
 デスクトップに発行したバイナリをコンテナ内に配置して動くようにしましょう。
 
-ASP.NET CoreではKestrelという独自のWebサーバがアプリケーションに内包されています。 これ単独でもWebアプリをホストすることは可能ですが、ApacheやIISと比べると機能が不十分だと言われています。 そのため、通常はApacheやIISをリバースプロキシサーバとして仲介させるのが良いそうです。
+ASP.NET CoreではKestrelという独自のWebサーバがアプリケーションに内包されています。 これ単独でもWebアプリをホストすることは可能ですが、ApacheやIISと比べて機能が不十分だと言われています。 そのため、通常はApacheやIISをリバースプロキシサーバとして仲介させるのが良いそうです。
 
 ![f:id:neko3cs:20190817163604p:plain](/images/20190817/20190817163604.png)
 
 まずはバイナリを圧縮してコンテナ内に持っていきます。
 
 ```text
-$ tar -zcvf publish.tar.gz ~/Desktop/publish
-$ docker cp publish.tar.gz {CentOSのコンテナID}:/var/www/publish.tar.gz
+tar -zcvf publish.tar.gz ~/Desktop/publish
+docker cp publish.tar.gz {CentOSのコンテナID}:/var/www/publish.tar.gz
 ```
 
 送れたら、中に入って解凍します。

@@ -16,11 +16,11 @@ URL: https://blog.neko3cs.net/entry/reports-of-merpay-tech-talk-how-to-write-tec
 以下のような内容になっていました。
 
 1. オープニングトーク
-2. [柴田芳樹](https://twitter.com/yoshiki_shibata) さん（メルペイ Software Engineer）発表
+2. [柴田芳樹](https://twitter.com/yoshiki_shibata)さん（メルペイSoftware Engineer）発表
    - 『merpay Tech Talk \~ 伝わる技術文書の書き方 \~』
-3. [ひつじ (mhidaka)](https://twitter.com/mhidaka) さん（メルペイ Experts team）発表
+3. [ひつじ (mhidaka)](https://twitter.com/mhidaka)さん（メルペイExperts team）発表
    - 『今すぐテクニカルライティングが必要になったときの転ばない杖』
-4. [tenntenn](https://twitter.com/tenntenn) さん（メルペイ Experts team）発表
+4. [tenntenn](https://twitter.com/tenntenn)さん（メルペイExperts team）発表
    - 『実践！テクニカルライティング』
 5. わいわい質問タイム
    - 発表者同士の質問やイベント参加者からの質問とその回答
@@ -34,7 +34,7 @@ URL: https://blog.neko3cs.net/entry/reports-of-merpay-tech-talk-how-to-write-tec
 
 ### 技術文章の分類
 
-文章には以下の分類がある。（by 柴田さん）
+文章には以下の分類がある。（by柴田さん）
 
 - 理解した技術のまとめ
 - 新たな技術のまとめ
@@ -109,17 +109,17 @@ URL: https://blog.neko3cs.net/entry/reports-of-merpay-tech-talk-how-to-write-tec
 - 漢字表記とひらがな表記の使い分け
   - 迷ったら用語辞典で調べる
     - 朝日新聞の用語の手引
-    - 読売新聞 用字用語の手引
-    - 講談社校閲局編 日本語の正しい表記と用語の辞典
-    - NHK 漢字表記辞典
+    - 読売新聞用字用語の手引
+    - 講談社校閲局編日本語の正しい表記と用語の辞典
+    - NHK漢字表記辞典
 - 正しい日本語を使用する
   - NHKことばのハンドブックを参考にする
 - 文章の見やすさに気を付ける
-  - 半角丸括弧 `()` ではなく、全角丸括弧 `（）` を使うなど
+  - 半角丸括弧`()`ではなく、全角丸括弧`（）`を使うなど
 - 冗長な表現は避ける
-  - 例1：「出来るのであれば」→「出来れば」
-  - 例2：「することなく」→「せずに」
-  - 例3：「行うことが出来ます」→「行えます」
+  - 例1：`出来るのであれば`→`出来れば`
+  - 例2：`することなく`→`せずに`
+  - 例3：`行うことが出来ます`→`行えます`
 - 誤字脱字は避ける
 - 技術用語は正しい用語を使用する
   - チーム固有の用語ではないか？
@@ -177,9 +177,9 @@ URL: https://blog.neko3cs.net/entry/reports-of-merpay-tech-talk-how-to-write-tec
   - OSの読み上げ機能を使ってみる
   - 耳で聞いてみて頭に入ってこない文章は読んでも分からない
 - 自動化ツールを使ってみる
-  - [textlint](https://github.com/textlint/textlint), [RedPen](https://redpen.cc/docs/latest/index_ja.html), [prh](https://github.com/prh/prh) など
-  - [reviewdog](https://github.com/reviewdog/reviewdog) でPR 時に自動実行する
-- Google ドキュメントを使う
+  - [textlint](https://github.com/textlint/textlint), [RedPen](https://redpen.cc/docs/latest/index_ja.html), [prh](https://github.com/prh/prh)など
+  - [reviewdog](https://github.com/reviewdog/reviewdog)でPR時に自動実行する
+- Googleドキュメントを使う
   - コメント機能の活用
   - バージョン機能の活用
 - 自分の癖みたいな表現は自己レビューが困難
@@ -195,6 +195,6 @@ URL: https://blog.neko3cs.net/entry/reports-of-merpay-tech-talk-how-to-write-tec
 
 これ、技術ブログや書籍執筆に限らず普段のメールやチャットでの会話でも同じことが言えるのではないかと思いました。
 
-それから今回のイベントの発表者の方々は国語的なテクニックを書籍などから学び、それを何度も実践するということとLintツールなどを駆使して出来ないことは割り切るという使い分けが上手く出来る人達なんだなと感じました。
+それから今回のイベントの発表者の方々は、書籍などで学んだ国語的なテクニックを何度も実践されています。自分で出来ないことは割り切ってLintツールなどを駆使するという使い分けが上手いんだなと感じました。
 
-textlint や RedPen 何かはさっそく使ってみたいですね。
+textlintやRedPen何かはさっそく使ってみたいですね。

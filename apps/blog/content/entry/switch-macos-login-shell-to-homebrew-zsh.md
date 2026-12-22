@@ -10,7 +10,7 @@ URL: https://blog.neko3cs.net/entry/switch-macos-login-shell-to-homebrew-zsh
 
 今更ですがmacOSがCatalinaになってからターミナルでのデフォルトログインシェルがzshになりました。 bashに比べてzshの方が高機能であるそうなのでzshを使うことにしました。
 
-ですが、macOSデフォルトのzshより[Homebrew](https://brew.sh/index_ja)から取得したzshの方がバージョンが最新らしいです。 なのでHomebrewからzshを取得して設定します。
+ですが、macOSデフォルトのzshより[Homebrew](https://brew.sh/index_ja)から取得したzshの方が新しいらしいです。 なのでHomebrewからzshを取得して設定します。
 
 ## 設定の仕方
 
@@ -19,10 +19,10 @@ Homebrewは公式HPを参考にインストールします。
 インストールが終わったら、以下のコマンドでzshをインストールします。
 
 ```shellscript
-$ brew install zsh
+brew install zsh
 ```
 
-インストール後 `/etc/shells` ファイルにインストールしたzshのパスを追加します。 これをしないとターミナルを閉じる度にzshのプロセスを終了しますか？というダイアログが出てしまいます。
+インストール後`/etc/shells`ファイルにインストールしたzshのパスを追加します。 これをしないとターミナルを閉じる度にzshのプロセスを終了しますか？というダイアログが出てしまいます。
 
 ```text
 # List of acceptable shells for chpass(1).
@@ -42,7 +42,7 @@ $ brew install zsh
 最後に、Homebrewからインストールした方のzshがターミナルのデフォルトシェルになる様に設定してあげます。
 
 ```text
-$ chpass -s /usr/local/bin/zsh
+chpass -s /usr/local/bin/zsh
 ```
 
 ## 参考

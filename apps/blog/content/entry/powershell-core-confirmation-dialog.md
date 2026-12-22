@@ -21,7 +21,7 @@ $result = $Host.UI.PromptForChoice($title, $message, $options, $defaultChoice)
 if ($result -ne 0) { exit }
 ```
 
-ちなみに、Command Prompt の pause コマンドは以下で再現出来ます。
+ちなみに、Command Promptのpauseコマンドは以下で再現出来ます。
 
 ```shellscript
 Write-Host "続行するには何かキーを押してください...`n"

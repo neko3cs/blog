@@ -25,7 +25,7 @@ URL: https://blog.neko3cs.net/entry/created-15-puzzle-using-qt
 
 ですが、ままならないまま実験プログラムの作成時期になってしまったため放置されていたんですね。
 
-それを最近掘り起こして動くようにした次第になります。
+それを最近掘り起こして動くようにしました。
 
 ## プログラムの解説
 
@@ -42,7 +42,7 @@ CMakeプロジェクトとして作成しています。
 add_compile_options(-Wall -O3)
 ```
 
-最適化オプションは通常はO2で十分のようですが、イキってO3にしてます。
+最適化オプションは通常、O2で十分のようですが、イキってO3にしてます。
 
 ```cmake
 # CMakeLists.txt
@@ -51,7 +51,7 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 ```
 
-上記の設定をしておくと Qt 周りの設定をよしなにしてくれるようです。
+上記の設定をしておくとQt周りの設定をよしなにしてくれるようです。
 
 ### プロジェクト構成
 
@@ -74,9 +74,9 @@ QQmlApplicationEngine engine;
 engine.rootContext()->setContextProperty("mainWindow", &mainWindow);
 ```
 
-まず、main.cppで `QQmlApplicationEngine` の定義をする時に、ViewModelとなるクラスを紐づけておきます。
+まず、main.cppで`QQmlApplicationEngine`の定義をする時に、ViewModelとなるクラスを紐づけておきます。
 
-この時、 `engine` の前に `mainWindow` を宣言しないとアプリケーション終了時に `engine` より先に `mainWindow` がメモリから消えて、propertyがnullだという実行時エラーが出るので注意です。
+この時、 `engine`の前に`mainWindow`を宣言してください。順番を逆にすると、アプリケーション終了時に`engine`より先に`mainWindow`がメモリから消えて、propertyがnullだという実行時エラーが出るので注意です。
 
 ```qml
 // MainWindow.qml
@@ -92,9 +92,9 @@ Column {
 
 また、画面定義でのキーボード入力のイベントにはKeysプロパティを使うのですが、これがQtQuick.Itemを継承したコンポーネントじゃないと正しく実装出来ないようです。
 
-Keysプロパティの設定には `focus` を `true` にしておく必要があります。
+Keysプロパティの設定には`focus`を`true`にしておく必要があります。
 
-この設定が `ApplicationWindow` コンポーネントにはないんですね。
+この設定が`ApplicationWindow`コンポーネントにはないんですね。
 
 ```qml
 // MainWindow.qml
@@ -125,18 +125,18 @@ Grid {
 }
 ```
 
-パネルの実装には `Grid` コンポーネントと `Repeater` コンポーネントを組み合わせて実装してます。
+パネルの実装には`Grid`コンポーネントと`Repeater`コンポーネントを組み合わせて実装してます。
 
 条件分岐による表示の切り替えはC++側では難しいのでJavaScriptで処理しています。<sup id="fnref-e3801fcd"><a href="#fn-e3801fcd">\*1</a></sup>
 
-そして、`model` プロパティにC++側で用意した `Q_PROPERTY` 定義のオブジェクトを指定します。
+そして、`model`プロパティにC++側で用意した`Q_PROPERTY`定義のオブジェクトを指定します。
 
 ```cpp
 // MainWindow.hpp
 Q_PROPERTY(QVariantList Panels READ GetPanels WRITE SetPanels NOTIFY PanelsChanged)
 ```
 
-Qmlで扱えるように型は `QVariantList` というものを使用しています。
+Qmlで扱えるように型は`QVariantList`というものを使用しています。
 
 ```cpp
 // MainWindow.cpp
@@ -152,7 +152,7 @@ QVariantList MainWindow::GetPanels() const
 }
 ```
 
-内部では `Board` クラスとしてパネル情報を持っているので、リードシグナルとなる GetPanels メソッド内で変換しています。
+内部では`Board`クラスとしてパネル情報を持っているので、リードシグナルとなるGetPanelsメソッド内で変換しています。
 
 ### ロジック実装
 
@@ -161,9 +161,9 @@ QVariantList MainWindow::GetPanels() const
 std::vector<Panel> board;
 ```
 
-内部的には `std::vector` の一次元配列を用いて実装しています。
+内部的には`std::vector`の一次元配列を用いて実装しています。
 
-`Panel` クラスというのを定義していますが、過去の名残で数字を持つだけの意味をなさないクラスになってます。
+`Panel`クラスというのを定義していますが、過去の名残で数字を持つだけの意味をなさないクラスになってます。
 
 ```cpp
 void Board::Initialize()
@@ -239,7 +239,7 @@ void Board::MovePanel(MoveDirection direction)
 
 あとはただの一次元配列なのでスワップするだけです。
 
-そして、この処理を `MainWindow.cpp` の各シグナルのメソッド内で実行するだけですね。
+そして、この処理を`MainWindow.cpp`の各シグナルのメソッド内で実行するだけですね。
 
 ## 作ってみた感想
 
@@ -247,9 +247,9 @@ void Board::MovePanel(MoveDirection direction)
 
 あれから約10年ほどで2週間くらいで完成出来たので自分の成長を感じました。
 
-久しぶりに C++ に触れてプログラミングを学び始めた頃を思い出せたのでよかったです。
+久々のC++に触れてプログラミングを学び始めた頃を思い出せたのでよかったです。
 
-今後 Qt をあえて使うことはあまりないかもですが、気が向いたときにまた触れてみたいと思います。
+今後Qtをあえて使うことはあまりないかもですが、気が向いたときにまた触れてみたいと思います。
 
 ---
 

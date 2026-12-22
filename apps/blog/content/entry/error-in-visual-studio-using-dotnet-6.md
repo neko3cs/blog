@@ -10,10 +10,12 @@ URL: https://blog.neko3cs.net/entry/error-in-visual-studio-using-dotnet-6
 Visual Studio 2022でコンソールアプリを作成中に以下のようなエラーに出くわしました。
 
 > 謎のエラーが出てVSでデバッグ実行出来ぬ...  
->   
+>
 > 何者なんだ... [pic.twitter.com/8jZt0s53wu](https://t.co/8jZt0s53wu)
-> 
+>
 > — neko3cs (@neko3cs) [2022年5月19日](https://twitter.com/neko3cs/status/1527109577455505410?ref_src=twsrc%5Etfw)
+
+<!-- ここから別の引用 -->
 
 > CoreCLR にアタッチできません。操作はサポートされていません。不明なエラー: 0x80004005。
 

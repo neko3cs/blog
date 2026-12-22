@@ -8,7 +8,7 @@ Date: 2019-11-27T20:15:35+09:00
 URL: https://blog.neko3cs.net/entry/aspnet-core-in-process-handler-load-failure
 ---
 
-Windows Server上のIISでホストしたASP.NET Coreアプリが `500.0 In-Process Handler Load Failure` のエラーで停止した際の対処法です。
+Windows Server上のIISでホストしたASP.NET Coreアプリが`500.0 In-Process Handler Load Failure`のエラーで停止した際の対処法です。
 
 以下の条件下でPublishした際に発生しました。
 

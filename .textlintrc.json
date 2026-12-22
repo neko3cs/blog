@@ -1,0 +1,9 @@
+{
+  "rules": {
+    "preset-japanese": true,
+    "preset-ja-spacing": true
+  },
+  "filters": {
+    "comments": true
+  }
+}
