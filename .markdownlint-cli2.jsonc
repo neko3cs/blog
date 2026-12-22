@@ -1,0 +1,11 @@
+{
+  // 対象の記事は apps/blog/scripts/lint-posts.mjs で指定する。
+  "config": {
+    "MD013": false,
+    "MD025": false,
+    "MD034": false,
+    "MD060": false,
+    "MD033": false,
+    "MD036": false,
+  },
+}

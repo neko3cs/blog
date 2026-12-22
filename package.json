@@ -3,6 +3,9 @@
   "private": true,
   "scripts": {
     "lint": "oxlint --deny-warnings apps/blog/src apps/blog/scripts apps/blog/vite.config.ts",
+    "lint:posts": "node apps/blog/scripts/lint-posts.mjs",
+    "textlint": "node apps/blog/scripts/lint-posts.mjs textlint",
+    "markdownlint": "node apps/blog/scripts/lint-posts.mjs markdownlint-cli2",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "dev": "pnpm --filter blog dev",
@@ -11,7 +14,12 @@
     "check:frontmatter": "pnpm --filter blog check:frontmatter"
   },
   "devDependencies": {
+    "markdownlint-cli2": "^0.24.2",
     "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0"
+    "oxlint": "^1.98.0",
+    "textlint": "^16.1.4",
+    "textlint-filter-rule-comments": "^1.3.0",
+    "textlint-rule-preset-ja-spacing": "^3.1.0",
+    "textlint-rule-preset-japanese": "^10.1.0"
   }
 }

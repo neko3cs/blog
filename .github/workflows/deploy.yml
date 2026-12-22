@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       # サードパーティの Action は、タグではなくコミットの SHA で固定する
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
@@ -35,6 +37,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm format:check
+
+      - name: 新規・更新記事の本文を検査
+        if: github.event_name != 'workflow_dispatch'
+        run: pnpm lint:posts
+        env:
+          POST_LINT_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
 
       # 記事の frontmatter と置き場所の間違いを、公開する前に見つける
       - run: pnpm --filter blog check:frontmatter

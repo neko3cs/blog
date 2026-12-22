@@ -8,7 +8,7 @@ The repository layout, development, deployment and recovery procedures are in [R
 
 1. Create a working branch from `main`. You cannot push to `main` directly: a ruleset requires a pull request for everyone.
 2. Write the post, following the rules below.
-3. Before committing, run `pnpm check:frontmatter` at the repository root and make sure it passes. To check how the post looks, run `pnpm dev` and open `http://localhost:5173/entry/<slug>`.
+3. Before committing, run `pnpm lint:posts` and `pnpm check:frontmatter` at the repository root and make sure both pass. The first command runs textlint and markdownlint on new and modified posts only, including untracked posts. To check how the post looks, run `pnpm dev` and open `http://localhost:5173/entry/<slug>`.
 4. Push and open a pull request. The pull request runs the same checks and the build (`.github/workflows/deploy.yml`). Do not merge a pull request that fails them.
 5. Merging deploys automatically, and the post is live in 1–2 minutes. Merge only after the user has reviewed it.
 
