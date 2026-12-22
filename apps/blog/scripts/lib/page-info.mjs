@@ -36,7 +36,7 @@ export async function fetchPageInfo(url) {
 
 /** 配列を同時実行数を制限しながら処理する（相手のサーバーに負荷をかけないため） */
 export async function mapWithLimit(items, limit, fn) {
-  const results = new Array(items.length);
+  const results = Array.from({ length: items.length });
   let next = 0;
   async function worker() {
     while (next < items.length) {

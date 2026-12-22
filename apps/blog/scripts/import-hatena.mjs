@@ -24,7 +24,6 @@ import { mapWithLimit, parseCsv } from './lib/page-info.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE_DIR = join(ROOT, 'migration/.cache/html');
 const ENTRY_DIR = join(ROOT, 'content/entry');
-const IMAGE_DIR = join(ROOT, 'public/images');
 
 const { values } = parseArgs({ options: { refresh: { type: 'boolean', default: false } } });
 
@@ -122,7 +121,7 @@ function createTurndown(images, footnotes) {
         prefix = `${start + Array.prototype.indexOf.call(parent.children, node)}. `;
       }
       const body = content.replace(/^\n+/, '').replace(/\n+$/, '\n').replace(/\n/gm, `\n${' '.repeat(prefix.length)}`);
-      return prefix + body + (node.nextSibling && !/\n$/.test(body) ? '\n' : '');
+      return prefix + body + (node.nextSibling && !body.endsWith('\n') ? '\n' : '');
     },
   });
 
@@ -212,7 +211,7 @@ function createTurndown(images, footnotes) {
 
   // 脚注の参照（本文中の *1）
   turndown.addRule('footnote-ref', {
-    filter: (node) => node.nodeName === 'A' && /^#f-/.test(node.getAttribute('href') ?? ''),
+    filter: (node) => node.nodeName === 'A' && (node.getAttribute('href') ?? '').startsWith('#f-'),
     replacement: (content, node) => {
       const id = node.getAttribute('href').slice(3);
       return `<sup id="fnref-${id}"><a href="#fn-${id}">${content}</a></sup>`;

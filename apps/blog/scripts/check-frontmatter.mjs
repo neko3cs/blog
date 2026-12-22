@@ -103,7 +103,7 @@ for (const file of files) {
   for (const line of attributes.Draft === true ? [] : body.split('\n')) {
     if (/^\s*(```|~~~)/.test(line)) {
       inFence = !inFence;
-    } else if (!inFence && /^# /.test(line)) {
+    } else if (!inFence && line.startsWith('# ')) {
       fail(`本文の見出しは ## から始めてください: ${line.trim()}`);
       break;
     }

@@ -2,9 +2,16 @@
   "name": "neko3cs-blog-monorepo",
   "private": true,
   "scripts": {
+    "lint": "oxlint --deny-warnings apps/blog/src apps/blog/scripts apps/blog/vite.config.ts",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "dev": "pnpm --filter blog dev",
     "build": "pnpm --filter blog build",
     "preview": "pnpm --filter blog preview",
     "check:frontmatter": "pnpm --filter blog check:frontmatter"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0"
   }
 }

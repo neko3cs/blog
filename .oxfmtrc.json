@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "printWidth": 100,
+  "embeddedLanguageFormatting": "off",
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "**/*.md",
+    ".claude/",
+    "docs/",
+    "terraform/",
+    "apps/blog/content/",
+    "apps/blog/public/",
+    "apps/blog/migration/",
+    "pnpm-lock.yaml"
+  ]
+}
