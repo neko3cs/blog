@@ -8,5 +8,7 @@ import { ActivatedRoute } from '@angular/router';
  * 断片はデコード済み（%2F を含むカテゴリ名は「/」を含む1つの断片になる）。
  */
 export function injectRouteSegments(): string[] {
-  return inject(ActivatedRoute).pathFromRoot.flatMap((route) => route.snapshot.url.map((segment) => segment.path));
+  return inject(ActivatedRoute).pathFromRoot.flatMap((route) =>
+    route.snapshot.url.map((segment) => segment.path),
+  );
 }

@@ -34,7 +34,9 @@ export function standaloneLink(paragraph: Tokens.Paragraph): Tokens.Link | undef
   if (tokens.length !== 1 || link.type !== 'link') {
     return undefined;
   }
-  return (link as Tokens.Link).tokens.some((token) => token.type === 'image') ? undefined : (link as Tokens.Link);
+  return (link as Tokens.Link).tokens.some((token) => token.type === 'image')
+    ? undefined
+    : (link as Tokens.Link);
 }
 
 /** サイト内の記事へのリンクなら、記事のパス（/entry/…）を返す */
@@ -48,7 +50,15 @@ function escapeHtml(text: string): string {
 }
 
 function plainText(tokens: Token[]): string {
-  return tokens.map((token) => ('tokens' in token && token.tokens ? plainText(token.tokens) : token.type === 'escape' ? token.text : token.raw)).join('');
+  return tokens
+    .map((token) =>
+      'tokens' in token && token.tokens
+        ? plainText(token.tokens)
+        : token.type === 'escape'
+          ? token.text
+          : token.raw,
+    )
+    .join('');
 }
 
 function cardHtml(href: string, title: string, card: Omit<LinkCard, 'title'>): string {
@@ -59,7 +69,9 @@ function cardHtml(href: string, title: string, card: Omit<LinkCard, 'title'>): s
     '<span class="link-card-body">' +
     `<span class="link-card-title">${escapeHtml(title)}</span>` +
     // タイトルをそのまま説明にしているページもあるため、同じなら出さない
-    (card.description && card.description !== title ? `<span class="link-card-description">${escapeHtml(card.description)}</span>` : '') +
+    (card.description && card.description !== title
+      ? `<span class="link-card-description">${escapeHtml(card.description)}</span>`
+      : '') +
     `<span class="link-card-domain">${escapeHtml(card.domain)}</span>` +
     '</span>' +
     '</a>\n'
@@ -67,7 +79,9 @@ function cardHtml(href: string, title: string, card: Omit<LinkCard, 'title'>): s
 }
 
 export function linkCardsExtension(): MarkedExtension {
-  const cards: Record<string, LinkCard> = existsSync(LINK_CARDS_FILE) ? JSON.parse(readFileSync(LINK_CARDS_FILE, 'utf8')) : {};
+  const cards: Record<string, LinkCard> = existsSync(LINK_CARDS_FILE)
+    ? JSON.parse(readFileSync(LINK_CARDS_FILE, 'utf8'))
+    : {};
   const entries = new Map(readEntries().map((entry) => [entry.path, entry]));
 
   return {
@@ -81,7 +95,10 @@ export function linkCardsExtension(): MarkedExtension {
         const path = internalPath(link.href);
         const entry = path && entries.get(path);
         if (entry) {
-          return cardHtml(path, title, { description: toDescriptionFromMarkdown(entry.body), domain: new URL(SITE_URL).host });
+          return cardHtml(path, title, {
+            description: toDescriptionFromMarkdown(entry.body),
+            domain: new URL(SITE_URL).host,
+          });
         }
         const card = cards[link.href];
         return card ? cardHtml(link.href, title, card) : false;
@@ -90,16 +107,24 @@ export function linkCardsExtension(): MarkedExtension {
       blockquote(token) {
         const attribution = token.tokens.at(-1);
         const link = attribution?.type === 'paragraph' ? attribution.tokens?.at(-1) : undefined;
-        if (attribution?.type !== 'paragraph' || link?.type !== 'link' || !TWEET_URL.test(link.href) || !attribution.text.startsWith('—')) {
+        if (
+          attribution?.type !== 'paragraph' ||
+          link?.type !== 'link' ||
+          !TWEET_URL.test(link.href) ||
+          !attribution.text.startsWith('—')
+        ) {
           return false;
         }
         // 埋め込みのコードに付く計測用のパラメーター（?ref_src=twsrc%5Etfw）は外す
         const tweetLink = { ...link, href: link.href.replace(/\?.*$/, '') };
         // 投稿の中のリンク（t.co・ハッシュタグ）と日付のリンクは、リンクカードと同じく新しいタブで開く。
         // 日付のリンク（tweet-card-link）は CSS でカード全体に広げ、カードのどこをクリックしても投稿を開けるようにする
-        const newTab = (html: string) => html.replace(/<a href=/g, '<a target="_blank" rel="noopener" href=');
+        const newTab = (html: string) =>
+          html.replace(/<a href=/g, '<a target="_blank" rel="noopener" href=');
         const body = newTab(this.parser.parse(token.tokens.slice(0, -1)));
-        const footer = newTab(this.parser.parseInline([...(attribution.tokens ?? []).slice(0, -1), tweetLink])).replace(
+        const footer = newTab(
+          this.parser.parseInline([...(attribution.tokens ?? []).slice(0, -1), tweetLink]),
+        ).replace(
           /<a target="_blank" rel="noopener" href="([^"]*)">(?![\s\S]*<a )/,
           '<a class="tweet-card-link" target="_blank" rel="noopener" href="$1">',
         );

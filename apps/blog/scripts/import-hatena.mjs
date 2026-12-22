@@ -29,13 +29,32 @@ const { values } = parseArgs({ options: { refresh: { type: 'boolean', default: f
 
 // はてなのコードブロックの言語名 → Shiki の言語名（vite.config.ts の additionalLangs と揃える）
 const LANGUAGES = {
-  sh: 'shellscript', bash: 'shellscript', zsh: 'shellscript',
-  cs: 'csharp', cpp: 'cpp', java: 'java', javascript: 'javascript',
-  py: 'python', python: 'python', sql: 'sql', json: 'json',
-  pwsh: 'powershell', powershell: 'powershell', '.ps1': 'powershell',
-  '.csproj': 'xml', xml: 'xml', cmake: 'cmake', qml: 'qml', bicep: 'bicep',
-  vimrc: 'viml', latex: 'latex', html: 'html', csv: 'csv', yaml: 'yaml',
-  txt: 'text', '': 'text',
+  sh: 'shellscript',
+  bash: 'shellscript',
+  zsh: 'shellscript',
+  cs: 'csharp',
+  cpp: 'cpp',
+  java: 'java',
+  javascript: 'javascript',
+  py: 'python',
+  python: 'python',
+  sql: 'sql',
+  json: 'json',
+  pwsh: 'powershell',
+  powershell: 'powershell',
+  '.ps1': 'powershell',
+  '.csproj': 'xml',
+  xml: 'xml',
+  cmake: 'cmake',
+  qml: 'qml',
+  bicep: 'bicep',
+  vimrc: 'viml',
+  latex: 'latex',
+  html: 'html',
+  csv: 'csv',
+  yaml: 'yaml',
+  txt: 'text',
+  '': 'text',
 };
 
 /** 日本時間の ISO 8601 文字列（2023-01-19T19:46:26+09:00） */
@@ -63,8 +82,12 @@ function parseMeta(html, path) {
   const header = html.match(/<header class="entry-header">([\s\S]*?)<\/header>/)?.[1] ?? '';
   const title = header.match(/<h1 class="entry-title">\s*<a[^>]*>([\s\S]*?)<\/a>/)?.[1];
   const published = html.match(/<meta property="article:published_time" content="([^"]+)"/)?.[1];
-  const categories = [...header.matchAll(/class="entry-category-link[^"]*">([^<]*)<\/a>/g)].map((m) => decodeEntities(m[1]));
-  const body = html.match(/<div class="entry-content hatenablog-entry">([\s\S]*?)<footer class="entry-footer"/)?.[1];
+  const categories = [...header.matchAll(/class="entry-category-link[^"]*">([^<]*)<\/a>/g)].map(
+    (m) => decodeEntities(m[1]),
+  );
+  const body = html.match(
+    /<div class="entry-content hatenablog-entry">([\s\S]*?)<footer class="entry-footer"/,
+  )?.[1];
   if (!title || !published || !body) {
     throw new Error(`${path} のタイトル・公開日時・本文のいずれかが見つかりません`);
   }
@@ -120,7 +143,10 @@ function createTurndown(images, footnotes) {
         const start = Number(parent.getAttribute('start') ?? 1);
         prefix = `${start + Array.prototype.indexOf.call(parent.children, node)}. `;
       }
-      const body = content.replace(/^\n+/, '').replace(/\n+$/, '\n').replace(/\n/gm, `\n${' '.repeat(prefix.length)}`);
+      const body = content
+        .replace(/^\n+/, '')
+        .replace(/\n+$/, '\n')
+        .replace(/\n/gm, `\n${' '.repeat(prefix.length)}`);
       return prefix + body + (node.nextSibling && !body.endsWith('\n') ? '\n' : '');
     },
   });
@@ -143,7 +169,8 @@ function createTurndown(images, footnotes) {
 
   // Gist の埋め込みは Gist へのリンクにする
   turndown.addRule('gist', {
-    filter: (node) => node.nodeName === 'SCRIPT' && /gist\.github\.com/.test(node.getAttribute('src') ?? ''),
+    filter: (node) =>
+      node.nodeName === 'SCRIPT' && /gist\.github\.com/.test(node.getAttribute('src') ?? ''),
     replacement: (_, node) => {
       const url = node.getAttribute('src').replace(/\.js$/, '');
       return `\n\n[Gist: ${url.replace('https://gist.github.com/', '')}](${url})\n\n`;
@@ -156,7 +183,9 @@ function createTurndown(images, footnotes) {
     replacement: (_, node) => {
       const lang = LANGUAGES[node.getAttribute('data-lang') ?? ''] ?? 'text';
       const code = node.textContent.replace(/\n$/, '');
-      const fence = '`'.repeat(Math.max(3, ...[...code.matchAll(/`+/g)].map((m) => m[0].length + 1)));
+      const fence = '`'.repeat(
+        Math.max(3, ...[...code.matchAll(/`+/g)].map((m) => m[0].length + 1)),
+      );
       return `\n\n${fence}${lang}\n${code}\n${fence}\n\n`;
     },
   });
@@ -174,7 +203,8 @@ function createTurndown(images, footnotes) {
     filter: (node) => node.nodeName === 'FIGURE' && node.querySelector('img'),
     replacement: (_, node) => {
       const { src, alt } = imageMarkdown(node.querySelector('img'));
-      const caption = node.querySelector('figcaption')?.textContent.trim() || node.getAttribute('title') || '';
+      const caption =
+        node.querySelector('figcaption')?.textContent.trim() || node.getAttribute('title') || '';
       return `\n\n<figure><img src="${src}" alt="${alt || caption}" loading="lazy">${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>\n\n`;
     },
   });
@@ -240,7 +270,10 @@ function shiftHeadings(body) {
   if (!/<h1[\s>]/.test(body)) {
     return body;
   }
-  return body.replace(/<(\/?)h([1-5])(?=[\s>])/g, (_, slash, level) => `<${slash}h${Number(level) + 1}`);
+  return body.replace(
+    /<(\/?)h([1-5])(?=[\s>])/g,
+    (_, slash, level) => `<${slash}h${Number(level) + 1}`,
+  );
 }
 
 /**
@@ -248,12 +281,16 @@ function shiftHeadings(body) {
  * 独自ドメインにする前のURL（neko3cs.hatenablog.com）も、はてなを非公開にするとリンク切れになるため同じく変える
  */
 function relativizeLinks(markdown) {
-  return markdown.replace(/\]\(https?:\/\/(?:blog\.neko3cs\.net|neko3cs\.hatenablog\.com)\//g, '](/');
+  return markdown.replace(
+    /\]\(https?:\/\/(?:blog\.neko3cs\.net|neko3cs\.hatenablog\.com)\//g,
+    '](/',
+  );
 }
 
 /** YAML の値として、そのままでは誤解される文字列だけを引用符で囲む */
 function yamlString(value) {
-  const needsQuote = /: | #|^[-?[\]{}!&*|>'"%@`,#]|^\s|\s$|^(true|false|null|yes|no|on|off|~|[\d.]+)$/i.test(value);
+  const needsQuote =
+    /: | #|^[-?[\]{}!&*|>'"%@`,#]|^\s|\s$|^(true|false|null|yes|no|on|off|~|[\d.]+)$/i.test(value);
   return needsQuote ? JSON.stringify(value) : value;
 }
 
@@ -291,7 +328,9 @@ const results = await mapWithLimit(paths, 2, async (path) => {
   if (footnotes.length > 0) {
     markdown += `\n\n---\n\n${footnotes.join('\n\n')}`;
   }
-  markdown = relativizeLinks(markdown).replace(/\n{3,}/g, '\n\n').trim();
+  markdown = relativizeLinks(markdown)
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 
   const file = join(ENTRY_DIR, `${path.replace(/^\/entry\//, '')}.md`);
   await mkdir(dirname(file), { recursive: true });

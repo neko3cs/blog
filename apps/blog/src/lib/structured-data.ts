@@ -38,10 +38,16 @@ export function blogPostingJsonLd(entry: {
 }
 
 /** 記事ページ用のパンくずリスト（トップ > 最初のカテゴリ > 記事）。はてなブログと同じ構成 */
-export function breadcrumbJsonLd(entry: { title: string; path: string; categories: string[] }): object {
+export function breadcrumbJsonLd(entry: {
+  title: string;
+  path: string;
+  categories: string[];
+}): object {
   const items = [
     { name: SITE_TITLE, url: `${SITE_URL}/` },
-    ...entry.categories.slice(0, 1).map((name) => ({ name, url: `${SITE_URL}${categoryPath(name)}` })),
+    ...entry.categories
+      .slice(0, 1)
+      .map((name) => ({ name, url: `${SITE_URL}${categoryPath(name)}` })),
     { name: entry.title, url: `${SITE_URL}${entry.path}` },
   ];
   return {

@@ -16,10 +16,27 @@ const DIST_DIR = join(ROOT, 'dist/analog/public');
 const MIN_LENGTH = 6;
 
 const ENTITIES = {
-  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
-  mdash: '—', ndash: '–', middot: '·', hellip: '…', laquo: '«', raquo: '»',
-  times: '×', copy: '©', reg: '®', trade: '™', yen: '¥',
-  larr: '←', rarr: '→', uarr: '↑', darr: '↓',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  mdash: '—',
+  ndash: '–',
+  middot: '·',
+  hellip: '…',
+  laquo: '«',
+  raquo: '»',
+  times: '×',
+  copy: '©',
+  reg: '®',
+  trade: '™',
+  yen: '¥',
+  larr: '←',
+  rarr: '→',
+  uarr: '↑',
+  darr: '↓',
 };
 function toText(html) {
   return html
@@ -28,7 +45,9 @@ function toText(html) {
     .replace(/<[^>]+>/g, '')
     .replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (match, code) =>
       code[0] === '#'
-        ? String.fromCodePoint(code[1] === 'x' ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10))
+        ? String.fromCodePoint(
+            code[1] === 'x' ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10),
+          )
         : (ENTITIES[code] ?? match),
     );
 }
@@ -36,13 +55,18 @@ function toText(html) {
 const normalize = (text) => text.replace(/\s+/g, '');
 
 function hatenaBody(html) {
-  const body = html.match(/<div class="entry-content hatenablog-entry">([\s\S]*?)<footer class="entry-footer"/)?.[1] ?? '';
-  return body
-    // 取り込みで意図して取り除いたもの（目次、リンクカードの引用元表記、脚注の番号）は照合から外す
-    .replace(/<ul class="table-of-contents">[\s\S]*?<\/ul>/g, '')
-    .replace(/<cite class="hatena-citation">[\s\S]*?<\/cite>/g, '')
-    .replace(/<a[^>]*class="footnote-number"[^>]*>[\s\S]*?<\/a>/g, '')
-    .replace(/<span class="footnote-delimiter">:<\/span>/g, '');
+  const body =
+    html.match(
+      /<div class="entry-content hatenablog-entry">([\s\S]*?)<footer class="entry-footer"/,
+    )?.[1] ?? '';
+  return (
+    body
+      // 取り込みで意図して取り除いたもの（目次、リンクカードの引用元表記、脚注の番号）は照合から外す
+      .replace(/<ul class="table-of-contents">[\s\S]*?<\/ul>/g, '')
+      .replace(/<cite class="hatena-citation">[\s\S]*?<\/cite>/g, '')
+      .replace(/<a[^>]*class="footnote-number"[^>]*>[\s\S]*?<\/a>/g, '')
+      .replace(/<span class="footnote-delimiter">:<\/span>/g, '')
+  );
 }
 
 const files = (await readdir(CACHE_DIR)).filter((file) => file.endsWith('.html')).sort();
