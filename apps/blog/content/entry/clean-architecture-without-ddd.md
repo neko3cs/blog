@@ -4,6 +4,7 @@ Category:
 - 設計
 - CleanArchitecture
 - C#
+- .NET
 - DDD
 Date: 2026-12-22T15:40:00+09:00
 URL: https://blog.neko3cs.net/entry/clean-architecture-without-ddd
