@@ -423,5 +423,10 @@
     "title": "git rebaseを使って過去のコミットを修正する",
     "description": "",
     "domain": "zenn.dev"
+  },
+  "https://zenn.dev/nuits_jp/articles/2025-04-30-easiest-clean-architecture": {
+    "title": "世界一わかりやすいクリーンアーキテクチャ - 技術レイヤー分割より大切なモノ",
+    "description": "",
+    "domain": "zenn.dev"
   }
 }
