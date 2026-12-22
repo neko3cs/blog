@@ -25,7 +25,9 @@ if (!base) {
   process.exit(2);
 }
 
-const baseline = parseCsv(await readFile(new URL('../migration/baseline.csv', import.meta.url), 'utf8'));
+const baseline = parseCsv(
+  await readFile(new URL('../migration/baseline.csv', import.meta.url), 'utf8'),
+);
 const filter = values.filter ? new RegExp(values.filter) : undefined;
 // 日付形式のURLから、スラッグ形式のURLへの転送（public/_redirects）
 const redirects = new Map(
@@ -36,7 +38,9 @@ const redirects = new Map(
     .map((line) => line.split(/\s+/))
     .map(([from, to]) => [from, to]),
 );
-const targets = baseline.filter((row) => row.status === '200' && (!filter || filter.test(row.path)));
+const targets = baseline.filter(
+  (row) => row.status === '200' && (!filter || filter.test(row.path)),
+);
 
 // public/_headers で workers.dev のホストにだけ X-Robots-Tag: noindex を付けている
 const expectNoindex = new URL(base).hostname.endsWith('.workers.dev');
@@ -55,10 +59,14 @@ const results = await mapWithLimit(targets, 4, async (expected) => {
   const finalPath = moved ?? expected.path;
   const actual = await fetchPageInfo(`${base}${finalPath}`);
   if (actual.noindex !== expectNoindex) {
-    problems.push(expectNoindex ? 'noindex が付いていない（プレビューが検索に載る）' : 'noindex が付いている');
+    problems.push(
+      expectNoindex ? 'noindex が付いていない（プレビューが検索に載る）' : 'noindex が付いている',
+    );
   }
   if (actual.status !== 200) {
-    problems.push(`ステータスが ${actual.status}${actual.location ? `（→ ${actual.location}）` : ''}`);
+    problems.push(
+      `ステータスが ${actual.status}${actual.location ? `（→ ${actual.location}）` : ''}`,
+    );
   } else if (expected.contentType.includes('text/html')) {
     if (actual.title !== expected.title) {
       problems.push(`title が違う: 「${actual.title}」（はてな: 「${expected.title}」）`);
@@ -79,5 +87,7 @@ for (const { path, problems } of failed) {
     console.log(`    ${problem}`);
   }
 }
-console.log(`\n${results.length} 件中 ${results.length - failed.length} 件が一致しました（不一致 ${failed.length} 件）`);
+console.log(
+  `\n${results.length} 件中 ${results.length - failed.length} 件が一致しました（不一致 ${failed.length} 件）`,
+);
 process.exit(failed.length > 0 ? 1 : 0);

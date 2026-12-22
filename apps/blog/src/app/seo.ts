@@ -47,7 +47,10 @@ export function injectSeo(): (seo: PageSeo) => void {
       meta.updateTag({ property: 'og:description', content: seo.description });
     }
     if (seo.publishedTime) {
-      meta.updateTag({ property: 'article:published_time', content: seo.publishedTime.toISOString() });
+      meta.updateTag({
+        property: 'article:published_time',
+        content: seo.publishedTime.toISOString(),
+      });
     }
     if (seo.noindex) {
       meta.updateTag({ name: 'robots', content: 'noindex' });
@@ -63,7 +66,10 @@ export function injectSeo(): (seo: PageSeo) => void {
       const script = document.createElement('script');
       script.type = 'application/ld+json';
       // 「</script>」で script 要素が途中で閉じないよう、< をエスケープする
-      script.textContent = JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c');
+      script.textContent = JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(
+        /</g,
+        '\\u003c',
+      );
       document.head.appendChild(script);
     }
   };

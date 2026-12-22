@@ -22,12 +22,16 @@ const seenUrls = new Map();
 // YAML を読むためだけに依存を増やさないよう、frontmatter として front-matter（js-yaml）に読ませる
 let categories;
 try {
-  categories = fm(`---\n${readFileSync(join(ROOT, CATEGORIES_FILE), 'utf8')}\n---\n`).attributes.items;
+  categories = fm(`---\n${readFileSync(join(ROOT, CATEGORIES_FILE), 'utf8')}\n---\n`).attributes
+    .items;
 } catch (error) {
   errors.push(`${CATEGORIES_FILE}: 読めません（${error.message.split('\n')[0]}）`);
 }
 if (categories !== undefined) {
-  if (!Array.isArray(categories) || !categories.every((name) => typeof name === 'string' && name.trim() !== '')) {
+  if (
+    !Array.isArray(categories) ||
+    !categories.every((name) => typeof name === 'string' && name.trim() !== '')
+  ) {
     errors.push(`${CATEGORIES_FILE}: items は、空でない文字の一覧にしてください`);
     categories = undefined;
   } else {
@@ -71,7 +75,9 @@ for (const file of files) {
       fail('Category（カテゴリ）は、空でない文字の一覧にしてください');
     } else if (categories !== undefined) {
       for (const name of attributes.Category.filter((name) => !knownCategories.has(name))) {
-        fail(`Category（カテゴリ）の「${name}」が ${CATEGORIES_FILE} にありません（表記を合わせるか、新しいカテゴリなら一覧に足してください）`);
+        fail(
+          `Category（カテゴリ）の「${name}」が ${CATEGORIES_FILE} にありません（表記を合わせるか、新しいカテゴリなら一覧に足してください）`,
+        );
       }
     }
   }
@@ -103,7 +109,7 @@ for (const file of files) {
   for (const line of attributes.Draft === true ? [] : body.split('\n')) {
     if (/^\s*(```|~~~)/.test(line)) {
       inFence = !inFence;
-    } else if (!inFence && /^# /.test(line)) {
+    } else if (!inFence && line.startsWith('# ')) {
       fail(`本文の見出しは ## から始めてください: ${line.trim()}`);
       break;
     }
@@ -120,7 +126,9 @@ const redirects = readFileSync(join(ROOT, 'public/_redirects'), 'utf8')
 const entryPaths = new Set([...seenUrls.keys()].map((url) => new URL(url).pathname));
 for (const [from, to] of redirects) {
   if (entryPaths.has(from)) {
-    errors.push(`public/_redirects: 転送元 ${from} に記事があります（転送が優先され、記事が表示されません）`);
+    errors.push(
+      `public/_redirects: 転送元 ${from} に記事があります（転送が優先され、記事が表示されません）`,
+    );
   }
   if (!entryPaths.has(to)) {
     errors.push(`public/_redirects: 転送先 ${to} の記事がありません（${from} が 404 になります）`);
@@ -131,4 +139,6 @@ if (errors.length > 0) {
   console.error(`✘ ${errors.length} 件の問題があります\n\n${errors.join('\n')}`);
   process.exit(1);
 }
-console.log(`✔ ${files.length} 件の記事の frontmatter と置き場所に問題はありません（転送 ${redirects.length} 件も、移転先の記事があります）`);
+console.log(
+  `✔ ${files.length} 件の記事の frontmatter と置き場所に問題はありません（転送 ${redirects.length} 件も、移転先の記事があります）`,
+);

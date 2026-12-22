@@ -45,7 +45,10 @@ function collectUrls() {
   return [...urls];
 }
 
-const textOf = (html) => decodeEntities(html.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+const textOf = (html) =>
+  decodeEntities(html.replace(/<[^>]+>/g, ''))
+    .replace(/\s+/g, ' ')
+    .trim();
 
 async function fetchCard(url) {
   const res = await fetch(`https://hatenablog-parts.com/embed?url=${encodeURIComponent(url)}`);
@@ -84,7 +87,11 @@ await mapWithLimit(targets, 2, async (url) => {
 const sorted = Object.fromEntries(Object.entries(cards).sort(([a], [b]) => a.localeCompare(b)));
 await writeFile(LINK_CARDS_FILE, `${JSON.stringify(sorted, null, 2)}\n`);
 
-console.log(`${targets.length - failures.length} 件のリンク先の情報を取得しました（保存済み: ${Object.keys(sorted).length} 件）`);
+console.log(
+  `${targets.length - failures.length} 件のリンク先の情報を取得しました（保存済み: ${Object.keys(sorted).length} 件）`,
+);
 if (failures.length > 0) {
-  console.log(`\n取得できなかったリンク（普通のリンクとして表示されます）:\n${failures.map((f) => `  ${f}`).join('\n')}`);
+  console.log(
+    `\n取得できなかったリンク（普通のリンクとして表示されます）:\n${failures.map((f) => `  ${f}`).join('\n')}`,
+  );
 }

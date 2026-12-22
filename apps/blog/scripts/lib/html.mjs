@@ -6,7 +6,9 @@ const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' 
 export function decodeEntities(text) {
   return text.replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (match, code) => {
     if (code[0] === '#') {
-      return String.fromCodePoint(code[1] === 'x' ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10));
+      return String.fromCodePoint(
+        code[1] === 'x' ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10),
+      );
     }
     return ENTITIES[code] ?? match;
   });

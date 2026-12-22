@@ -71,17 +71,22 @@ export class ArchiveView implements OnInit {
       case 'year':
         return entrySummaries.filter((entry) => entry.year === filter.year);
       case 'month':
-        return entrySummaries.filter((entry) => entry.year === filter.year && entry.month === filter.month);
+        return entrySummaries.filter(
+          (entry) => entry.year === filter.year && entry.month === filter.month,
+        );
       case 'day':
         return entrySummaries.filter(
-          (entry) => entry.year === filter.year && entry.month === filter.month && entry.day === filter.day,
+          (entry) =>
+            entry.year === filter.year && entry.month === filter.month && entry.day === filter.day,
         );
       case 'category':
         return entrySummaries.filter((entry) => entry.categories.includes(filter.name));
     }
   });
 
-  readonly eyebrow = computed(() => (this.filter().kind === 'category' ? 'カテゴリー' : 'アーカイブ'));
+  readonly eyebrow = computed(() =>
+    this.filter().kind === 'category' ? 'カテゴリー' : 'アーカイブ',
+  );
 
   readonly heading = computed(() => {
     const filter = this.filter();
@@ -99,9 +104,15 @@ export class ArchiveView implements OnInit {
     }
   });
 
-  readonly years = computed(() => countBy(entrySummaries.map((entry) => entry.year)).sort((a, b) => b.value.localeCompare(a.value)));
+  readonly years = computed(() =>
+    countBy(entrySummaries.map((entry) => entry.year)).sort((a, b) =>
+      b.value.localeCompare(a.value),
+    ),
+  );
   readonly categories = computed(() =>
-    countBy(entrySummaries.flatMap((entry) => entry.categories)).sort((a, b) => b.count - a.count || a.value.localeCompare(b.value)),
+    countBy(entrySummaries.flatMap((entry) => entry.categories)).sort(
+      (a, b) => b.count - a.count || a.value.localeCompare(b.value),
+    ),
   );
 
   protected readonly categoryPath = categoryPath;
@@ -110,7 +121,11 @@ export class ArchiveView implements OnInit {
     const filter = this.filter();
     // はてなブログのページタイトルに合わせる（カテゴリは「C# カテゴリーの記事一覧」）
     const title =
-      filter.kind === 'all' ? '記事一覧' : filter.kind === 'category' ? `${filter.name} カテゴリーの記事一覧` : `${this.heading()}一覧`;
+      filter.kind === 'all'
+        ? '記事一覧'
+        : filter.kind === 'category'
+          ? `${filter.name} カテゴリーの記事一覧`
+          : `${this.heading()}一覧`;
     this.applySeo({ title, path: this.path() });
   }
 }

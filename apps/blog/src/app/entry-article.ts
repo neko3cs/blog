@@ -135,9 +135,15 @@ export class EntryArticle implements OnInit {
     return date ? formatDate(date) : '';
   });
   readonly articleUrl = computed(() => `${SITE_URL}/entry/${this.path()}`);
-  readonly xUrl = computed(() => xShareUrl(this.entry()?.attributes.Title ?? '', this.articleUrl()));
-  readonly hatenaUrl = computed(() => hatenaBookmarkUrl(this.entry()?.attributes.Title ?? '', this.articleUrl()));
-  readonly copyText = computed(() => shareCopyText(this.entry()?.attributes.Title ?? '', this.articleUrl()));
+  readonly xUrl = computed(() =>
+    xShareUrl(this.entry()?.attributes.Title ?? '', this.articleUrl()),
+  );
+  readonly hatenaUrl = computed(() =>
+    hatenaBookmarkUrl(this.entry()?.attributes.Title ?? '', this.articleUrl()),
+  );
+  readonly copyText = computed(() =>
+    shareCopyText(this.entry()?.attributes.Title ?? '', this.articleUrl()),
+  );
 
   protected readonly categoryPath = categoryPath;
 

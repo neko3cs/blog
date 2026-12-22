@@ -23,7 +23,7 @@ pnpm のワークスペース（モノレポ）で、ブログ本体を `apps/` 
 └── pnpm-workspace.yaml
 ```
 
-ルートの `package.json` のスクリプトは、`pnpm --filter` でそれぞれのアプリのスクリプトを呼ぶだけです。ルートにないスクリプトは、`pnpm --filter blog <スクリプト>` で実行します。
+ルートにないスクリプトは、`pnpm --filter blog <スクリプト>` で実行します。
 
 ## 開発
 
@@ -34,6 +34,20 @@ pnpm install
 ```bash
 pnpm dev
 ```
+
+## コードの検査と整形
+
+リポジトリのルートで実行します。
+
+| コマンド | 内容 |
+| --- | --- |
+| `pnpm lint` | Oxlint で `apps/blog/src/`、`apps/blog/scripts/`、`apps/blog/vite.config.ts` の TypeScript と JavaScript を検査します。警告が1件でもあれば失敗します。 |
+| `pnpm format:check` | Oxfmt でアプリ、スクリプト、設定ファイル、GitHub Actions の書式を確認します。 |
+| `pnpm format` | 同じ範囲を Oxfmt で整形します。 |
+
+記事やリンクカード（`apps/blog/content/`）、公開ファイル（`apps/blog/public/`）、移行用データ、Markdown、ロックファイルは整形しません。除外設定は `.oxfmtrc.json` と `.gitignore` を参照してください。
+
+Angular のインラインテンプレートは空白の変更が表示に影響することがあるため、埋め込み言語の整形を無効にしています。Oxlint の検査対象は TypeScript と JavaScript です。テンプレートを変更したときはビルドと画面表示も確認してください。
 
 ## ビルドと確認
 
@@ -47,7 +61,7 @@ pnpm preview
 
 ## デプロイ
 
-`main` に PR をマージすると、GitHub Actions（`.github/workflows/deploy.yml`）がビルドして Cloudflare Workers にデプロイします。Pull request では、ビルドが通ることだけを確かめます。手動で動かすときは、GitHub の Actions 画面から `Deploy` の「Run workflow」を実行します。
+`main` に PR をマージすると、GitHub Actions（`.github/workflows/deploy.yml`）がビルドして Cloudflare Workers にデプロイします。Pull request では、Lint、書式、記事の frontmatter を検査してビルドまで実行します。手動で動かすときは、GitHub の Actions 画面から `Deploy` の「Run workflow」を実行します。
 
 デプロイには、リポジトリの Secrets に次の2つが必要です。
 
@@ -72,7 +86,7 @@ gh secret set CLOUDFLARE_ACCOUNT_ID
 記事は、エージェント（Claude Code など）と一緒に Markdown で書き、PR で公開します。置き場所、frontmatter、画像、埋め込み、リンクカード、下書きなどの決まりは、[AGENTS.md](AGENTS.md) にまとめています。人が手で書くときも、同じ決まりに従います。
 
 - 記事は `apps/blog/content/entry/<スラッグ>.md` に置き、ファイルのパスが記事の URL のパスになります。
-- `main` は全員 PR 必須です。ブランチで書いて PR を作り、検査（`pnpm check:frontmatter`）とビルドが通ってからマージします。マージすると、1〜2分で公開されます。
+- `main` は全員 PR 必須です。ブランチで書いて PR を作り、検査（`pnpm lint`、`pnpm format:check`、`pnpm check:frontmatter`）とビルドが通ってからマージします。マージすると、1〜2分で公開されます。
 - `apps/blog/public/_redirects` は消さないでください。はてなブログ時代の日付形式の URL を、今の URL へ 301 で転送しています。
 
 以前あった管理画面（Sveltia CMS、Issue #20）は、Issue #36 で取り除きました。

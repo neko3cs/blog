@@ -33,6 +33,8 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm format:check
 
       # 記事の frontmatter と置き場所の間違いを、公開する前に見つける
       - run: pnpm --filter blog check:frontmatter

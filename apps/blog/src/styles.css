@@ -23,7 +23,9 @@
   }
 
   /* 日本語は字間を詰めると窮屈に見えるため、詰めない */
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     @apply font-bold text-text-main;
   }
 }

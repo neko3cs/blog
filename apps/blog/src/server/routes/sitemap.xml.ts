@@ -8,8 +8,14 @@ import { escapeXml } from '../xml';
 
 export default defineEventHandler((event) => {
   const entries = readEntries();
-  const pages = ['/', '/about', '/archive', ...archivePaths(entries)].map((path) => ({ path, lastmod: undefined }));
-  const articles = entries.map((entry) => ({ path: entry.path, lastmod: entry.date.toISOString() }));
+  const pages = ['/', '/about', '/archive', ...archivePaths(entries)].map((path) => ({
+    path,
+    lastmod: undefined,
+  }));
+  const articles = entries.map((entry) => ({
+    path: entry.path,
+    lastmod: entry.date.toISOString(),
+  }));
 
   const urls = [...pages, ...articles]
     .map(

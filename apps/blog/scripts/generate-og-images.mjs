@@ -66,7 +66,11 @@ function card({ eyebrow, title, footerLeft, footerRight }) {
         'div',
         { flexDirection: 'column' },
         h('div', { fontSize: 28, color: COLOR.sub }, eyebrow),
-        h('div', { marginTop: 24, fontSize: 60, lineHeight: 1.35, color: COLOR.main, lineClamp: 3 }, title),
+        h(
+          'div',
+          { marginTop: 24, fontSize: 60, lineHeight: 1.35, color: COLOR.main, lineClamp: 3 },
+          title,
+        ),
       ),
       h(
         'div',
@@ -80,7 +84,9 @@ function card({ eyebrow, title, footerLeft, footerRight }) {
 
 async function render(element, outputPath) {
   const svg = await satori(element, { ...OG_IMAGE_SIZE, fonts });
-  const png = new Resvg(svg, { fitTo: { mode: 'width', value: OG_IMAGE_SIZE.width } }).render().asPng();
+  const png = new Resvg(svg, { fitTo: { mode: 'width', value: OG_IMAGE_SIZE.width } })
+    .render()
+    .asPng();
   const filePath = join(OUTPUT_DIR, outputPath);
   await mkdir(dirname(filePath), { recursive: true });
   await writeFile(filePath, png);
@@ -89,7 +95,12 @@ async function render(element, outputPath) {
 const entries = readEntries();
 
 await render(
-  card({ eyebrow: 'Blog', title: SITE_TITLE, footerLeft: 'neko3cs の技術ブログ', footerRight: 'blog.neko3cs.net' }),
+  card({
+    eyebrow: 'Blog',
+    title: SITE_TITLE,
+    footerLeft: 'neko3cs の技術ブログ',
+    footerRight: 'blog.neko3cs.net',
+  }),
   ogImagePath(),
 );
 for (const entry of entries) {

@@ -36,7 +36,7 @@ export async function fetchPageInfo(url) {
 
 /** 配列を同時実行数を制限しながら処理する（相手のサーバーに負荷をかけないため） */
 export async function mapWithLimit(items, limit, fn) {
-  const results = new Array(items.length);
+  const results = Array.from({ length: items.length });
   let next = 0;
   async function worker() {
     while (next < items.length) {
@@ -53,7 +53,11 @@ export function toCsv(rows, columns) {
     const text = String(value ?? '');
     return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
   };
-  return [columns.join(','), ...rows.map((row) => columns.map((c) => escape(row[c])).join(','))].join('\n') + '\n';
+  return (
+    [columns.join(','), ...rows.map((row) => columns.map((c) => escape(row[c])).join(','))].join(
+      '\n',
+    ) + '\n'
+  );
 }
 
 export function parseCsv(text) {

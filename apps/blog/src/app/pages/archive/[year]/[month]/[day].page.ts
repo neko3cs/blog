@@ -21,5 +21,10 @@ export default class DayArchivePage {
   protected readonly year = this.segments[1];
   protected readonly month = this.segments[2];
   protected readonly day = this.segments[3];
-  protected readonly filter: ArchiveFilter = { kind: 'day', year: this.year, month: this.month, day: this.day };
+  protected readonly filter: ArchiveFilter = {
+    kind: 'day',
+    year: this.year,
+    month: this.month,
+    day: this.day,
+  };
 }

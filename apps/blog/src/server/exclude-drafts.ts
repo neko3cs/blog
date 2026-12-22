@@ -17,7 +17,8 @@ function parseEntryId(id: string): { file: string; query: string } | undefined {
   return query && /[\\/]content[\\/]entry[\\/].+\.md$/.test(file) ? { file, query } : undefined;
 }
 
-const isDraft = (file: string) => fm<EntryAttributes>(readFileSync(file, 'utf8')).attributes.Draft === true;
+const isDraft = (file: string) =>
+  fm<EntryAttributes>(readFileSync(file, 'utf8')).attributes.Draft === true;
 
 export function excludeDraftEntries(): Plugin[] {
   return [

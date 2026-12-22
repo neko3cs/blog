@@ -26,7 +26,9 @@ function extractLocs(xml) {
 
 async function collectPaths() {
   const sitemaps = extractLocs(await fetchText(`${SITE_ORIGIN}/sitemap.xml`));
-  const pages = (await mapWithLimit(sitemaps, 2, async (url) => extractLocs(await fetchText(url)))).flat();
+  const pages = (
+    await mapWithLimit(sitemaps, 2, async (url) => extractLocs(await fetchText(url)))
+  ).flat();
   const paths = pages.map((url) => new URL(url).pathname);
   return [...new Set([...paths, ...EXTRA_PATHS])].sort();
 }
