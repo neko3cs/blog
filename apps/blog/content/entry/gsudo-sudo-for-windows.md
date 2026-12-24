@@ -1,14 +1,14 @@
 ---
-Title: Windows で sudo を実現する、「gsudo」の紹介
+Title: Windowsでsudoのように使える「gsudo」のインストールと使い方
 Date: 2020-07-23T16:12:55+09:00
 URL: https://blog.neko3cs.net/entry/gsudo-sudo-for-windows
 ---
 
-Linuxに慣れている人はWindowsに`sudo`コマンドがないことに不満はないでしょうか？
+Linuxに慣れている人は、Windowsでも`sudo`みたいに、このコマンドだけ管理者権限で実行したいと思ったことはないでしょうか？
 
 私はあります。
 
-例えば、 Windowsのパッケージマネージャーの1つである[Chocolatey](https://chocolatey.org/)でアプリをインストールするときに管理者権限じゃないとインストール出来なくて一々開きなおすとか...。
+例えば、[Chocolatey](https://chocolatey.org/)でアプリをインストールしようとしたら管理者権限が必要で、一々PowerShellを開き直すとか...。
 
 そんな不満をTwitterにぶちまけていたら神ツールを紹介してくれる人が現れました。
 
@@ -26,38 +26,42 @@ Linuxに慣れている人はWindowsに`sudo`コマンドがないことに不�
 >
 > — lu-anago (@lululu63499233) [2020年7月16日](https://twitter.com/lululu63499233/status/1283906911784460288?ref_src=twsrc%5Etfw)
 
-というわけで、Windowsで`sudo`コマンドを実現する`gsudo`というツールを紹介します。
+というわけで、今回は`gsudo`というツールを紹介します。コマンドの頭に`gsudo`を付けるだけで出来るんですね。
 
 [gerardog/gsudo](https://github.com/gerardog/gsudo)
 
-## 導入
+追記：この記事を書いたのは2020年です。Windows 11のバージョン24H2以降では[Windows標準のsudo](https://learn.microsoft.com/ja-jp/windows/advanced-settings/sudo/)も使えるようになりました。
 
-`gsudo`はscoopもしくはchocolateyからインストール可能です。
+## gsudoのインストール
 
-**scoop**\*
+`gsudo`はScoop、Chocolatey、WinGetのいずれかでインストール出来ます。
+
+**Scoop**
 
 ```powershell
 PS> scoop install gsudo
 ```
 
-**chocolatey**
+**Chocolatey**
 
 ```powershell
 PS> choco install gsudo
 PS> refreshenv # パス反映のためのリフレッシュコマンド
 ```
 
-また、パッケージマネージャーを利用していなくても、下記コマンドでマニュアルインストール出来ます。
+**WinGet**
 
 ```powershell
-PS> PowerShell -Command "Set-ExecutionPolicy RemoteSigned -scope Process; iwr -useb https://raw.githubusercontent.com/gerardog/gsudo/master/installgsudo.ps1 | iex"
+PS> winget install gerardog.gsudo
 ```
 
-## 使い方
+パッケージマネージャーを使っていない場合は、[GitHubのReleases](https://github.com/gerardog/gsudo/releases/latest)からMSIをダウンロードしてインストール出来ます。
+
+## gsudoの使い方
 
 使い方はとてもシンプルで`sudo`コマンドとほぼ同じです。
 
-以下のコマンドで新規ウィンドウを開くことなく、管理者権限に切り替えられます。
+`gsudo`だけで実行すると、今開いているウィンドウで管理者権限のシェルが起動します。
 
 ```powershell
 PS> gsudo
@@ -79,10 +83,10 @@ PS> exit
 
 ![f:id:neko3cs:20200723154728p:plain](/images/20200723/20200723154728.png)
 
-当然ですが特定のコマンドに対してのみ`gsudo`を利用することも出来ます。
+冒頭のChocolateyの例だと、インストールするときだけ管理者権限が欲しいので、こんな感じでコマンドの頭に`gsudo`を付ければ済みます。
 
 ```powershell
-PS> gsudo choco install git # コマンド実行後に UAC が表示される
+PS> gsudo choco install git
 ```
 
 詳細な使い方は公式ドキュメントが丁寧なので分かりやすいです。
