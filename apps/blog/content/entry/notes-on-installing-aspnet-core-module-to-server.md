@@ -1,5 +1,5 @@
 ---
-Title: ASP.NET Core Moduleをサーバにインストールする際の注意点
+Title: ASP.NET Core ModuleをインストールしたらIISのハンドラーマッピングも手動で追加する？
 Category:
 - 備忘録
 - ASP.NET Core
@@ -9,15 +9,13 @@ URL: https://blog.neko3cs.net/entry/notes-on-installing-aspnet-core-module-to-se
 
 おしごとで勘違いしたので備忘録。
 
-ASP.NET CoreをIISでホストする時、[ASP.NET Core Module](https://dotnet.microsoft.com/download/dotnet-core)をサーバにインストールする必要があります。
+ASP.NET Core Moduleをインストールしたあと、IISのハンドラーマッピングも手作業で追加するものだと思っていました。これ、発行したアプリの`web.config`に書いてあるんですね。
 
-いろいろ調べていてIISにインストールしたModuleをIISの \[機能ビュー\]> \[ハンドラーマッピング\]からモジュールマップを追加する必要があるのかと勘違いしました。
+ASP.NET CoreをIISでホストする時は、サーバに[.NET Hosting Bundle](https://learn.microsoft.com/ja-jp/aspnet/core/host-and-deploy/iis/hosting-bundle)をインストールすると、ASP.NET Core Moduleも一緒に入ります。
 
-ASP.NET Coreのハンドラーモジュールはサイトをデプロイした際にweb.configを読込み、自動的に設定してくれるため、IIS上で手作業によるハンドラーマッピングの追加をする必要はないです。
+Visual StudioでASP.NET Coreアプリを発行した時の`web.config`を一部抜粋します。
 
-Visual StudioにてASP.NET Coreアプリを発行した際に生成されるweb.configに以下の設定があれば自動設定されます。
-
-```text
+```xml
 <system.webServer>
     <handlers>
         <add name="aspNetCore" path="*" verb="*" modules="AspNetCoreModuleV2" resourceType="Unspecified" />
@@ -25,3 +23,5 @@ Visual StudioにてASP.NET Coreアプリを発行した際に生成されるweb.
     <aspNetCore processPath="dotnet" arguments=".\WebApplication1.dll" stdoutLogEnabled="false" stdoutLogFile=".\logs\stdout" hostingModel="InProcess" />
 </system.webServer>
 ```
+
+よく見ると`<handlers>`の中に`modules="AspNetCoreModuleV2"`と書いてあります。この`web.config`をアプリと一緒に配置すれば、IISマネージャーの［ハンドラー マッピング］から［モジュール マップの追加］をする必要はないです。
