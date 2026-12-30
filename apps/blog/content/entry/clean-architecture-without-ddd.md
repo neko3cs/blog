@@ -68,7 +68,7 @@ public interface IOrderWriter
 }
 ```
 
-`InsertOrder`の中に、登録の要求を表す`Command`、戻り値の`Result`、Commandを受け取って処理する`Handler`を入れ子にしました。機能ごとにコードをまとめるVertical Slice Architectureを参考にしています。
+`InsertOrder`の中に、登録の要求を表す`Command`、戻り値の`Result`、Commandを受け取って処理する`Handler`を入れ子にしました。機能ごとにコードをまとめるVertical Slice Architectureを参考にしています。こうすることで関連する処理をまとめられ、管理するファイル数を減らせます。
 
 `IOrderWriter`はDBに書き込むためのインターフェースで、`Handler`のコンストラクターで受け取ります。
 
