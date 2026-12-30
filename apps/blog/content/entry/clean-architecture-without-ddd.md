@@ -40,25 +40,39 @@ URL: https://blog.neko3cs.net/entry/clean-architecture-without-ddd
 
 注文を登録する際に顧客IDと明細の一覧を渡し、戻り値として注文IDを受け取るようにします。明細は商品IDと数量の2項目です。
 
-まず、UseCaseを実装するApplicationプロジェクトに、注文を登録するためのインターフェースと引数、戻り値の型を定義します。DBに書き込む側なので、名前は`IOrderWriter`としました。
+まず、UseCaseを実装するApplicationプロジェクトに、注文の登録に必要な型を定義します。
 
 ```csharp
 public sealed record OrderItem(Guid ProductId, int Quantity);
 
-public sealed record OrderInsertArgs(
-    Guid CustomerId,
-    IReadOnlyList<OrderItem> Items);
+public static class InsertOrder
+{
+    public sealed record Command(
+        Guid CustomerId,
+        IReadOnlyList<OrderItem> Items);
 
-public sealed record OrderInsertResult(Guid OrderId);
+    public sealed record Result(Guid OrderId);
+
+    public sealed class Handler(IOrderWriter orderWriter)
+    {
+        public Task<Result> HandleAsync(
+            Command command, CancellationToken ct)
+            => orderWriter.InsertAsync(command, ct);
+    }
+}
 
 public interface IOrderWriter
 {
-    Task<OrderInsertResult> InsertAsync(
-        OrderInsertArgs args, CancellationToken ct);
+    Task<InsertOrder.Result> InsertAsync(
+        InsertOrder.Command command, CancellationToken ct);
 }
 ```
 
-`OrderInsertArgs`は注文登録処理の引数なので`Args`を付けていますが、明細はそのまま`OrderItem`としました。
+`InsertOrder`の中に、登録の要求を表す`Command`、戻り値の`Result`、Commandを受け取って処理する`Handler`を入れ子にしました。機能ごとにコードをまとめるVertical Slice Architectureを参考にしています。
+
+`IOrderWriter`はDBに書き込むためのインターフェースで、`Handler`のコンストラクターで受け取ります。
+
+明細は`InsertOrder`の外に出して、`OrderItem`としました。
 
 DDDを採用するかどうかに関係なく、商品IDと数量をまとめて1行の注文明細として扱うのは、ごく普通のオブジェクト指向プログラミングの話かなと思います。
 
@@ -85,25 +99,25 @@ public interface ITransaction : IAsyncDisposable
 
 ```csharp
 public sealed class OrderUseCase(
-    IOrderWriter orderWriter,
+    InsertOrder.Handler insertHandler,
     ITransactionFactory transactionFactory)
 {
-    public async Task<OrderInsertResult> CreateAsync(
-        OrderInsertArgs args, CancellationToken ct)
+    public async Task<InsertOrder.Result> CreateAsync(
+        InsertOrder.Command command, CancellationToken ct)
     {
-        if (args.Items.Count == 0)
+        if (command.Items.Count == 0)
         {
             throw new ArgumentException("明細を入力してください。");
         }
 
-        if (args.Items.Any(item => item.Quantity <= 0))
+        if (command.Items.Any(item => item.Quantity <= 0))
         {
             throw new ArgumentException("数量は1以上で入力してください。");
         }
 
         await using var transaction = await transactionFactory.BeginAsync(ct);
 
-        var result = await orderWriter.InsertAsync(args, ct);
+        var result = await insertHandler.HandleAsync(command, ct);
 
         await transaction.CommitAsync(ct);
         return result;
@@ -111,11 +125,11 @@ public sealed class OrderUseCase(
 }
 ```
 
-明細の有無と数量をチェックして、問題がなければトランザクションを開始します。あとは注文を登録してコミットするだけです。
+明細の有無と数量をチェックして、問題がなければトランザクションを開始します。あとはHandlerにCommandを渡してコミットするだけです。`OrderUseCase`は`IOrderWriter`のことを知りません。
 
 これって、よく見ると従来の[トランザクションスクリプト](https://martinfowler.com/eaaCatalog/transactionScript.html)なんですよね。
 
-ちなみに、明細が0行の場合はトランザクションを開始する前に例外が発生します。`ITransactionFactory`と`IOrderWriter`にテスト用の実装を渡しておきます。これでDBを用意しなくても`BeginAsync`や`InsertAsync`が呼ばれていないことを確認できます。
+ちなみに、明細が0行の場合はトランザクションを開始する前に例外が発生します。`ITransactionFactory`と、`InsertOrder.Handler`に渡す`IOrderWriter`をテスト用の実装にしておきます。これでDBを用意しなくても`BeginAsync`や`InsertAsync`が呼ばれていないことを確認できます。
 
 ### EF Core を使用した登録処理の実装
 
@@ -126,15 +140,15 @@ InfrastructureプロジェクトからApplicationプロジェクトを参照し�
 ```csharp
 public sealed class OrderWriter(AppDbContext db) : IOrderWriter
 {
-    public async Task<OrderInsertResult> InsertAsync(
-        OrderInsertArgs args, CancellationToken ct)
+    public async Task<InsertOrder.Result> InsertAsync(
+        InsertOrder.Command command, CancellationToken ct)
     {
         var order = new OrderEntity
         {
             Id = Guid.NewGuid(),
             CreatedAt = DateTimeOffset.UtcNow,
-            CustomerId = args.CustomerId,
-            Items = args.Items.Select(item => new OrderItemEntity
+            CustomerId = command.CustomerId,
+            Items = command.Items.Select(item => new OrderItemEntity
             {
                 ProductId = item.ProductId,
                 Quantity = item.Quantity
@@ -144,12 +158,12 @@ public sealed class OrderWriter(AppDbContext db) : IOrderWriter
         db.Orders.Add(order);
         await db.SaveChangesAsync(ct);
 
-        return new OrderInsertResult(order.Id);
+        return new InsertOrder.Result(order.Id);
     }
 }
 ```
 
-`IOrderWriter`が受け取るのは`OrderInsertArgs`で、`OrderEntity`への詰め替えは`OrderWriter`の中で済ませています。EF Coreのエンティティクラスは、Applicationプロジェクトには出てきません。
+`IOrderWriter`が受け取るのは`InsertOrder.Command`で、`OrderEntity`への詰め替えは`OrderWriter`の中で済ませています。EF Coreのエンティティクラスは、Applicationプロジェクトには出てきません。
 
 ### 依存性逆転の原則（DIP）
 
@@ -160,7 +174,7 @@ Controllerから注文を登録する際の呼び出し順と、ソースコー�
 | 実行時の呼び出し | Presentation → Application → Infrastructure |
 | ソースコードの依存 | Presentation → Application ← Infrastructure |
 
-`OrderUseCase`が呼び出しているのは`IOrderWriter.InsertAsync`です。実行時には`OrderWriter`のメソッドが呼ばれますが、ApplicationからInfrastructureへのプロジェクト参照はありません。
+`OrderUseCase`からCommandを受け取った`InsertOrder.Handler`が呼び出しているのは、`IOrderWriter.InsertAsync`です。実行時には`OrderWriter`のメソッドが呼ばれますが、ApplicationからInfrastructureへのプロジェクト参照はありません。
 
 `IOrderWriter`を使う側のApplicationプロジェクトにインターフェースを定義して、実装する側のInfrastructureプロジェクトから参照するようにしました。
 
@@ -186,7 +200,7 @@ public interface IAppDbContext
 
 ですが、`DbSet<T>`はEF Coreの型なので、このインターフェースを定義したApplicationプロジェクトからEF Coreを参照する必要があります。Infrastructureへのプロジェクト参照は切れていても、UseCaseがEF Coreに依存したままなんですよね。
 
-そこで、UseCaseとEF Coreの間に、DBから読む側のReaderと書き込む側のWriterを置きます。先ほどの`IOrderWriter`がこのWriterです。Readerは後ほど注文の一覧を取得するところで使います。
+そこで、Handlerから先のDB操作に、DBから読む側のReaderと書き込む側のWriterを置きます。先ほど`InsertOrder.Handler`に渡した`IOrderWriter`がこのWriterです。Readerは後ほど注文の一覧を取得するところで使います。
 
 | 方式 | Applicationに置くもの | ApplicationからEF Coreへの参照 |
 | --- | --- | --- |
@@ -238,6 +252,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddScoped<ITransactionFactory, TransactionFactory>();
 builder.Services.AddScoped<IOrderWriter, OrderWriter>();
+builder.Services.AddScoped<InsertOrder.Handler>();
 builder.Services.AddScoped<OrderUseCase>();
 ```
 
@@ -251,27 +266,28 @@ builder.Services.AddScoped<OrderUseCase>();
 
 では、注文を登録した分だけ商品の在庫を減らす処理を追加してみます。
 
-在庫を減らす`IDecreaseStockCommand`を`OrderUseCase`のコンストラクターで受け取るようにして、先ほどの`CreateAsync`の入力チェック以降を以下のように変更します。
+在庫を減らす`DecreaseStock.Handler`を`OrderUseCase`のコンストラクターで受け取るようにして、先ほどの`CreateAsync`の入力チェック以降を以下のように変更します。
 
 ```csharp
 await using var transaction = await transactionFactory.BeginAsync(ct);
 
-var result = await orderWriter.InsertAsync(args, ct);
-await decreaseStockCommand.ExecuteAsync(args.Items, ct);
+var result = await insertHandler.HandleAsync(command, ct);
+await decreaseStockHandler.HandleAsync(
+    new DecreaseStock.Command(command.Items), ct);
 
 await transaction.CommitAsync(ct);
 return result;
 ```
 
-追加したのは在庫を減らす処理の1行だけです。
+追加したのは在庫を減らす処理の呼び出しだけです。
 
-ここでは在庫を減らすCommandも注文の登録と同じ`AppDbContext`を使用し、それぞれのCommand内で`SaveChangesAsync`を呼び出しています。
+ここでは在庫を減らすWriterも注文の登録と同じ`AppDbContext`を使用し、それぞれのWriter内で`SaveChangesAsync`を呼び出しています。
 
-仮に在庫が足りずに`decreaseStockCommand.ExecuteAsync`で例外が発生した場合、注文のINSERT文はすでに実行されています。ですが、`CommitAsync`は呼ばれず、`await using`でトランザクションが破棄される際に注文の登録もロールバックされます。
+仮に在庫が足りずに`decreaseStockHandler.HandleAsync`で例外が発生した場合、注文のINSERT文はすでに実行されています。ですが、`CommitAsync`は呼ばれず、`await using`でトランザクションが破棄される際に注文の登録もロールバックされます。
 
 注文の登録だけでよいのか、在庫の更新まで成功して初めて注文を受け付けたことにするのかは、注文を登録する側の都合です。なので、どこまでを1つのトランザクションに含めるかはUseCaseで決めることにしました。
 
-今回は説明のためにCommandを2つに分けましたが、1操作につき1インターフェースといっても、テーブルごとにCommandを用意する必要はありません。
+今回は説明のためにCommandを2つに分けましたが、テーブルごとにCommandを用意する必要はありません。
 
 ## CQRS
 
@@ -289,26 +305,35 @@ SQLであれば明細をCOUNTして取得する項目を1つ増やせば済み�
 
 取得する項目は注文番号、顧客名、明細の行数です。登録時に必要だった商品IDや数量は使用しませんし、逆に登録時には顧客名を使用していません。
 
-そこで、更新（Command）と参照（Query）でそれぞれ必要なモデルを用意します。更新はWriter、参照はReaderが受け持ちます。いわゆるCQRS（Command Query Responsibility Segregation）です。
+そこで、更新（Command）と参照（Query）でそれぞれ必要なモデルを用意します。DBの操作は、更新がWriter、参照がReaderの担当です。いわゆるCQRS（Command Query Responsibility Segregation）です。
 
 クリーンアーキテクチャを採用する上でCQRSも必須ではありません。今回は登録時と一覧取得時で扱う項目が異なるので、分けてみました。Repositoryパターンを採用すると一気にDDDっぽくなるので、それを避けるためでもあります。
 
 ### 注文一覧取得処理の実装
 
-そこで、一覧の取得用に以下の型を定義します。
+登録と同じ形で、一覧の取得用に以下の型を定義します。
 
 ```csharp
-public sealed record OrderListArgs(string? Keyword, int Limit);
+public static class ListOrders
+{
+    public sealed record Query(string? Keyword, int Limit);
 
-public sealed record OrderSummary(
-    Guid OrderId, string CustomerName, int LineCount);
+    public sealed record OrderSummary(
+        Guid OrderId, string CustomerName, int LineCount);
 
-public sealed record OrderListResult(IReadOnlyList<OrderSummary> Items);
+    public sealed record Result(IReadOnlyList<OrderSummary> Items);
+
+    public sealed class Handler(IOrderReader orderReader)
+    {
+        public Task<Result> HandleAsync(Query query, CancellationToken ct)
+            => orderReader.GetListAsync(query, ct);
+    }
+}
 
 public interface IOrderReader
 {
-    Task<OrderListResult> GetListAsync(
-        OrderListArgs args, CancellationToken ct);
+    Task<ListOrders.Result> GetListAsync(
+        ListOrders.Query query, CancellationToken ct);
 }
 ```
 
@@ -319,24 +344,25 @@ Readerが返すのはEF Coreのエンティティではなく、一覧画面に�
 ```csharp
 public sealed class OrderReader(AppDbContext db) : IOrderReader
 {
-    public async Task<OrderListResult> GetListAsync(
-        OrderListArgs args, CancellationToken ct)
+    public async Task<ListOrders.Result> GetListAsync(
+        ListOrders.Query query, CancellationToken ct)
     {
         var orders = db.Orders.AsQueryable();
 
-        if (!string.IsNullOrWhiteSpace(args.Keyword))
+        if (!string.IsNullOrWhiteSpace(query.Keyword))
         {
-            orders = orders.Where(o => o.Customer.Name.Contains(args.Keyword));
+            orders = orders.Where(o => o.Customer.Name.Contains(query.Keyword));
         }
 
         var items = await orders
             .OrderByDescending(o => o.CreatedAt)
             .ThenBy(o => o.Id)
-            .Take(args.Limit)
-            .Select(o => new OrderSummary(o.Id, o.Customer.Name, o.Items.Count))
+            .Take(query.Limit)
+            .Select(o => new ListOrders.OrderSummary(
+                o.Id, o.Customer.Name, o.Items.Count))
             .ToListAsync(ct);
 
-        return new OrderListResult(items);
+        return new ListOrders.Result(items);
     }
 }
 ```
@@ -367,15 +393,15 @@ Commandと聞くと、[GoFのCommandパターン](https://ja.wikipedia.org/wiki/
 | 持つもの | 処理に必要なデータと`Execute()` | データのみ |
 | 実行する人 | Command自身（または処理を任された別のオブジェクト） | 別に用意したHandler |
 
-CQRSのCommandをC#で書く場合、値を書き換えない`record`にして、処理はHandlerに書くことが多いです。今回の例だと、`OrderInsertArgs`がCommand、`OrderUseCase.CreateAsync`がHandlerにあたります。
+CQRSのCommandをC#で書く場合、値を書き換えない`record`にして、処理はHandlerに書くことが多いです。今回の例だと、`InsertOrder.Command`と`InsertOrder.Handler`です。
 
 データと処理を分けておくと、DIコンテナーと相性がよいです。
 
-仮に`OrderInsertArgs`自身に登録処理を書くと、Controllerで`new`するときに`IOrderWriter`や`ITransactionFactory`まで渡さないといけなくなります。データだけならリクエストの値を詰めるだけで済み、処理に必要なものはDIコンテナーがHandlerに渡してくれます。
+仮に`InsertOrder.Command`自身に登録処理を書くと、Controllerで`new`するときに`IOrderWriter`まで渡さないといけなくなります。データだけならリクエストの値を詰めるだけで済み、処理に必要なものはDIコンテナーがHandlerに渡してくれます。
 
 ## ファイル構成
 
-操作ごとに引数と戻り値の型を分けると当然ファイル数が増えます。
+操作ごとにCommandやQuery、Result、Handlerを別々のファイルに書くと、当然ファイル数が増えます。今回は1つのクラスにまとめたので、1操作1ファイルで済みます。
 
 注文を1件取得する処理も含めると、ApplicationとInfrastructureのファイル構成は以下のようになります。ここでは在庫の更新処理は省略しています。
 
@@ -390,14 +416,10 @@ Application/
     IOrderReader.cs
     IOrderWriter.cs
     Commands/
-      OrderInsertArgs.cs
-      OrderInsertResult.cs
+      InsertOrder.cs
     Queries/
-      OrderListArgs.cs
-      OrderListResult.cs
-      OrderSummary.cs
-      OrderGetArgs.cs
-      OrderGetResult.cs
+      ListOrders.cs
+      GetOrder.cs
 Infrastructure/
   Transactions/
     TransactionFactory.cs
@@ -411,99 +433,49 @@ Infrastructure/
 
 今回は`IOrderRepository`に登録と取得をまとめる代わりに、`IOrderReader`と`IOrderWriter`に分けました。それでもメソッドが増えてきたら、機能の単位でさらに分けてもよいかなと思います。
 
-引数と戻り値に`Args`と`Result`を付けたのは、Controllerで使う`Request`、`Response`と区別するためです。実装もEF Coreを使うものしかなければ、わざわざ`EfOrderReader`と書かなくてもよさそうです。
+引数と戻り値を`Command`、`Query`、`Result`としたのは、Controllerで使う`Request`、`Response`と区別するためです。実装もEF Coreを使うものしかなければ、わざわざ`EfOrderReader`と書かなくてもよさそうです。
 
 `OrderUseCase`にも一覧と詳細の取得を追加すると、コンストラクターはこうなります。
 
 ```csharp
 public sealed class OrderUseCase(
-    IOrderWriter orderWriter,
-    IOrderReader orderReader,
+    InsertOrder.Handler insertHandler,
+    ListOrders.Handler listHandler,
+    GetOrder.Handler getHandler,
     ITransactionFactory transactionFactory)
 {
     // CreateAsync は省略
 
-    public Task<OrderListResult> GetListAsync(
-        OrderListArgs args, CancellationToken ct)
-        => orderReader.GetListAsync(args, ct);
+    public Task<ListOrders.Result> GetListAsync(
+        ListOrders.Query query, CancellationToken ct)
+        => listHandler.HandleAsync(query, ct);
 
-    public Task<OrderGetResult> GetAsync(
-        OrderGetArgs args, CancellationToken ct)
-        => orderReader.GetAsync(args, ct);
+    public Task<GetOrder.Result> GetAsync(
+        GetOrder.Query query, CancellationToken ct)
+        => getHandler.HandleAsync(query, ct);
 }
 ```
 
-一覧取得のテストをするだけでも、使わない`IOrderWriter`や`ITransactionFactory`まで用意しないといけません。操作が10個、20個と増えるようであれば`OrderCreateUseCase`や`OrderSearchUseCase`といった具合にUseCase自体を分けてもよいかなと思います。
+これが10個、20個と並ぶと、一覧取得のテストをするだけでも登録や削除のHandlerまで用意しないといけなくなります。ここまで増えるようであれば`OrderCreateUseCase`や`OrderSearchUseCase`といった具合にUseCase自体を分けてもよいかなと思います。
 
-### 1ユースケースを1ファイルにまとめる
+### 1操作を1ファイルにまとめる
 
-UseCaseを分けると、今度は引数、戻り値、UseCaseで3ファイルになります。注文の登録を追うだけなのに、ファイルを行ったり来たりするのはちょっと面倒なんですよね。
+`InsertOrder`のように入れ子にしておくと、注文の登録で何を受け取って、何を返して、どう処理するのかを1つのファイルで追えます。
 
-C#の場合、`static class`に型を入れ子にして、1ユースケースを1ファイルにまとめる方法があります。コードを機能ごとに分けるので、Vertical Sliceと呼ばれる考え方に近い構成です。
+外側の`InsertOrder`は型をまとめるための入れ物なので、`static`にして`new`できないようにしました。DIコンテナーに登録するのは`InsertOrder.Handler`です。
 
-先ほどの注文の登録処理をまとめると、以下のようになります。在庫の更新処理は省略しています。
-
-```csharp
-public static class CreateOrder
-{
-    public sealed record Command(
-        Guid CustomerId,
-        IReadOnlyList<OrderItem> Items);
-
-    public sealed record Result(Guid OrderId);
-
-    public sealed class Handler(
-        IOrderWriter orderWriter,
-        ITransactionFactory transactionFactory)
-    {
-        public async Task<Result> HandleAsync(
-            Command command, CancellationToken ct)
-        {
-            if (command.Items.Count == 0)
-            {
-                throw new ArgumentException("明細を入力してください。");
-            }
-
-            if (command.Items.Any(item => item.Quantity <= 0))
-            {
-                throw new ArgumentException("数量は1以上で入力してください。");
-            }
-
-            await using var transaction = await transactionFactory.BeginAsync(ct);
-
-            var result = await orderWriter.InsertAsync(command, ct);
-
-            await transaction.CommitAsync(ct);
-            return result;
-        }
-    }
-}
-```
-
-`OrderInsertArgs`が`CreateOrder.Command`、`OrderInsertResult`が`CreateOrder.Result`に変わっただけで、処理の中身は同じです。`IOrderWriter`の引数と戻り値も、この型に合わせて変更します。
-
-```csharp
-public interface IOrderWriter
-{
-    Task<CreateOrder.Result> InsertAsync(
-        CreateOrder.Command command, CancellationToken ct);
-}
-```
-
-外側の`CreateOrder`は型をまとめるための入れ物なので、`static`にして`new`できないようにしておきます。DIコンテナーに登録するのは`CreateOrder.Handler`です。
-
-一覧の取得も同じように、`Query`、`Result`、`Handler`を`ListOrders`にまとめられます。参照だけなら、HandlerごとInfrastructureに置いてSQLを直接書く、という割り切り方もあります。
+参照だけなら、HandlerごとInfrastructureに置いて、SQLを直接書く割り切り方もあります。
 
 どこまでを1ファイルにまとめるかは、規模によって変わります。
 
 | まとめ方 | 向いている場面 | 気になるところ |
 | --- | --- | --- |
-| 1ユースケース1ファイル | 複数人で並行して開発する | ユースケースの数だけファイルが増える |
+| 1操作1ファイル | 複数人で並行して開発する | 操作の数だけファイルが増える |
 | 1エンティティ1ファイル | 操作が少ない小規模なアプリ | 操作が増えるとファイルが大きくなり、変更も衝突しやすい |
 
-迷ったら、まずは1ユースケース1ファイルでよいかなと思います。
+迷ったら、まずは1操作1ファイルでよいかなと思います。
 
-ひとつ注意したいのが、`Command`や`Result`をそのままAPIの引数や戻り値に使う場合です。Swashbuckleはデフォルトで外側のクラス名を含まない型名をスキーマ名に使うので、`CreateOrder.Result`と`ListOrders.Result`があると名前が衝突します。
+ひとつ注意したいのが、`Command`や`Result`をそのままAPIの引数や戻り値に使う場合です。Swashbuckleはデフォルトで外側のクラス名を含まない型名をスキーマ名に使うので、`InsertOrder.Result`と`ListOrders.Result`があると名前が衝突します。
 
 その場合は、`CustomSchemaIds`で外側のクラス名も含めるようにします。
 
