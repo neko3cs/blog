@@ -251,13 +251,13 @@ builder.Services.AddScoped<OrderUseCase>();
 
 では、注文を登録した分だけ商品の在庫を減らす処理を追加してみます。
 
-在庫を減らす`DecreaseAsync`を持つ`IStockWriter`を用意します。これを`OrderUseCase`のコンストラクターで受け取るようにして、先ほどの`CreateAsync`の入力チェック以降を以下のように変更します。
+在庫を減らす`IDecreaseStockCommand`を`OrderUseCase`のコンストラクターで受け取るようにして、先ほどの`CreateAsync`の入力チェック以降を以下のように変更します。
 
 ```csharp
 await using var transaction = await transactionFactory.BeginAsync(ct);
 
 var result = await orderWriter.InsertAsync(args, ct);
-await stockWriter.DecreaseAsync(args.Items, ct);
+await decreaseStockCommand.ExecuteAsync(args.Items, ct);
 
 await transaction.CommitAsync(ct);
 return result;
@@ -265,15 +265,13 @@ return result;
 
 追加したのは在庫を減らす処理の1行だけです。
 
-ここでは`IStockWriter`の実装も注文の登録と同じ`AppDbContext`を使用し、それぞれのWriter内で`SaveChangesAsync`を呼び出しています。
+ここでは在庫を減らすCommandも注文の登録と同じ`AppDbContext`を使用し、それぞれのCommand内で`SaveChangesAsync`を呼び出しています。
 
-在庫を減らす前に今の在庫数を取得する場合も、Readerではなく`IStockWriter`の実装の中で取得します。更新のための取得なので、書き込む側にまとめておきます。
-
-仮に在庫が足りずに`stockWriter.DecreaseAsync`で例外が発生した場合、注文のINSERT文はすでに実行されています。ですが、`CommitAsync`は呼ばれず、`await using`でトランザクションが破棄される際に注文の登録もロールバックされます。
+仮に在庫が足りずに`decreaseStockCommand.ExecuteAsync`で例外が発生した場合、注文のINSERT文はすでに実行されています。ですが、`CommitAsync`は呼ばれず、`await using`でトランザクションが破棄される際に注文の登録もロールバックされます。
 
 注文の登録だけでよいのか、在庫の更新まで成功して初めて注文を受け付けたことにするのかは、注文を登録する側の都合です。なので、どこまでを1つのトランザクションに含めるかはUseCaseで決めることにしました。
 
-今回は注文と在庫でWriterを2つに分けましたが、テーブルごとにWriterを用意する必要はありません。注文と注文明細のように、いつも一緒に書き込むものは1つのWriterにまとめています。
+今回は説明のためにCommandを2つに分けましたが、1操作につき1インターフェースといっても、テーブルごとにCommandを用意する必要はありません。
 
 ## CQRS
 
