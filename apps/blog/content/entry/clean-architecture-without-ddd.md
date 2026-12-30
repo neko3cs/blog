@@ -103,21 +103,24 @@ public sealed class OrderUseCase(
     ITransactionFactory transactionFactory)
 {
     public async Task<InsertOrder.Result> CreateAsync(
-        InsertOrder.Command command, CancellationToken ct)
+        Guid customerId,
+        IReadOnlyList<InsertOrder.OrderItem> items,
+        CancellationToken ct)
     {
-        if (command.Items.Count == 0)
+        if (items.Count == 0)
         {
             throw new ArgumentException("明細を入力してください。");
         }
 
-        if (command.Items.Any(item => item.Quantity <= 0))
+        if (items.Any(item => item.Quantity <= 0))
         {
             throw new ArgumentException("数量は1以上で入力してください。");
         }
 
         await using var transaction = await transactionFactory.BeginAsync(ct);
 
-        var result = await insertHandler.HandleAsync(command, ct);
+        var result = await insertHandler.HandleAsync(
+            new InsertOrder.Command(customerId, items), ct);
 
         await transaction.CommitAsync(ct);
         return result;
@@ -125,7 +128,7 @@ public sealed class OrderUseCase(
 }
 ```
 
-明細の有無と数量をチェックして、問題がなければトランザクションを開始します。あとはHandlerにCommandを渡してコミットするだけです。`OrderUseCase`は`IOrderWriter`のことを知りません。
+明細の有無と数量をチェックして、問題がなければトランザクションを開始します。あとは受け取った値からCommandを組み立てて、Handlerに渡してコミットするだけです。呼び出し元は注文の登録に必要な値を渡すだけで、Commandを用意する必要はありません。`OrderUseCase`は`IOrderWriter`のことを知りません。
 
 これって、よく見ると従来の[トランザクションスクリプト](https://martinfowler.com/eaaCatalog/transactionScript.html)なんですよね。
 
@@ -271,9 +274,10 @@ builder.Services.AddScoped<OrderUseCase>();
 ```csharp
 await using var transaction = await transactionFactory.BeginAsync(ct);
 
-var result = await insertHandler.HandleAsync(command, ct);
+var result = await insertHandler.HandleAsync(
+    new InsertOrder.Command(customerId, items), ct);
 await decreaseStockHandler.HandleAsync(
-    new DecreaseStock.Command(command.Items), ct);
+    new DecreaseStock.Command(items), ct);
 
 await transaction.CommitAsync(ct);
 return result;
@@ -397,7 +401,7 @@ CQRSのCommandをC#で書く場合、値を書き換えない`record`にして�
 
 データと処理を分けておくと、DIコンテナーと相性がよいです。
 
-仮に`InsertOrder.Command`自身に登録処理を書くと、Controllerで`new`するときに`IOrderWriter`まで渡さないといけなくなります。データだけならリクエストの値を詰めるだけで済み、処理に必要なものはDIコンテナーがHandlerに渡してくれます。
+仮に`InsertOrder.Command`自身に登録処理を書くと、`OrderUseCase`で`new`するときに`IOrderWriter`まで渡さないといけなくなります。データだけなら受け取った値を詰めるだけで済み、処理に必要なものはDIコンテナーがHandlerに渡してくれます。
 
 ## ファイル構成
 
@@ -432,7 +436,7 @@ Infrastructure/
 
 今回は`IOrderRepository`に登録と取得をまとめる代わりに、`IOrderReader`と`IOrderWriter`に分けました。それでもメソッドが増えてきたら、機能の単位でさらに分けてもよいかなと思います。
 
-引数と戻り値を`Command`、`Query`、`Result`としたのは、Controllerで使う`Request`、`Response`と区別するためです。実装もEF Coreを使うものしかなければ、わざわざ`EfOrderReader`と書かなくてもよさそうです。
+Handlerの引数と戻り値を`Command`、`Query`、`Result`としたのは、Controllerで使う`Request`、`Response`と区別するためです。実装もEF Coreを使うものしかなければ、わざわざ`EfOrderReader`と書かなくてもよさそうです。
 
 `OrderUseCase`にも一覧と詳細の取得を追加すると、コンストラクターはこうなります。
 
@@ -446,12 +450,13 @@ public sealed class OrderUseCase(
     // CreateAsync は省略
 
     public Task<ListOrders.Result> GetListAsync(
-        ListOrders.Query query, CancellationToken ct)
-        => listHandler.HandleAsync(query, ct);
+        string? keyword, int limit, CancellationToken ct)
+        => listHandler.HandleAsync(
+            new ListOrders.Query(keyword, limit), ct);
 
     public Task<GetOrder.Result> GetAsync(
-        GetOrder.Query query, CancellationToken ct)
-        => getHandler.HandleAsync(query, ct);
+        Guid orderId, CancellationToken ct)
+        => getHandler.HandleAsync(new GetOrder.Query(orderId), ct);
 }
 ```
 
@@ -474,7 +479,7 @@ public sealed class OrderUseCase(
 
 迷ったら、まずは1操作1ファイルでよいかなと思います。
 
-ひとつ注意したいのが、`Command`や`Result`をそのままAPIの引数や戻り値に使う場合です。Swashbuckleはデフォルトで外側のクラス名を含まない型名をスキーマ名に使うので、`InsertOrder.Result`と`ListOrders.Result`があると名前が衝突します。
+ひとつ注意したいのが、`Result`をそのままAPIの戻り値に使う場合です。Swashbuckleはデフォルトで外側のクラス名を含まない型名をスキーマ名に使うので、`InsertOrder.Result`と`ListOrders.Result`があると名前が衝突します。
 
 その場合は、`CustomSchemaIds`で外側のクラス名も含めるようにします。
 
