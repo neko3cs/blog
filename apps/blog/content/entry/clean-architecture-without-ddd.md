@@ -43,10 +43,10 @@ URL: https://blog.neko3cs.net/entry/clean-architecture-without-ddd
 まず、UseCaseを実装するApplicationプロジェクトに、注文の登録に必要な型を定義します。
 
 ```csharp
-public sealed record OrderItem(Guid ProductId, int Quantity);
-
 public static class InsertOrder
 {
+    public sealed record OrderItem(Guid ProductId, int Quantity);
+
     public sealed record Command(
         Guid CustomerId,
         IReadOnlyList<OrderItem> Items);
@@ -72,7 +72,7 @@ public interface IOrderWriter
 
 `IOrderWriter`はDBに書き込むためのインターフェースで、`Handler`のコンストラクターで受け取ります。
 
-明細は`InsertOrder`の外に出して、`OrderItem`としました。
+明細の`OrderItem`も`InsertOrder`に含めています。注文の登録で使う型がバラバラになるのを防ぐためです。
 
 DDDを採用するかどうかに関係なく、商品IDと数量をまとめて1行の注文明細として扱うのは、ごく普通のオブジェクト指向プログラミングの話かなと思います。
 
@@ -411,7 +411,6 @@ Application/
     ITransactionFactory.cs
     ITransaction.cs
   Orders/
-    OrderItem.cs
     OrderUseCase.cs
     IOrderReader.cs
     IOrderWriter.cs
