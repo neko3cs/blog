@@ -102,20 +102,24 @@ public sealed class OrderUseCase(
     InsertOrder.Handler insertHandler,
     ITransactionFactory transactionFactory)
 {
-    public async Task<InsertOrder.Result> CreateAsync(
+    public async Task<Guid> CreateAsync(
         Guid customerId,
-        IReadOnlyList<InsertOrder.OrderItem> items,
+        IReadOnlyDictionary<Guid, int> quantities,
         CancellationToken ct)
     {
-        if (items.Count == 0)
+        if (quantities.Count == 0)
         {
             throw new ArgumentException("明細を入力してください。");
         }
 
-        if (items.Any(item => item.Quantity <= 0))
+        if (quantities.Values.Any(quantity => quantity <= 0))
         {
             throw new ArgumentException("数量は1以上で入力してください。");
         }
+
+        var items = quantities
+            .Select(x => new InsertOrder.OrderItem(x.Key, x.Value))
+            .ToList();
 
         await using var transaction = await transactionFactory.BeginAsync(ct);
 
@@ -123,12 +127,16 @@ public sealed class OrderUseCase(
             new InsertOrder.Command(customerId, items), ct);
 
         await transaction.CommitAsync(ct);
-        return result;
+        return result.OrderId;
     }
 }
 ```
 
-明細の有無と数量をチェックして、問題がなければトランザクションを開始します。あとは受け取った値からCommandを組み立てて、Handlerに渡してコミットするだけです。呼び出し元は注文の登録に必要な値を渡すだけで、Commandを用意する必要はありません。`OrderUseCase`は`IOrderWriter`のことを知りません。
+明細の有無と数量をチェックして、問題がなければトランザクションを開始します。あとは受け取った値からCommandを組み立てて、Handlerに渡してコミットするだけです。
+
+明細は、商品IDをキー、数量を値にした`IReadOnlyDictionary<Guid, int>`で受け取っています。戻り値も注文IDだけなので、呼び出し元は`InsertOrder`の型を知らなくて済みます。
+
+また、`OrderUseCase`は`IOrderWriter`のことを知りません。
 
 これって、よく見ると従来の[トランザクションスクリプト](https://martinfowler.com/eaaCatalog/transactionScript.html)なんですよね。
 
@@ -272,6 +280,10 @@ builder.Services.AddScoped<OrderUseCase>();
 在庫を減らす`DecreaseStock.Handler`を`OrderUseCase`のコンストラクターで受け取るようにして、先ほどの`CreateAsync`の入力チェック以降を以下のように変更します。
 
 ```csharp
+var items = quantities
+    .Select(x => new InsertOrder.OrderItem(x.Key, x.Value))
+    .ToList();
+
 await using var transaction = await transactionFactory.BeginAsync(ct);
 
 var result = await insertHandler.HandleAsync(
@@ -280,7 +292,7 @@ await decreaseStockHandler.HandleAsync(
     new DecreaseStock.Command(items), ct);
 
 await transaction.CommitAsync(ct);
-return result;
+return result.OrderId;
 ```
 
 追加したのは在庫を減らす処理の呼び出しだけです。
@@ -479,7 +491,7 @@ public sealed class OrderUseCase(
 
 迷ったら、まずは1操作1ファイルでよいかなと思います。
 
-ひとつ注意したいのが、`Result`をそのままAPIの戻り値に使う場合です。Swashbuckleはデフォルトで外側のクラス名を含まない型名をスキーマ名に使うので、`InsertOrder.Result`と`ListOrders.Result`があると名前が衝突します。
+ひとつ注意したいのが、`Result`をそのままAPIの戻り値に使う場合です。Swashbuckleはデフォルトで外側のクラス名を含まない型名をスキーマ名に使うので、`ListOrders.Result`と`GetOrder.Result`があると名前が衝突します。
 
 その場合は、`CustomSchemaIds`で外側のクラス名も含めるようにします。
 
