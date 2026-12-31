@@ -222,8 +222,6 @@ public interface IAppDbContext
 
 その分、インターフェースと引数、戻り値の型を書く手間は増えます。EF Coreへの参照は許容すると割り切れるなら、`IAppDbContext`も現実的な落としどころかもしれません。今回はUseCaseからEF Coreへの参照をなくすのが目的なので、Reader/Writerを採用します。
 
-なお、`IDbReader`と`IDbWriter`を1組だけ用意してすべてのDB操作を集めると、どんどん大きくなってしまいます。`IOrderReader`、`IOrderWriter`といった具合に、注文や在庫などの単位で分けておくのがよいかなと思います。
-
 ## ユースケース単位でのトランザクション管理
 
 実は今回の注文登録処理では`SaveChangesAsync`を1回しか呼んでいないので、わざわざ自分でトランザクションを開始する必要はありません。SQL Serverの場合、デフォルトでEF Coreが`SaveChangesAsync` 1回分の変更を1つのトランザクションにまとめてくれます。
