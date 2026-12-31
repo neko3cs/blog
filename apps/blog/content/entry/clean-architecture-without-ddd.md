@@ -446,32 +446,6 @@ Infrastructure/
 
 今回は`IOrderRepository`に登録と取得をまとめる代わりに、`IOrderReader`と`IOrderWriter`に分けました。それでもメソッドが増えてきたら、機能の単位でさらに分けてもよいかなと思います。
 
-Handlerの引数と戻り値を`Command`、`Query`、`Result`としたのは、Controllerで使う`Request`、`Response`と区別するためです。実装もEF Coreを使うものしかなければ、わざわざ`EfOrderReader`と書かなくてもよさそうです。
-
-`OrderUseCase`にも一覧と詳細の取得を追加すると、コンストラクターはこうなります。
-
-```csharp
-public sealed class OrderUseCase(
-    InsertOrder.Handler insertHandler,
-    ListOrders.Handler listHandler,
-    GetOrder.Handler getHandler,
-    ITransactionFactory transactionFactory)
-{
-    // CreateAsync は省略
-
-    public Task<ListOrders.Result> GetListAsync(
-        string? keyword, int limit, CancellationToken ct)
-        => listHandler.HandleAsync(
-            new ListOrders.Query(keyword, limit), ct);
-
-    public Task<GetOrder.Result> GetAsync(
-        Guid orderId, CancellationToken ct)
-        => getHandler.HandleAsync(new GetOrder.Query(orderId), ct);
-}
-```
-
-これが10個、20個と並ぶと、一覧取得のテストをするだけでも登録や削除のHandlerまで用意しないといけなくなります。ここまで増えるようであれば`OrderCreateUseCase`や`OrderSearchUseCase`といった具合にUseCase自体を分けてもよいかなと思います。
-
 ### 1操作を1ファイルにまとめる
 
 `InsertOrder`のように入れ子にしておくと、注文の登録で何を受け取って、何を返して、どう処理するのかを1つのファイルで追えます。
